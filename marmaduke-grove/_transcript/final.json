@@ -1,0 +1,932 @@
+[
+ {
+  "text": "Imagínate",
+  "start": 0.4,
+  "end": 1.1
+ },
+ {
+  "text": "el",
+  "start": 1.1,
+  "end": 1.28
+ },
+ {
+  "text": "Santiago",
+  "start": 1.28,
+  "end": 1.6
+ },
+ {
+  "text": "de",
+  "start": 1.6,
+  "end": 1.82
+ },
+ {
+  "text": "1932,",
+  "start": 1.82,
+  "end": 2.88
+ },
+ {
+  "text": "el",
+  "start": 3.22,
+  "end": 3.32
+ },
+ {
+  "text": "salitre",
+  "start": 3.32,
+  "end": 3.66
+ },
+ {
+  "text": "colapsado,",
+  "start": 3.66,
+  "end": 4.2
+ },
+ {
+  "text": "la",
+  "start": 4.36,
+  "end": 4.5
+ },
+ {
+  "text": "pobreza",
+  "start": 4.5,
+  "end": 4.86
+ },
+ {
+  "text": "golpeando",
+  "start": 4.86,
+  "end": 5.34
+ },
+ {
+  "text": "las",
+  "start": 5.34,
+  "end": 5.56
+ },
+ {
+  "text": "calles",
+  "start": 5.56,
+  "end": 5.84
+ },
+ {
+  "text": "y",
+  "start": 5.84,
+  "end": 6.02
+ },
+ {
+  "text": "un",
+  "start": 6.02,
+  "end": 6.18
+ },
+ {
+  "text": "país",
+  "start": 6.18,
+  "end": 6.44
+ },
+ {
+  "text": "al",
+  "start": 6.44,
+  "end": 6.7
+ },
+ {
+  "text": "borde",
+  "start": 6.7,
+  "end": 6.9
+ },
+ {
+  "text": "del",
+  "start": 6.9,
+  "end": 7.12
+ },
+ {
+  "text": "colapso",
+  "start": 7.12,
+  "end": 7.54
+ },
+ {
+  "text": "total.",
+  "start": 7.54,
+  "end": 7.8
+ },
+ {
+  "text": "Al",
+  "start": 8.42,
+  "end": 8.56
+ },
+ {
+  "text": "mando",
+  "start": 8.56,
+  "end": 8.96
+ },
+ {
+  "text": "estaba",
+  "start": 8.96,
+  "end": 9.32
+ },
+ {
+  "text": "el",
+  "start": 9.32,
+  "end": 9.64
+ },
+ {
+  "text": "presidente",
+  "start": 9.64,
+  "end": 10
+ },
+ {
+  "text": "Juan",
+  "start": 10,
+  "end": 10.3
+ },
+ {
+  "text": "Esteban",
+  "start": 10.3,
+  "end": 10.64
+ },
+ {
+  "text": "Montero,",
+  "start": 10.64,
+  "end": 11.16
+ },
+ {
+  "text": "un",
+  "start": 11.42,
+  "end": 11.56
+ },
+ {
+  "text": "líder",
+  "start": 11.56,
+  "end": 11.8
+ },
+ {
+  "text": "de",
+  "start": 11.8,
+  "end": 12.02
+ },
+ {
+  "text": "centro-derecha",
+  "start": 12.02,
+  "end": 12.7
+ },
+ {
+  "text": "respaldado",
+  "start": 12.7,
+  "end": 13.28
+ },
+ {
+  "text": "por",
+  "start": 13.28,
+  "end": 13.52
+ },
+ {
+  "text": "los",
+  "start": 13.52,
+  "end": 13.74
+ },
+ {
+  "text": "partidos",
+  "start": 13.74,
+  "end": 14.14
+ },
+ {
+  "text": "tradicionales,",
+  "start": 14.14,
+  "end": 15.22
+ },
+ {
+  "text": "lidiando",
+  "start": 15.36,
+  "end": 15.68
+ },
+ {
+  "text": "con",
+  "start": 15.68,
+  "end": 15.88
+ },
+ {
+  "text": "un",
+  "start": 15.88,
+  "end": 16.06
+ },
+ {
+  "text": "descontento",
+  "start": 16.06,
+  "end": 16.78
+ },
+ {
+  "text": "insostenible.",
+  "start": 16.78,
+  "end": 17.64
+ },
+ {
+  "text": "El",
+  "start": 18.2,
+  "end": 18.42
+ },
+ {
+  "text": "choque",
+  "start": 18.42,
+  "end": 18.74
+ },
+ {
+  "text": "era",
+  "start": 18.74,
+  "end": 18.92
+ },
+ {
+  "text": "frontal.",
+  "start": 18.92,
+  "end": 19.3
+ },
+ {
+  "text": "El",
+  "start": 19.68,
+  "end": 19.82
+ },
+ {
+  "text": "gobierno",
+  "start": 19.82,
+  "end": 20.14
+ },
+ {
+  "text": "defendía",
+  "start": 20.14,
+  "end": 20.64
+ },
+ {
+  "text": "la",
+  "start": 20.64,
+  "end": 20.8
+ },
+ {
+  "text": "legalidad",
+  "start": 20.8,
+  "end": 21.2
+ },
+ {
+  "text": "liberal",
+  "start": 21.2,
+  "end": 21.64
+ },
+ {
+  "text": "clásica,",
+  "start": 21.64,
+  "end": 22.5
+ },
+ {
+  "text": "mientras",
+  "start": 22.58,
+  "end": 22.86
+ },
+ {
+  "text": "la",
+  "start": 22.86,
+  "end": 23.14
+ },
+ {
+  "text": "izquierda",
+  "start": 23.14,
+  "end": 23.48
+ },
+ {
+  "text": "exigía",
+  "start": 23.48,
+  "end": 23.82
+ },
+ {
+  "text": "un",
+  "start": 23.82,
+  "end": 24.04
+ },
+ {
+  "text": "giro",
+  "start": 24.04,
+  "end": 24.26
+ },
+ {
+  "text": "radical",
+  "start": 24.26,
+  "end": 24.66
+ },
+ {
+  "text": "liderado",
+  "start": 24.66,
+  "end": 25.1
+ },
+ {
+  "text": "por",
+  "start": 25.1,
+  "end": 25.28
+ },
+ {
+  "text": "un",
+  "start": 25.28,
+  "end": 25.48
+ },
+ {
+  "text": "militar",
+  "start": 25.48,
+  "end": 25.82
+ },
+ {
+  "text": "fuera",
+  "start": 25.82,
+  "end": 26.52
+ },
+ {
+  "text": "de",
+  "start": 26.52,
+  "end": 26.76
+ },
+ {
+  "text": "serie.",
+  "start": 26.76,
+  "end": 26.98
+ },
+ {
+  "text": "Un",
+  "start": 26.98,
+  "end": 27.62
+ },
+ {
+  "text": "aviador",
+  "start": 27.62,
+  "end": 28.04
+ },
+ {
+  "text": "rebelde",
+  "start": 28.04,
+  "end": 28.76
+ },
+ {
+  "text": "Marmaduke",
+  "start": 28.76,
+  "end": 29.4
+ },
+ {
+  "text": "Grove",
+  "start": 29.4,
+  "end": 29.98
+ },
+ {
+  "text": "lideró",
+  "start": 29.98,
+  "end": 30.84
+ },
+ {
+  "text": "finalmente",
+  "start": 30.84,
+  "end": 31.58
+ },
+ {
+  "text": "un",
+  "start": 31.58,
+  "end": 31.98
+ },
+ {
+  "text": "golpe",
+  "start": 31.98,
+  "end": 32.36
+ },
+ {
+  "text": "de",
+  "start": 32.36,
+  "end": 32.6
+ },
+ {
+  "text": "Estado",
+  "start": 32.6,
+  "end": 32.84
+ },
+ {
+  "text": "certero.",
+  "start": 32.84,
+  "end": 33.7
+ },
+ {
+  "text": "Montero",
+  "start": 33.9,
+  "end": 34.18
+ },
+ {
+  "text": "renunció",
+  "start": 34.18,
+  "end": 34.64
+ },
+ {
+  "text": "sin",
+  "start": 34.64,
+  "end": 34.92
+ },
+ {
+  "text": "disparar",
+  "start": 34.92,
+  "end": 35.34
+ },
+ {
+  "text": "un",
+  "start": 35.34,
+  "end": 35.52
+ },
+ {
+  "text": "tiro",
+  "start": 35.52,
+  "end": 35.68
+ },
+ {
+  "text": "y",
+  "start": 35.68,
+  "end": 35.92
+ },
+ {
+  "text": "nació",
+  "start": 35.92,
+  "end": 36.24
+ },
+ {
+  "text": "un",
+  "start": 36.24,
+  "end": 36.48
+ },
+ {
+  "text": "experimento",
+  "start": 36.48,
+  "end": 37.04
+ },
+ {
+  "text": "político",
+  "start": 37.04,
+  "end": 37.46
+ },
+ {
+  "text": "insólito.",
+  "start": 37.46,
+  "end": 37.98
+ },
+ {
+  "text": "Experimento",
+  "start": 39.26,
+  "end": 39.8
+ },
+ {
+  "text": "el",
+  "start": 39.8,
+  "end": 39.88
+ },
+ {
+  "text": "cual",
+  "start": 39.88,
+  "end": 40.02
+ },
+ {
+  "text": "duraría",
+  "start": 40.02,
+  "end": 40.56
+ },
+ {
+  "text": "apenas",
+  "start": 40.56,
+  "end": 41.04
+ },
+ {
+  "text": "12",
+  "start": 41.04,
+  "end": 41.44
+ },
+ {
+  "text": "días.",
+  "start": 41.44,
+  "end": 41.88
+ },
+ {
+  "text": "La",
+  "start": 42.2,
+  "end": 42.44
+ },
+ {
+  "text": "llamada",
+  "start": 42.44,
+  "end": 42.88
+ },
+ {
+  "text": "República",
+  "start": 42.88,
+  "end": 43.46
+ },
+ {
+  "text": "Socialista",
+  "start": 43.46,
+  "end": 44.34
+ },
+ {
+  "text": "decretó",
+  "start": 44.34,
+  "end": 45.02
+ },
+ {
+  "text": "la",
+  "start": 45.02,
+  "end": 45.28
+ },
+ {
+  "text": "restitución",
+  "start": 45.28,
+  "end": 45.94
+ },
+ {
+  "text": "de",
+  "start": 45.94,
+  "end": 46.14
+ },
+ {
+  "text": "objetos",
+  "start": 46.14,
+  "end": 46.42
+ },
+ {
+  "text": "empeñados",
+  "start": 46.42,
+  "end": 47.02
+ },
+ {
+  "text": "en",
+  "start": 47.02,
+  "end": 47.22
+ },
+ {
+  "text": "la",
+  "start": 47.22,
+  "end": 47.42
+ },
+ {
+  "text": "Caja",
+  "start": 47.42,
+  "end": 47.62
+ },
+ {
+  "text": "de",
+  "start": 47.62,
+  "end": 47.84
+ },
+ {
+  "text": "Crédito",
+  "start": 47.84,
+  "end": 48.1
+ },
+ {
+  "text": "Popular,",
+  "start": 48.1,
+  "end": 48.46
+ },
+ {
+  "text": "la",
+  "start": 48.68,
+  "end": 48.8
+ },
+ {
+  "text": "tía",
+  "start": 48.8,
+  "end": 49.02
+ },
+ {
+  "text": "rica,",
+  "start": 49.02,
+  "end": 49.34
+ },
+ {
+  "text": "para",
+  "start": 49.66,
+  "end": 49.84
+ },
+ {
+  "text": "dar",
+  "start": 49.84,
+  "end": 50.02
+ },
+ {
+  "text": "alivio",
+  "start": 50.02,
+  "end": 50.38
+ },
+ {
+  "text": "inmediato",
+  "start": 50.38,
+  "end": 50.94
+ },
+ {
+  "text": "a",
+  "start": 50.94,
+  "end": 51.06
+ },
+ {
+  "text": "los",
+  "start": 51.06,
+  "end": 51.18
+ },
+ {
+  "text": "ciudadanos.",
+  "start": 51.18,
+  "end": 51.88
+ },
+ {
+  "text": "Otorgó",
+  "start": 51.88,
+  "end": 52.48
+ },
+ {
+  "text": "amnistía",
+  "start": 52.48,
+  "end": 53.14
+ },
+ {
+  "text": "a",
+  "start": 53.14,
+  "end": 53.24
+ },
+ {
+  "text": "presos",
+  "start": 53.24,
+  "end": 53.54
+ },
+ {
+  "text": "políticos",
+  "start": 53.54,
+  "end": 54.12
+ },
+ {
+  "text": "y",
+  "start": 54.12,
+  "end": 54.48
+ },
+ {
+  "text": "sentó",
+  "start": 54.48,
+  "end": 54.78
+ },
+ {
+  "text": "el",
+  "start": 54.78,
+  "end": 55.04
+ },
+ {
+  "text": "germen",
+  "start": 55.04,
+  "end": 55.42
+ },
+ {
+  "text": "de",
+  "start": 55.42,
+  "end": 55.6
+ },
+ {
+  "text": "un",
+  "start": 55.6,
+  "end": 55.78
+ },
+ {
+  "text": "Estado",
+  "start": 55.78,
+  "end": 56.16
+ },
+ {
+  "text": "con",
+  "start": 56.16,
+  "end": 56.52
+ },
+ {
+  "text": "rol",
+  "start": 56.52,
+  "end": 56.76
+ },
+ {
+  "text": "social",
+  "start": 56.76,
+  "end": 57.12
+ },
+ {
+  "text": "activo",
+  "start": 57.12,
+  "end": 57.8
+ },
+ {
+  "text": "que",
+  "start": 57.8,
+  "end": 58.04
+ },
+ {
+  "text": "inspiraría",
+  "start": 58.04,
+  "end": 58.58
+ },
+ {
+  "text": "más",
+  "start": 58.58,
+  "end": 58.8
+ },
+ {
+  "text": "a",
+  "start": 58.8,
+  "end": 58.94
+ },
+ {
+  "text": "futuro",
+  "start": 58.94,
+  "end": 59.24
+ },
+ {
+  "text": "al",
+  "start": 59.24,
+  "end": 59.74
+ },
+ {
+  "text": "Partido",
+  "start": 59.74,
+  "end": 60.42
+ },
+ {
+  "text": "Socialista.",
+  "start": 60.42,
+  "end": 61.2
+ },
+ {
+  "text": "Bueno,",
+  "start": 61.9,
+  "end": 62.16
+ },
+ {
+  "text": "lo",
+  "start": 62.44,
+  "end": 62.58
+ },
+ {
+  "text": "desterraron",
+  "start": 62.58,
+  "end": 63.06
+ },
+ {
+  "text": "finalmente",
+  "start": 63.06,
+  "end": 63.62
+ },
+ {
+  "text": "a",
+  "start": 63.62,
+  "end": 63.82
+ },
+ {
+  "text": "Rapa Nui,",
+  "start": 63.82,
+  "end": 64.28
+ },
+ {
+  "text": "pero",
+  "start": 64.76,
+  "end": 64.86
+ },
+ {
+  "text": "el",
+  "start": 64.86,
+  "end": 65.1
+ },
+ {
+  "text": "pueblo",
+  "start": 65.1,
+  "end": 65.36
+ },
+ {
+  "text": "lo",
+  "start": 65.36,
+  "end": 65.68
+ },
+ {
+  "text": "convirtió",
+  "start": 65.68,
+  "end": 66.04
+ },
+ {
+  "text": "en",
+  "start": 66.04,
+  "end": 66.26
+ },
+ {
+  "text": "senador",
+  "start": 66.26,
+  "end": 66.66
+ },
+ {
+  "text": "a",
+  "start": 66.66,
+  "end": 66.88
+ },
+ {
+  "text": "distancia",
+  "start": 66.88,
+  "end": 67.44
+ },
+ {
+  "text": "bajo",
+  "start": 67.44,
+  "end": 67.7
+ },
+ {
+  "text": "el",
+  "start": 67.7,
+  "end": 67.88
+ },
+ {
+  "text": "lema",
+  "start": 67.88,
+  "end": 68.32
+ },
+ {
+  "text": "«de",
+  "start": 68.32,
+  "end": 68.7
+ },
+ {
+  "text": "la",
+  "start": 68.7,
+  "end": 68.86
+ },
+ {
+  "text": "cárcel",
+  "start": 68.86,
+  "end": 69.38
+ },
+ {
+  "text": "al",
+  "start": 69.38,
+  "end": 69.62
+ },
+ {
+  "text": "Senado».",
+  "start": 69.62,
+  "end": 70.22
+ },
+ {
+  "text": "¿Conocías",
+  "start": 70.56,
+  "end": 71.06
+ },
+ {
+  "text": "este",
+  "start": 71.06,
+  "end": 71.34
+ },
+ {
+  "text": "terremoto",
+  "start": 71.34,
+  "end": 71.82
+ },
+ {
+  "text": "político",
+  "start": 71.82,
+  "end": 72.14
+ },
+ {
+  "text": "de",
+  "start": 72.14,
+  "end": 72.32
+ },
+ {
+  "text": "nuestra",
+  "start": 72.32,
+  "end": 72.52
+ },
+ {
+  "text": "historia",
+  "start": 72.52,
+  "end": 72.88
+ },
+ {
+  "text": "y",
+  "start": 72.88,
+  "end": 73.4
+ },
+ {
+  "text": "a",
+  "start": 73.4,
+  "end": 73.54
+ },
+ {
+  "text": "un",
+  "start": 73.54,
+  "end": 73.72
+ },
+ {
+  "text": "personaje",
+  "start": 73.72,
+  "end": 74.12
+ },
+ {
+  "text": "como",
+  "start": 74.12,
+  "end": 74.46
+ },
+ {
+  "text": "Marmaduke",
+  "start": 74.46,
+  "end": 75.14
+ },
+ {
+  "text": "Grove?",
+  "start": 75.14,
+  "end": 75.4
+ }
+]

@@ -1,0 +1,1266 @@
+<template>
+  <style>
+    @font-face { font-family: "Bahnschrift"; src: local("Bahnschrift"); }
+    @font-face { font-family: "BahnC"; src: local("Bahnschrift"); font-stretch: 75% 100%; font-weight: 300 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000000; }
+    .foto { position: absolute; left: 0; top: 0; width: 4px; height: 3px; opacity: 0; pointer-events: none; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    #w-grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; mix-blend-mode: overlay; opacity: 0.08; pointer-events: none; }
+    /* Tarjetas de noticiero: caja oscura con marco crema interior, letras condensadas en mayúsculas. */
+    .card { display: inline-block; background: rgba(12, 11, 10, 0.86); border: 2px solid #f3eee4; outline: 6px solid rgba(12, 11, 10, 0.86); border-radius: 6px; padding: 14px 30px 16px; white-space: nowrap; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.55); text-align: center; }
+    .card .name { display: block; font-family: "BahnC", "Bahnschrift", sans-serif; font-stretch: 78%; font-weight: 700; font-size: 58px; line-height: 1.05; letter-spacing: 5px; text-transform: uppercase; color: #f3eee4; }
+    .card .sub { display: block; font-family: "Bahnschrift", sans-serif; font-size: 33px; line-height: 1.3; margin-top: 6px; color: #d6cfc0; }
+    .place { position: absolute; left: 64px; top: 196px; z-index: 10; }
+    .place .card { text-align: left; }
+    .place .name { font-size: 44px; letter-spacing: 6px; }
+    .fixed { position: absolute; left: 0; right: 0; text-align: center; z-index: 10; }
+    .num { font-family: "Montserrat", sans-serif; font-weight: 700; color: #f3eee4; font-size: 96px; line-height: 1; }
+    .unit { font-family: "BahnC", "Bahnschrift", sans-serif; font-stretch: 78%; font-weight: 700; font-size: 52px; margin-left: 16px; letter-spacing: 4px; color: #f3eee4; text-transform: uppercase; }
+    .stamp { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 62px; letter-spacing: 0.06em; color: #f3eee4; border: 4px solid #f3eee4; border-radius: 10px; padding: 8px 26px; white-space: nowrap; transform: rotate(-6deg); background: rgba(12, 11, 10, 0.5); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+    .src { font-family: "Bahnschrift", sans-serif; font-size: 30px; color: #f3eee4; text-shadow: 0 1px 8px #000000, 0 0 3px #000000; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="76.6" data-width="1080" data-height="1920">
+    <img id="f-montero" class="foto" src="assets/img/montero-oleo.jpg" alt="" data-layout-ignore />
+    <img id="f-grove" class="foto" src="assets/img/grove-retrato.jpg" alt="" data-layout-ignore />
+    <img id="f-grupo" class="foto" src="assets/img/grupo-caminando.jpg" alt="" data-layout-ignore />
+    <img id="f-biplano" class="foto" src="assets/img/moneda-biplano.jpg" alt="" data-layout-ignore />
+    <img id="f-multitud" class="foto" src="assets/img/multitud-moneda.jpg" alt="" data-layout-ignore />
+    <canvas id="w-canvas" width="1620" height="2880" data-layout-ignore></canvas>
+    <canvas id="w-grain" width="540" height="960" data-layout-ignore></canvas>
+
+    <div id="w-p0" class="place clip" data-start="0" data-duration="2.85" data-track-index="1"><div id="c-p0" class="card"><span class="name">Santiago · 1932</span></div></div>
+    <div id="w-salitre" class="fixed clip" style="top: 196px" data-start="2.92" data-duration="1.14" data-track-index="2"><div id="c-salitre" class="card"><span class="name">Crisis del salitre</span></div></div>
+    <div id="w-pobreza" class="fixed clip" style="top: 196px" data-start="4.1" data-duration="1.46" data-track-index="3"><div id="c-pobreza" class="card"><span class="name">128.153 cesantes</span><span class="sub">inscritos en octubre de 1932</span></div></div>
+    <div id="w-gd" class="fixed clip" style="top: 470px" data-start="5.7" data-duration="2.25" data-track-index="4"><span id="s-gd" class="stamp">GRAN DEPRESIÓN</span></div>
+    <div id="w-dev" class="fixed clip" style="top: 196px" data-start="5.8" data-duration="2.15" data-track-index="5"><div id="c-dev" class="card"><span class="name">El país más devastado</span><span class="sub">según la Sociedad de las Naciones</span></div></div>
+    <div id="w-src0" class="fixed src clip" style="top: 1176px" data-start="2.92" data-duration="5.03" data-track-index="6"><span id="t-src0">Fuente: Memoria Chilena · Maquetas ilustrativas</span></div>
+
+    <div id="w-mon" class="fixed clip" style="top: 196px" data-start="9.7" data-duration="2.6" data-track-index="7"><div id="c-mon" class="card"><span class="name">Juan Esteban Montero</span><span class="sub">presidente de Chile (1931-1932)</span></div></div>
+    <div id="w-rad" class="fixed clip" style="top: 196px" data-start="12.4" data-duration="2.6" data-track-index="8"><div id="c-rad" class="card"><span class="name">Partido Radical</span><span class="sub">apoyado por liberales y conservadores</span></div></div>
+    <div id="w-src1" class="fixed src clip" style="top: 1176px" data-start="8.3" data-duration="6.7" data-track-index="9"><span id="t-src1">Fuente: BCN · Retrato al óleo</span></div>
+    <div id="w-desc" class="fixed clip" style="top: 196px" data-start="15.12" data-duration="2.4" data-track-index="10"><div id="c-desc" class="card"><span class="name">Descontento</span><span class="sub">protestas en las calles</span></div></div>
+    <div id="w-src2" class="fixed src clip" style="top: 1176px" data-start="15.12" data-duration="2.4" data-track-index="11"><span id="t-src2">Escena ilustrativa</span></div>
+
+    <div id="w-choque" class="fixed clip" style="top: 196px" data-start="17.95" data-duration="1.4" data-track-index="12"><div id="c-choque" class="card"><span class="name">Choque frontal</span></div></div>
+    <div id="w-gob" class="clip" style="position: absolute; left: 110px; top: 300px; z-index: 10;" data-start="19.4" data-duration="6.6" data-track-index="13"><div id="c-gob" class="card"><span class="name">Gobierno</span><span class="sub">legalidad liberal</span></div></div>
+    <div id="w-izq" class="clip" style="position: absolute; left: 110px; top: 776px; z-index: 10;" data-start="22.3" data-duration="3.7" data-track-index="14"><div id="c-izq" class="card"><span class="name">Izquierda</span><span class="sub">giro radical</span></div></div>
+    <div id="w-grove" class="fixed clip" style="top: 196px" data-start="27.0" data-duration="2.62" data-track-index="15"><div id="c-grove" class="card"><span class="name">Marmaduke Grove</span><span class="sub">jefe de la Fuerza Aérea</span></div></div>
+    <div id="w-src3" class="fixed src clip" style="top: 1176px" data-start="19.4" data-duration="10.22" data-track-index="16"><span id="t-src3">Fuente: BCN · Memoria Chilena</span></div>
+
+    <div id="w-p1" class="place clip" data-start="29.8" data-duration="3.75" data-track-index="17"><div id="c-p1" class="card"><span class="name">El Bosque · 4 de junio</span></div></div>
+    <div id="w-src4" class="fixed src clip" style="top: 1176px" data-start="29.8" data-duration="2.35" data-track-index="18"><span id="t-src4">Base aérea · Maqueta ilustrativa</span></div>
+    <div id="w-src5" class="fixed src clip" style="top: 1176px" data-start="32.2" data-duration="3.12" data-track-index="19"><span id="t-src5">Fotos: El Nuevo Sucesos, junio de 1932</span></div>
+    <div id="w-ren" class="fixed clip" style="top: 196px" data-start="33.7" data-duration="1.62" data-track-index="20"><div id="c-ren" class="card"><span class="name">Montero renuncia</span><span class="sub">sin enfrentamientos</span></div></div>
+    <div id="w-rs" class="fixed clip" style="top: 300px" data-start="36.0" data-duration="2.9" data-track-index="22"><span id="s-rs" class="stamp">REPÚBLICA SOCIALISTA</span></div>
+    <div id="w-src7" class="fixed src clip" style="top: 1176px" data-start="35.45" data-duration="3.45" data-track-index="23"><span id="t-src7">Marcha de apoyo, 12 de junio de 1932</span></div>
+
+    <div id="w-12" class="fixed clip" style="top: 196px" data-start="39.3" data-duration="2.55" data-track-index="24"><div id="c-12" class="card"><span id="n-12" class="num">0</span><span class="unit">días</span><span class="sub">del 4 al 16 de junio de 1932</span></div></div>
+    <div id="w-src8" class="fixed src clip" style="top: 1176px" data-start="39.6" data-duration="2.25" data-track-index="25"><span id="t-src8">Fuente: BCN</span></div>
+    <div id="w-caja" class="fixed clip" style="top: 196px" data-start="44.1" data-duration="4.15" data-track-index="26"><div id="c-caja" class="card"><span class="name">Caja de Crédito Popular</span><span class="sub">devolvió gratis lo empeñado</span></div></div>
+    <div id="w-cosas" class="fixed clip" style="top: 196px" data-start="49.4" data-duration="2.1" data-track-index="27"><div id="c-cosas" class="card"><span class="name">Ropa, herramientas</span><span class="sub">y máquinas de coser</span></div></div>
+    <div id="w-src9" class="fixed src clip" style="top: 1176px" data-start="44.1" data-duration="7.4" data-track-index="28"><span id="t-src9">Fuente: Decreto Ley N.º 15, junio de 1932</span></div>
+    <div id="w-amn" class="fixed clip" style="top: 300px" data-start="52.0" data-duration="1.75" data-track-index="29"><span id="s-amn" class="stamp">AMNISTÍA</span></div>
+    <div id="w-src10" class="fixed src clip" style="top: 1176px" data-start="51.7" data-duration="2.05" data-track-index="30"><span id="t-src10">A presos políticos · Escena ilustrativa</span></div>
+    <div id="w-est" class="fixed clip" style="top: 196px" data-start="55.2" data-duration="4.1" data-track-index="31"><div id="c-est" class="card"><span class="name">Estado con rol social</span><span class="sub">el germen de una idea</span></div></div>
+    <div id="w-ps" class="fixed clip" style="top: 196px" data-start="59.5" data-duration="1.45" data-track-index="32"><div id="c-ps" class="card"><span class="name">Partido Socialista</span><span class="sub">fundado en 1933, con Grove</span></div></div>
+    <div id="w-src11" class="fixed src clip" style="top: 1176px" data-start="59.5" data-duration="1.45" data-track-index="33"><span id="t-src11">Fuente: BCN</span></div>
+
+    <div id="w-rapa" class="fixed clip" style="top: 196px" data-start="62.2" data-duration="2.2" data-track-index="34"><div id="c-rapa" class="card"><span class="name">Relegado a Rapa Nui</span><span class="sub">a ≈3.700 km de Valparaíso</span></div></div>
+    <div id="w-src12" class="fixed src clip" style="top: 1176px" data-start="61.2" data-duration="3.2" data-track-index="35"><span id="t-src12">Mapa: Natural Earth · Ruta ilustrativa</span></div>
+    <div id="w-sen" class="fixed clip" style="top: 196px" data-start="65.2" data-duration="2.7" data-track-index="36"><div id="c-sen" class="card"><span class="name">Senador por Santiago</span><span class="sub">elegido en 1934</span></div></div>
+    <div id="w-src13" class="fixed src clip" style="top: 1176px" data-start="65.2" data-duration="4.95" data-track-index="37"><span id="t-src13">El lema aludía a sus 95 días preso (BCN)</span></div>
+    <div id="w-fin" class="fixed clip" style="top: 196px" data-start="70.45" data-duration="4.1" data-track-index="38"><div id="c-fin" class="card"><span class="name">¿Conocías esta historia?</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 75.2;
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const io = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+      const eOut = (x) => 1 - Math.pow(1 - x, 3);
+      const eIn = (x) => x * x * x;
+      const settle = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(6.5 * x));
+      const mix = (a, b, x) => a + (b - a) * x;
+      const step = (t, hz) => Math.floor(t * hz + 1e-6) / hz; // "time-lapse": los actores avanzan a saltos
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+          return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const C = (hex) => new THREE.Color(hex);
+      const W = 1080, H = 1920, PR = 1.5, CW = 1620, CH = 2880;
+      const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+      const canvas = document.getElementById("w-canvas");
+      const outCtx = canvas.getContext("2d");
+      const glCanvas = mk(CW, CH);
+      const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(PR);
+      renderer.setSize(W, H, false);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xe8d8c0, 200, 600);
+      // Entorno cálido para reflejos suaves (cielo, suelo arena y un panel blanco).
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color("#8fa6b8");
+      const envPanel = (w, h, hex, k, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); };
+      envPanel(12, 12, "#ffffff", 1.6, 0, 10, 0);
+      envPanel(14, 6, "#c9a77a", 1.0, 0, -6, 0);
+      envPanel(6, 6, "#fff2d8", 1.6, 8, 4, 6);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1200);
+      const hemi = new THREE.HemisphereLight(0xcfe2f3, 0x7a5a3c, 0.9);
+      scene.add(hemi);
+      const sunLight = new THREE.DirectionalLight(0xffffff, 2.4);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(4096, 4096);
+      sunLight.shadow.bias = -0.0004;
+      sunLight.shadow.normalBias = 0.03;
+      sunLight.shadow.radius = 3;
+      scene.add(sunLight, sunLight.target);
+      const fillLight = new THREE.DirectionalLight(0xffd9b0, 0.35);
+      fillLight.position.set(-30, 20, -10);
+      scene.add(fillLight);
+
+      // Cielos (degradados) por toma.
+      function skyTex(stops) {
+        const c = mk(4, 256), x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256);
+        stops.forEach(([p, col]) => g.addColorStop(p, col));
+        x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const SKY = {
+        dusk: skyTex([[0, "#1d2a48"], [0.45, "#5b5f7c"], [0.75, "#d99a6a"], [1, "#f2c48d"]]),
+        day: skyTex([[0, "#7fa6c6"], [0.6, "#c4d9e6"], [1, "#efe2c8"]]),
+        warm: skyTex([[0, "#3a2a20"], [1, "#6b4a32"]]),
+        hall: skyTex([[0, "#2a1d16"], [1, "#4a3426"]]),
+        sea: skyTex([[0, "#3d6474"], [1, "#6f97a6"]]),
+      };
+
+      /* ---------- Piezas lisas ---------- */
+      const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, flatShading: false, roughness: 0.8, metalness: 0 }, o));
+      const basic = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color, toneMapped: false }, o));
+      const matCache = {};
+      const M = (color, o) => { const k = color + JSON.stringify(o || {}); return matCache[k] || (matCache[k] = mat(color, o)); };
+      function add(geo, color, x, y, z, parent, o = {}) {
+        const m = new THREE.Mesh(geo, color && (color.isMaterial || Array.isArray(color)) ? color : M(color));
+        m.position.set(x, y, z);
+        m.castShadow = o.cast !== false;
+        m.receiveShadow = o.recv !== false;
+        parent.add(m);
+        return m;
+      }
+      const geoCache = {};
+      const GK = (k, f) => geoCache[k] || (geoCache[k] = f());
+      const cyl = (r1, r2, h, color, x, y, z, parent, o) => add(GK("c" + [r1, r2, h], () => new THREE.CylinderGeometry(r1, r2, h, 40)), color, x, y, z, parent, o);
+      const ball = (r, color, x, y, z, parent, o) => add(GK("s" + r, () => new THREE.SphereGeometry(r, 32, 20)), color, x, y, z, parent, o);
+      const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+      const ell = (parent, m, x, y, z, sx, sy, sz, o) => { const b = ball(1, m, x, y, z, parent, o); b.scale.set(sx, sy, sz); return b; };
+      function roundedGeo(w, h, d, r) {
+        r = Math.min(r, Math.min(w, h, d) / 2 - 0.001);
+        const s = new THREE.Shape();
+        const x = -w / 2 + r, y = -h / 2 + r, iw = w - 2 * r, ih = h - 2 * r;
+        s.moveTo(x, y - r);
+        s.lineTo(x + iw, y - r);
+        s.absarc(x + iw, y, r, -Math.PI / 2, 0, false);
+        s.lineTo(x + iw + r, y + ih);
+        s.absarc(x + iw, y + ih, r, 0, Math.PI / 2, false);
+        s.lineTo(x, y + ih + r);
+        s.absarc(x, y + ih, r, Math.PI / 2, Math.PI, false);
+        s.lineTo(x - r, y);
+        s.absarc(x, y, r, Math.PI, Math.PI * 1.5, false);
+        const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelOffset: -r, bevelSegments: 4, curveSegments: 6 });
+        g.translate(0, 0, -(d - 2 * r) / 2);
+        return g;
+      }
+      const rgeo = (w, h, d, r) => GK("r" + [w, h, d, r], () => roundedGeo(w, h, d, r));
+      const rb = (w, h, d, r, color, x, y, z, parent, o) => add(rgeo(w, h, d, r), color, x, y, z, parent, o);
+      const lathe = (pts, color, x, y, z, parent, o) => add(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p[0], p[1])), 48), color, x, y, z, parent, o);
+      const painters = [];
+      function paintTex(w, h, draw) {
+        const c = mk(w, h);
+        const tx = new THREE.CanvasTexture(c);
+        tx.colorSpace = THREE.SRGBColorSpace;
+        tx.anisotropy = 8;
+        const run = () => { const x = c.getContext("2d"); x.clearRect(0, 0, w, h); draw(x, w, h); tx.needsUpdate = true; };
+        run();
+        painters.push(run);
+        return tx;
+      }
+      function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+      function txt(c, s, x, y, font, color, align = "center") { c.font = font; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle"; c.fillText(s, x, y); }
+      const MONT = (px) => "700 " + px + "px Montserrat, sans-serif";
+      const COND = (px) => "700 " + px + "px BahnC, Bahnschrift, sans-serif";
+      function plane(w, h, tex, x, y, z, parent, o = {}) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), o.lit ? mat("#ffffff", { map: tex, roughness: 0.85, transparent: !!o.transparent }) : basic("#ffffff", { map: tex, transparent: o.transparent !== false }));
+        m.position.set(x, y, z);
+        m.castShadow = false; m.receiveShadow = !!o.lit;
+        parent.add(m);
+        return m;
+      }
+      const puffCanvas = mk(128, 128);
+      {
+        const p = puffCanvas.getContext("2d"), g = p.createRadialGradient(64, 64, 4, 64, 64, 64);
+        g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.5, "rgba(255,255,255,0.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        p.fillStyle = g; p.fillRect(0, 0, 128, 128);
+      }
+      const puffTex = new THREE.CanvasTexture(puffCanvas);
+      const glowMat = (color, op = 0, add = true) => new THREE.SpriteMaterial({ map: puffTex, color, transparent: true, opacity: op, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: false });
+      const glowSprite = (parent, color, op, sx, sy, x, y, z, m) => { const s = new THREE.Sprite(m || glowMat(color, op)); s.scale.set(sx, sy, 1); s.position.set(x, y, z); parent.add(s); return s; };
+      const dmy = new THREE.Object3D();
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      const flagTex = paintTex(300, 200, (c, w, h) => {
+        c.fillStyle = "#ececec"; c.fillRect(0, 0, w, h / 2); c.fillStyle = "#b3202a"; c.fillRect(0, h / 2, w, h / 2); c.fillStyle = "#1f3f8a"; c.fillRect(0, 0, w / 3, h / 2);
+        c.fillStyle = "#ffffff"; c.beginPath();
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 13 : 32; c.lineTo(50 + Math.cos(a) * r, 50 + Math.sin(a) * r); }
+        c.closePath(); c.fill();
+      });
+      function flag(parent, x, y, z, s = 1) {
+        cyl(0.03 * s, 0.03 * s, 2.4 * s, "#3b3530", x, y + 1.2 * s, z, parent);
+        const f = plane(0.9 * s, 0.6 * s, flagTex, x + 0.46 * s, y + 2.1 * s, z, parent, { transparent: false });
+        f.material.side = THREE.DoubleSide;
+        return f;
+      }
+
+      /* ---------- PERSONAS (cápsulas con sombrero, más grandes que lo real, como en una maqueta) ---------- */
+      const bodyGeo = new THREE.CapsuleGeometry(0.11, 0.36, 4, 12);
+      const headGeo = new THREE.SphereGeometry(0.085, 20, 14);
+      const hatGeo = new THREE.CylinderGeometry(0.075, 0.08, 0.07, 18);
+      const brimGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.015, 24);
+      const COATS = ["#3b3a3f", "#5a4636", "#2e3a4f", "#6f6658", "#4a4a44", "#7b5b42", "#2f2f33", "#8a7d6a", "#5f2f2a"];
+      function people(parent, n, seed, o = {}) {
+        const r = rng(seed);
+        const sc = o.scale || 1.25;
+        const body = new THREE.InstancedMesh(bodyGeo, mat("#ffffff", { roughness: 0.75 }), n);
+        const head = new THREE.InstancedMesh(headGeo, mat("#d9ae8c", { roughness: 0.6 }), n);
+        const hat = new THREE.InstancedMesh(hatGeo, mat("#2a2622", { roughness: 0.7 }), n);
+        const brim = new THREE.InstancedMesh(brimGeo, mat("#2a2622", { roughness: 0.7 }), n);
+        [body, head, hat, brim].forEach((m) => { m.castShadow = true; m.receiveShadow = true; parent.add(m); });
+        const cols = o.colors || COATS;
+        const hats = [];
+        for (let i = 0; i < n; i++) { body.setColorAt(i, C(cols[Math.floor(r() * cols.length)])); hats.push(o.noHats ? false : r() < 0.75); }
+        const P = { body, head, hat, brim, n, sc, hats, ph: Array.from({ length: n }, () => r()) };
+        P.set = (i, x, y, z, s = 1, ry = 0) => {
+          const k = Math.max(0.001, s) * sc;
+          dmy.rotation.set(0, ry, 0); dmy.scale.setScalar(k);
+          dmy.position.set(x, y + 0.29 * k, z); dmy.updateMatrix(); body.setMatrixAt(i, dmy.matrix);
+          dmy.position.set(x, y + 0.665 * k, z); dmy.updateMatrix(); head.setMatrixAt(i, dmy.matrix);
+          const hk = hats[i] ? k : 0.0001;
+          dmy.scale.setScalar(hk);
+          dmy.position.set(x, y + 0.75 * k, z); dmy.updateMatrix(); hat.setMatrixAt(i, dmy.matrix);
+          dmy.position.set(x, y + 0.72 * k, z); dmy.updateMatrix(); brim.setMatrixAt(i, dmy.matrix);
+        };
+        P.done = () => { [body, head, hat, brim].forEach((m) => { m.instanceMatrix.needsUpdate = true; }); };
+        P.hideAll = () => { for (let i = 0; i < n; i++) P.set(i, 0, -50, 0, 0.001); P.done(); };
+        return P;
+      }
+
+      /* ---------- 1. SANTIAGO 1932 (maqueta al atardecer) ---------- */
+      const citySet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#6d655c", { roughness: 0.95 }), 0, 0, 0, citySet, { cast: false });
+      const FACADES = ["#efe6d2", "#e9d9b5", "#c98d6a", "#e8cf8f", "#b9d1bf", "#a9c3d6", "#b0623f", "#ddd3c2", "#d6b892"];
+      const winGeo = new THREE.PlaneGeometry(0.34, 0.48);
+      const winList = [];
+      const cityBlocks = [];
+      const crng = rng(1932);
+      const isFactory = (i, j) => (i <= -2 && j >= 2);
+      for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
+        const cx = i * 13, cz = j * 13;
+        if (i === 0 && j === 0) continue; // plaza
+        if (isFactory(i, j)) continue;
+        // Manzana: base de vereda + 4 a 6 edificios en el perímetro.
+        rb(10.6, 0.16, 10.6, 0.05, "#a59a8a", cx, 0.08, cz, citySet, { cast: false });
+        const parts = [[-2.5, -2.5, 4.6, 4.6], [2.5, -2.5, 4.6, 4.6], [-2.5, 2.5, 4.6, 4.6], [2.5, 2.5, 4.6, 4.6]];
+        parts.forEach(([dx, dz, w, d]) => {
+          const floors = 2 + Math.floor(crng() * 3) + (Math.abs(i) + Math.abs(j) < 3 ? 1 : 0);
+          const h = floors * 1.0 + 0.3;
+          const ww = w - crng() * 0.4, dd = d - crng() * 0.4;
+          const x = cx + dx, z = cz + dz;
+          const col = FACADES[Math.floor(crng() * FACADES.length)];
+          rb(ww, h, dd, 0.08, M(col, { roughness: 0.85 }), x, h / 2 + 0.16, z, citySet);
+          rb(ww + 0.12, 0.14, dd + 0.12, 0.04, M("#8d8273", { roughness: 0.8 }), x, h + 0.2, z, citySet);
+          if (crng() < 0.3) rb(ww * 0.4, 0.5, dd * 0.3, 0.06, M("#7a7068"), x + 0.4, h + 0.45, z - 0.5, citySet);
+          // Ventanas en las 4 caras.
+          for (let f = 0; f < floors; f++) {
+            const y = 0.16 + 0.55 + f * 1.0;
+            const nx = Math.max(2, Math.floor(ww / 0.9)), nz = Math.max(2, Math.floor(dd / 0.9));
+            for (let k = 0; k < nx; k++) {
+              const wx = x - ww / 2 + (k + 0.5) * (ww / nx);
+              winList.push([wx, y, z + dd / 2 + 0.012, 0], [wx, y, z - dd / 2 - 0.012, Math.PI]);
+            }
+            for (let k = 0; k < nz; k++) {
+              const wz = z - dd / 2 + (k + 0.5) * (dd / nz);
+              winList.push([x + ww / 2 + 0.012, y, wz, Math.PI / 2], [x - ww / 2 - 0.012, y, wz, -Math.PI / 2]);
+            }
+          }
+        });
+        if (crng() < 0.5) { const t = group(citySet, cx + (crng() - 0.5) * 2, 0, cz + 5.6); cyl(0.08, 0.1, 0.8, "#5a4232", 0, 0.4, 0, t); ball(0.55, "#5e8a45", 0, 1.1, 0, t); }
+      }
+      const winMesh = new THREE.InstancedMesh(winGeo, basic("#ffffff"), winList.length);
+      const winOrder = winList.map((w, i) => ({ i, k: crng() }));
+      winList.forEach(([x, y, z, ry], i) => { dmy.position.set(x, y, z); dmy.rotation.set(0, ry, 0); dmy.scale.set(1, 1, 1); dmy.updateMatrix(); winMesh.setMatrixAt(i, dmy.matrix); });
+      winMesh.castShadow = false; winMesh.receiveShadow = false;
+      citySet.add(winMesh);
+      const winLit = winList.map(() => crng() < 0.62);
+      const WARM = C("#ffcf86"), DARKW = C("#2b2622"), DIMW = C("#5a4a3a");
+      let winState = -1;
+      function setWindows(off) {
+        // off: 0 = todas encendidas (según azar), 1 = apagadas. Se apagan en orden aleatorio.
+        const key = Math.round(off * 60);
+        if (key === winState) return;
+        winState = key;
+        winOrder.forEach(({ i, k }) => winMesh.setColorAt(i, winLit[i] && k >= off ? WARM : (winLit[i] ? DIMW : DARKW)));
+        winMesh.instanceColor.needsUpdate = true;
+      }
+      setWindows(0);
+      // Plaza de Armas: pasto, árboles, pileta y una torre de iglesia.
+      rb(10.6, 0.2, 10.6, 0.05, "#7f9a5a", 0, 0.1, 0, citySet, { cast: false });
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; const t = group(citySet, Math.cos(a) * 3.8, 0, Math.sin(a) * 3.8); cyl(0.08, 0.1, 0.7, "#5a4232", 0, 0.35, 0, t); ball(0.6, "#5e8a45", 0, 1.05, 0, t); }
+      cyl(0.9, 1.0, 0.3, "#d8d0c0", 0, 0.3, 0, citySet);
+      cyl(0.7, 0.7, 0.05, basic("#7fa6b5"), 0, 0.46, 0, citySet, { cast: false });
+      {
+        const ch = group(citySet, -6.5, 0, -2);
+        rb(3.4, 3.2, 8.5, 0.1, "#e6dccb", 0, 1.76, 0, ch);
+        rb(1.8, 7.5, 1.8, 0.1, "#e6dccb", 0, 3.9, 4.2, ch);
+        rb(2.0, 0.25, 2.0, 0.05, "#bdb2a0", 0, 7.7, 4.2, ch);
+        ball(0.75, "#8b9aa0", 0, 8.1, 4.2, ch);
+        cyl(0.05, 0.05, 1.0, "#3b3530", 0, 9.1, 4.2, ch);
+      }
+      // Fábricas: galpones de ladrillo y chimeneas con humo.
+      const smokes = [];
+      [[-2, 2], [-3, 2], [-4, 2], [-2, 3], [-3, 3], [-4, 3], [-2, 4], [-3, 4], [-4, 4]].forEach(([i, j], n) => {
+        const cx = i * 13, cz = j * 13;
+        rb(10.6, 0.16, 10.6, 0.05, "#857a6c", cx, 0.08, cz, citySet, { cast: false });
+        rb(8.5, 2.2, 4.0, 0.1, "#94543c", cx, 1.26, cz - 2.2, citySet);
+        rb(8.7, 0.3, 4.2, 0.08, "#5f5a55", cx, 2.5, cz - 2.2, citySet);
+        rb(5.0, 1.6, 3.6, 0.1, "#a8664a", cx - 1.5, 0.96, cz + 2.4, citySet);
+        if (n % 2 === 0) {
+          const chx = cx + 2.8, chz = cz + 2.6;
+          cyl(0.32, 0.42, 9, "#7a3f2d", chx, 4.66, chz, citySet);
+          cyl(0.38, 0.38, 0.3, "#5a2e22", chx, 9.1, chz, citySet);
+          for (let k = 0; k < 6; k++) smokes.push({ s: glowSprite(citySet, "#c9c2b8", 0, 1, 1, chx, 9.3, chz, glowMat("#bdb6ad", 0, false)), x: chx, z: chz, k, n });
+        }
+        // Ventanas de fundición encendidas.
+        for (let k = 0; k < 6; k++) winList.length; // (reservado)
+      });
+      const furnace = [];
+      [[-2, 2], [-3, 3], [-2, 4], [-4, 2]].forEach(([i, j]) => { const g = glowSprite(citySet, "#ff9a40", 0.6, 4, 2, i * 13, 1.2, j * 13 - 0.1); furnace.push(g); });
+      // Tranvías amarillos que avanzan a saltos.
+      const trams = [0, 1].map((k) => {
+        const g = group(citySet);
+        rb(2.4, 0.95, 0.9, 0.12, "#d6a83e", 0, 0.62, 0, g);
+        rb(2.5, 0.12, 1.0, 0.05, "#6b5a48", 0, 1.15, 0, g);
+        rb(2.2, 0.32, 0.92, 0.04, basic("#ffd99a"), 0, 0.78, 0, g, { cast: false });
+        cyl(0.012, 0.012, 1.2, "#2a2622", 0.4, 1.7, 0, g);
+        return { g, k };
+      });
+      // Olla común: fila de personas hacia una olla humeante.
+      const olla = group(citySet, 0, 0.2, 2.45);
+      cyl(0.48, 0.42, 0.55, M("#3a3634", { metalness: 0.5, roughness: 0.4 }), 0, 0.5, 0, olla);
+      cyl(0.5, 0.5, 0.05, M("#2a2624", { metalness: 0.5, roughness: 0.4 }), 0, 0.78, 0, olla);
+      const fireG = glowSprite(olla, "#ff8a30", 0.9, 1.4, 0.8, 0, 0.18, 0);
+      const steams = [0, 1, 2, 3].map((k) => glowSprite(olla, "#ffffff", 0, 0.8, 0.8, 0, 1.0, 0, glowMat("#f4efe8", 0, false)));
+      rb(1.6, 0.08, 0.7, 0.03, "#7a5232", -0.2, 0.75, -0.9, olla);
+      const queue = people(citySet, 16, 77);
+      const cityCrowd = people(citySet, 60, 91, { scale: 1.3 });
+
+      /* ---------- 2. OFICINA SALITRERA (maqueta, mediodía en el desierto) ---------- */
+      const salSet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#c9a26a", { roughness: 0.95 }), 0, 0, 0, salSet, { cast: false });
+      [[-40, -60, 30, 6, 20], [30, -70, 26, 5, 18], [70, -30, 20, 4, 16], [-70, -20, 24, 5, 14]].forEach(([x, z, sx, sy, sz]) => ell(salSet, M("#b98c58", { roughness: 0.95 }), x, 0, z, sx, sy, sz, { cast: false }));
+      {
+        const o = salSet;
+        rb(10, 3.4, 5, 0.12, "#8f8377", -3, 1.7, -2, o);
+        rb(10.4, 0.25, 5.4, 0.06, "#6d6862", -3, 3.5, -2, o);
+        rb(6, 2.4, 4, 0.12, "#9d8f80", 6, 1.2, -4, o);
+        rb(6.3, 0.22, 4.3, 0.06, "#6d6862", 6, 2.5, -4, o);
+        cyl(0.55, 0.75, 13, "#7d4a34", 2.2, 6.5, -6, o);
+        cyl(0.62, 0.62, 0.35, "#5a2e22", 2.2, 13.1, -6, o);
+        [[-6, 6, 3.4], [-1.5, 7.5, 2.6], [3.5, 6.5, 3.0], [8.5, 5.0, 2.2]].forEach(([x, z, s]) => ell(o, M("#f1ece2", { roughness: 0.9 }), x, 0, z, s, s * 0.55, s, { cast: true }));
+        // Vía férrea con carros detenidos.
+        rb(30, 0.06, 0.2, 0.02, "#4a4038", 0, 0.05, 2.6, o, { cast: false });
+        rb(30, 0.06, 0.2, 0.02, "#4a4038", 0, 0.05, 3.4, o, { cast: false });
+        for (let x = -15; x <= 15; x += 0.8) rb(0.18, 0.05, 1.3, 0.02, "#6b5440", x, 0.03, 3.0, o, { cast: false });
+        [-8, -5.6, -3.2].forEach((x) => { rb(2.0, 0.8, 1.2, 0.08, "#5a4a3e", x, 0.75, 3.0, o); ell(o, M("#f1ece2"), x, 1.15, 3.0, 0.8, 0.3, 0.45); });
+        // Letrero de cierre (tablas cruzadas).
+        const sg = group(o, 10, 0, 4.5);
+        cyl(0.07, 0.07, 2.2, "#6b5440", -0.9, 1.1, 0, sg); cyl(0.07, 0.07, 2.2, "#6b5440", 0.9, 1.1, 0, sg);
+        const st = paintTex(512, 220, (c, w, h) => { c.fillStyle = "#c9b28a"; rr(c, 0, 0, w, h, 16); c.fill(); c.strokeStyle = "#6b5440"; c.lineWidth = 10; c.stroke(); txt(c, "CERRADO", w / 2, h / 2 + 6, COND(130), "#5a2a1e"); });
+        plane(2.4, 1.03, st, 0, 1.8, 0.09, sg, { lit: true, transparent: false });
+        [-1, 1].forEach((s) => { const b = rb(2.9, 0.18, 0.06, 0.02, "#7a6048", 0, 1.8, 0.16, sg); b.rotation.z = s * 0.32; });
+      }
+      const dust = [0, 1, 2, 3, 4].map((k) => glowSprite(salSet, "#e8d2a8", 0, 3, 1.6, -10 + k * 5, 0.8, 8, glowMat("#e3cba0", 0, false)));
+
+      /* ---------- 3. LA MONEDA Y SU PLAZA (protesta y, más tarde, el árbol) ---------- */
+      const monSet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#8a8174", { roughness: 0.95 }), 0, 0, 0, monSet, { cast: false });
+      rb(44, 0.16, 26, 0.05, "#bdb19c", 0, 0.08, 18, monSet, { cast: false });
+      {
+        const g = group(monSet, 0, 0, 0);
+        const stone = M("#e8dfcb", { roughness: 0.85 }), stone2 = M("#d3c6ac", { roughness: 0.85 }), dark = M("#2a2a2e", { roughness: 0.4, metalness: 0.2 });
+        rb(30.4, 0.6, 14.4, 0.06, stone2, 0, 0.3, 0, g);
+        rb(30, 5.0, 14, 0.12, stone, 0, 2.9, 0, g);
+        rb(30.6, 0.36, 14.6, 0.06, stone2, 0, 5.5, 0, g);
+        rb(29.6, 0.3, 13.6, 0.05, "#7a746c", 0, 5.75, 0, g);
+        // Balaustrada con jarrones.
+        const posts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.42, 16), stone2, 88);
+        for (let k = 0; k < 88; k++) { dmy.position.set(-15 + k * (30 / 87), 5.9, 7.1); dmy.rotation.set(0, 0, 0); dmy.scale.set(1, 1, 1); dmy.updateMatrix(); posts.setMatrixAt(k, dmy.matrix); }
+        posts.castShadow = true; g.add(posts);
+        rb(30.4, 0.12, 0.3, 0.04, stone2, 0, 6.15, 7.1, g);
+        for (let x = -14.5; x <= 14.6; x += 2.9) { rb(0.36, 0.3, 0.36, 0.05, stone2, x, 6.35, 7.1, g); ell(g, stone, x, 6.72, 7.1, 0.16, 0.24, 0.16); }
+        for (let x = -14; x <= 14.01; x += 1.45) {
+          if (Math.abs(x) < 3.2) continue;
+          [1.9, 4.0].forEach((y) => { rb(0.78, 1.3, 0.08, 0.03, stone2, x, y, 7.04, g); rb(0.56, 1.06, 0.1, 0.02, dark, x, y, 7.06, g, { cast: false }); });
+        }
+        rb(6.2, 6.4, 1.2, 0.1, stone, 0, 3.2, 7.5, g);
+        [-2.2, -0.75, 0.75, 2.2].forEach((x) => cyl(0.24, 0.26, 4.8, stone2, x, 3.0, 8.2, g));
+        rb(1.5, 2.4, 0.12, 0.04, dark, 0, 1.8, 8.12, g, { cast: false });
+        rb(6.6, 1.0, 1.4, 0.08, stone2, 0, 6.7, 7.5, g);
+        flag(g, 0, 7.2, 7.4, 1.4);
+      }
+      // Árboles y faroles de la plaza.
+      for (let k = 0; k < 8; k++) [-1, 1].forEach((s) => { const t = group(monSet, s * (16 + (k % 2)), 0, 10 + k * 3); cyl(0.12, 0.15, 1.2, "#5a4232", 0, 0.6, 0, t); ball(1.1, "#5f8b48", 0, 1.9, 0, t); });
+      const monCrowd = people(monSet, 230, 404);
+      const monPts = (() => { const r = rng(55), a = []; for (let i = 0; i < 230; i++) a.push([(r() - 0.5) * 24, 10.2 + Math.pow(r(), 0.8) * 13, r()]); return a; })();
+      const signs = [];
+      {
+        const r = rng(12);
+        const SLOGANS = ["¡PAN!", "¡TRABAJO!", "¡PAN Y TRABAJO!", "¡CESANTES!"];
+        SLOGANS.forEach((s, k) => {
+          const tx = paintTex(320, 150, (c, w, h) => { c.fillStyle = "#efe8d8"; c.fillRect(0, 0, w, h); txt(c, s, w / 2, h / 2 + 4, COND(s.length > 10 ? 52 : 74), "#2a2420"); });
+          for (let n = 0; n < 3; n++) {
+            const g = group(monSet, (r() - 0.5) * 20, 0, 11 + r() * 9);
+            cyl(0.03, 0.03, 1.3, "#6b5440", 0, 0.65, 0, g);
+            plane(1.2, 0.56, tx, 0, 1.45, 0.02, g, { lit: true, transparent: false }).material.side = THREE.DoubleSide;
+            signs.push({ g, at: 15.3 + r() * 1.6, ph: r() });
+          }
+        });
+      }
+      // Árbol que brota en la plaza (el "germen").
+      const tree = group(monSet, 0, 0, 16);
+      cyl(1.5, 1.6, 0.55, "#b8ab94", 0, 0.28, 0, tree);
+      cyl(1.35, 1.35, 0.06, "#5a3f2a", 0, 0.56, 0, tree, { cast: false });
+      const trunk = cyl(0.16, 0.26, 3.2, "#6b4a33", 0, 1.6, 0, tree);
+      const canopy = [[0, 4.0, 0, 1.5], [1.0, 3.6, 0.3, 1.0], [-1.0, 3.7, -0.2, 1.1], [0.2, 3.5, -1.0, 1.0], [-0.3, 3.4, 1.0, 1.0], [0.4, 4.7, 0.2, 1.0]].map(([x, y, z, r]) => ({ b: ball(r, "#6fa24a", x, y, z, tree), x, y, z }));
+      const sprout = [ell(tree, M("#8cc45a"), 0.12, 0.7, 0, 0.18, 0.08, 0.1), ell(tree, M("#8cc45a"), -0.12, 0.72, 0, 0.18, 0.08, 0.1)];
+      const seedB = ell(tree, M("#7a5a3a"), 0, 0.62, 0, 0.12, 0.09, 0.09);
+      const treePeople = people(monSet, 26, 808);
+
+      /* ---------- 4. BASE AÉREA DE EL BOSQUE (maqueta) ---------- */
+      const baseSet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#7f9e58", { roughness: 0.95 }), 0, 0, 0, baseSet, { cast: false });
+      rb(70, 0.06, 5, 0.03, "#b8a07a", 0, 0.03, 1, baseSet, { cast: false });
+      [-14, -4.5, 5].forEach((x) => {
+        const hg = group(baseSet, x, 0, -11);
+        const g1 = new THREE.CylinderGeometry(3.2, 3.2, 8, 48, 1, true, Math.PI / 2, Math.PI);
+        g1.rotateX(Math.PI / 2);
+        const sh = add(g1, M("#a49d8f", { roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }), 0, 0, 0, hg);
+        const back = add(new THREE.CircleGeometry(3.2, 40, 0, Math.PI), M("#8e877a", { side: THREE.DoubleSide }), 0, 0, -4, hg);
+        add(new THREE.CircleGeometry(3.2, 40, 0, Math.PI), M("#2a2622", { side: THREE.DoubleSide }), 0, 0, 3.98, hg, { cast: false });
+        rb(6.8, 0.2, 9, 0.05, "#8a8274", 0, 0.1, 0, hg, { cast: false });
+      });
+      {
+        const tw = group(baseSet, 14, 0, -9);
+        rb(2, 4, 2, 0.1, "#d8cdb6", 0, 2, 0, tw);
+        rb(2.6, 1.2, 2.6, 0.1, basic("#d9eef0"), 0, 4.6, 0, tw, { cast: false });
+        rb(2.9, 0.2, 2.9, 0.06, "#5f5a55", 0, 5.3, 0, tw);
+        flag(tw, 0, 5.4, 0, 1.2);
+      }
+      const PLANE_C = M("#a8a483", { roughness: 0.55, metalness: 0.2 }), WING_C = M("#cfc8a6", { roughness: 0.6 }), DARK_C = M("#3a3a32", { roughness: 0.5 });
+      function biplane(parent) {
+        const g = group(parent);
+        const body = new THREE.LatheGeometry([[0, 0], [0.16, 0.06], [0.24, 0.45], [0.23, 1.2], [0.12, 2.3], [0.04, 2.7]].map((p) => new THREE.Vector2(p[0], p[1])), 40);
+        body.rotateZ(Math.PI / 2); body.translate(1.25, 0, 0);
+        add(body, PLANE_C, 0, 0, 0, g);
+        rb(0.62, 0.05, 4.2, 0.02, WING_C, 0.55, 0.55, 0, g);
+        rb(0.56, 0.05, 3.8, 0.02, WING_C, 0.6, -0.16, 0, g);
+        [-1.4, -0.55, 0.55, 1.4].forEach((z) => cyl(0.02, 0.02, 0.72, DARK_C, 0.55, 0.2, z, g));
+        rb(0.42, 0.04, 1.3, 0.02, WING_C, -1.3, 0.05, 0, g);
+        rb(0.42, 0.46, 0.04, 0.02, PLANE_C, -1.35, 0.26, 0, g);
+        ball(0.2, DARK_C, 0.2, 0.2, 0, g);
+        const prop = group(g, 1.3, 0, 0);
+        ball(0.07, DARK_C, 0, 0, 0, prop);
+        rb(0.04, 1.0, 0.08, 0.02, "#5a4232", 0.02, 0, 0, prop);
+        [-0.3, 0.3].forEach((z) => { cyl(0.13, 0.13, 0.06, DARK_C, 0.55, -0.48, z, g).rotation.x = Math.PI / 2; cyl(0.015, 0.015, 0.4, DARK_C, 0.55, -0.3, z * 0.6, g); });
+        g.scale.setScalar(1.3);
+        return { g, prop };
+      }
+      const planes = [0, 1, 2, 3].map((k) => Object.assign(biplane(baseSet), { k }));
+      const troops = people(baseSet, 32, 333, { colors: ["#5d6142", "#565a3d", "#62664a"], noHats: true });
+      const truck = group(baseSet, -10, 0, 7);
+      rb(2.6, 1.0, 1.2, 0.12, "#4d5238", 0, 0.75, 0, truck); rb(1.0, 0.9, 1.1, 0.1, "#3e4230", 1.6, 0.7, 0, truck);
+      [[-0.8, 0.6], [-0.8, -0.6], [1.5, 0.6], [1.5, -0.6]].forEach(([x, z]) => { const w = cyl(0.25, 0.25, 0.18, "#1e1e1e", x, 0.25, z, truck); w.rotation.x = Math.PI / 2; });
+
+      /* ---------- 5. CALENDARIO (escritorio, plano íntimo) ---------- */
+      const calSet = group(scene);
+      rb(16, 0.5, 10, 0.12, M("#6b4528", { roughness: 0.55 }), 0, -0.25, 1, calSet, { cast: false });
+      const cal = group(calSet, 0, 0, 0);
+      rb(3.4, 4.7, 0.16, 0.08, "#3b2a1e", 0, 2.35, -0.1, cal);
+      const calHead = paintTex(600, 170, (c, w, h) => { c.fillStyle = "#8e2a22"; rr(c, 0, 0, w, h, 14); c.fill(); txt(c, "JUNIO · 1932", w / 2, h / 2 + 6, COND(100), "#f3e8d4"); });
+      plane(3.0, 0.85, calHead, 0, 4.15, 0.0, cal, { lit: true, transparent: false });
+      const DAYS = ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"];
+      const pages = [];
+      for (let d = 16; d >= 4; d--) {
+        const wd = new Date(Date.UTC(1932, 5, d)).getUTCDay();
+        const tx = paintTex(512, 520, (c, w, h) => {
+          c.fillStyle = "#f4eee0"; c.fillRect(0, 0, w, h);
+          c.strokeStyle = "#cbbfa6"; c.lineWidth = 4; c.strokeRect(10, 10, w - 20, h - 20);
+          txt(c, String(d), w / 2, h * 0.46, MONT(300), wd === 0 ? "#b0261e" : "#2a2420");
+          txt(c, DAYS[wd], w / 2, h * 0.84, COND(64), wd === 0 ? "#b0261e" : "#5a5046");
+        });
+        const hinge = group(cal, 0, 3.66, 0.02 + (16 - d) * 0.006);
+        const p = plane(3.0, 3.05, tx, 0, -1.525, 0, hinge, { lit: true, transparent: false });
+        p.material.side = THREE.DoubleSide;
+        pages.push({ d, hinge, p });
+      }
+      pages.reverse(); // pages[0] = día 4 (al frente)
+      {
+        lathe([[0, 0], [0.42, 0], [0.45, 0.1], [0.42, 0.5], [0.2, 0.62], [0.18, 0.75], [0, 0.75]], M("#1d2a33", { roughness: 0.15, metalness: 0.3 }), 2.8, 0, 1.2, calSet);
+        const pen = cyl(0.05, 0.05, 1.6, M("#2a1c14", { roughness: 0.3 }), 2.6, 0.06, 2.4, calSet); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.6;
+        const np = paintTex(700, 500, (c, w, h) => {
+          c.fillStyle = "#e9e1cf"; c.fillRect(0, 0, w, h);
+          txt(c, "EL NOTICIERO", w / 2, 60, COND(80), "#2a2420");
+          c.fillStyle = "#2a2420"; c.fillRect(30, 108, w - 60, 4);
+          txt(c, "¡NUEVA JUNTA", w / 2, 175, MONT(66), "#2a2420"); txt(c, "DE GOBIERNO!", w / 2, 250, MONT(66), "#2a2420");
+          c.fillStyle = "#8a8070"; for (let k = 0; k < 7; k++) c.fillRect(40 + (k % 2) * 330, 310 + Math.floor(k / 2) * 46, 290, 14);
+        });
+        const n = plane(3.4, 2.4, np, -2.9, 0.012, 1.8, calSet, { lit: true, transparent: false }); n.rotation.x = -Math.PI / 2; n.rotation.z = 0.25;
+      }
+      const lampG = glowSprite(calSet, "#ffd9a0", 0.35, 9, 9, -3, 4, -2);
+
+      /* ---------- 6. CAJA DE CRÉDITO POPULAR ("la tía rica") ---------- */
+      const cajaSet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#8b847a", { roughness: 0.95 }), 0, 0, 0, cajaSet, { cast: false });
+      rb(60, 0.16, 3.2, 0.04, "#b5ab9a", 0, 0.08, 1.2, cajaSet, { cast: false });
+      function facade(parent, x, w, h, col, label) {
+        const g = group(parent, x, 0, -3);
+        rb(w, h, 6, 0.1, M(col, { roughness: 0.85 }), 0, h / 2, 0, g);
+        rb(w + 0.2, 0.3, 6.2, 0.06, "#8d8273", 0, h + 0.1, 0, g);
+        const tx = paintTex(512, Math.round(512 * h / w), (c, cw, chh) => {
+          c.fillStyle = col; c.fillRect(0, 0, cw, chh);
+          const fl = Math.floor(h / 2.2), nx = Math.max(2, Math.floor(w / 1.6));
+          for (let f = 0; f < fl; f++) for (let k = 0; k < nx; k++) {
+            const wx = (k + 0.5) * cw / nx, wy = chh - (f + 0.62) * chh / fl * (h - 0.6) / h - (label && f === 0 ? 0 : 0);
+            if (label && f === 0 && Math.abs(k + 0.5 - nx / 2) < 1.1) continue;
+            c.fillStyle = "rgba(0,0,0,0.12)"; c.fillRect(wx - 30, wy - 62, 60, 110);
+            c.fillStyle = "#2f2b28"; c.fillRect(wx - 24, wy - 56, 48, 96);
+            c.fillStyle = "rgba(255,240,210,0.25)"; c.fillRect(wx - 24, wy - 56, 48, 10);
+          }
+          if (label) {
+            c.fillStyle = "#3a2c22"; c.fillRect(cw / 2 - 70, chh - 230, 140, 230);
+            c.fillStyle = "#2a2018"; rr(c, 16, chh * 0.42, cw - 32, 70, 8); c.fill();
+            c.font = COND(44); const fw = c.measureText(label).width;
+            txt(c, label, cw / 2, chh * 0.42 + 37, COND(Math.floor(44 * Math.min(1, (cw - 70) / fw))), "#e9d9a8");
+          }
+        });
+        plane(w, h, tx, 0, h / 2, 3.02, g, { lit: true, transparent: false });
+        return g;
+      }
+      facade(cajaSet, -9.2, 7, 6.6, "#c98d6a");
+      const cajaB = facade(cajaSet, 0, 9, 8.8, "#e8dcc2", "CAJA DE CRÉDITO POPULAR");
+      facade(cajaSet, 9.4, 7.6, 5.4, "#b9d1bf");
+      facade(cajaSet, 17.6, 6.6, 7.2, "#e8cf8f");
+      // Letrero luminoso en la azotea: "LA TÍA RICA" (se enciende letra a letra).
+      const marq = { c: mk(1024, 220), key: -1 };
+      marq.x = marq.c.getContext("2d");
+      marq.tx = new THREE.CanvasTexture(marq.c); marq.tx.colorSpace = THREE.SRGBColorSpace;
+      function drawMarquee(k) {
+        const key = Math.round(k * 40);
+        if (key === marq.key) return;
+        marq.key = key;
+        const c = marq.x, w = 1024, h = 220;
+        c.clearRect(0, 0, w, h);
+        c.fillStyle = "#2a1f18"; rr(c, 6, 6, w - 12, h - 12, 26); c.fill();
+        c.strokeStyle = "#8e6a3a"; c.lineWidth = 8; c.stroke();
+        const s = "LA TÍA RICA", n = s.length;
+        c.font = COND(150); c.textBaseline = "middle"; c.textAlign = "left";
+        const tw = c.measureText(s).width; let x = (w - tw) / 2;
+        for (let i = 0; i < n; i++) {
+          const on = k * n > i;
+          c.fillStyle = on ? "#ffe6a8" : "#5a4a38";
+          c.shadowColor = on ? "rgba(255,200,90,0.95)" : "transparent"; c.shadowBlur = on ? 28 : 0;
+          c.fillText(s[i], x, h / 2 + 8); x += c.measureText(s[i]).width;
+        }
+        c.shadowBlur = 0;
+        for (let i = 0; i < 26; i++) { const bx = 30 + i * (w - 60) / 25; [22, h - 22].forEach((by) => { c.fillStyle = k > i / 26 ? "#ffe0a0" : "#4a3a2a"; c.beginPath(); c.arc(bx, by, 7, 0, Math.PI * 2); c.fill(); }); }
+        marq.tx.needsUpdate = true;
+      }
+      drawMarquee(0);
+      const marqM = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 1.42), basic("#ffffff", { map: marq.tx, transparent: true }));
+      marqM.position.set(0, 10.3, 0.2); cajaB.add(marqM);
+      [-2.6, 2.6].forEach((x) => cyl(0.06, 0.06, 1.6, "#3b3530", x, 9.2, 0.1, cajaB));
+      const marqGlow = glowSprite(cajaB, "#ffcf7a", 0, 9, 3.5, 0, 10.3, 0.6);
+      // Objetos empeñados que vuelven a sus dueños.
+      function mkObj(kind) {
+        const g = group(cajaSet);
+        if (kind === 0) { rb(0.62, 0.3, 0.3, 0.06, "#1e1c1c", 0, 0.15, 0, g); rb(0.12, 0.42, 0.22, 0.04, "#1e1c1c", 0.22, 0.45, 0, g); rb(0.5, 0.12, 0.2, 0.04, "#1e1c1c", 0.02, 0.62, 0, g); const w = cyl(0.14, 0.14, 0.05, "#b89a52", 0.34, 0.45, 0.14, g); w.rotation.x = Math.PI / 2; }
+        else if (kind === 1) { ell(g, M("#b0652e", { roughness: 0.4 }), 0, 0.22, 0, 0.32, 0.24, 0.1); ell(g, M("#b0652e", { roughness: 0.4 }), 0, 0.52, 0, 0.24, 0.18, 0.1); rb(0.08, 0.7, 0.05, 0.02, "#3a2414", 0, 0.98, 0, g); ball(0.07, "#1e1612", 0, 0.32, 0.09, g); }
+        else if (kind === 2) { rb(0.5, 0.18, 0.26, 0.08, "#4a4a4e", 0, 0.09, 0, g); rb(0.08, 0.16, 0.08, 0.03, "#2a1c14", 0, 0.26, 0, g); rb(0.34, 0.06, 0.08, 0.03, "#2a1c14", 0, 0.34, 0, g); }
+        else if (kind === 3) { ell(g, M("#8a3a3a"), 0, 0.22, 0, 0.36, 0.22, 0.28); ell(g, M("#d8cbb0"), 0.1, 0.36, 0.05, 0.2, 0.1, 0.16); }
+        else if (kind === 4) { const b = cyl(0.04, 0.04, 0.7, "#7a5232", 0, 0.35, 0, g); rb(0.34, 0.12, 0.12, 0.03, "#3a3a3e", 0, 0.72, 0, g); }
+        else { rb(0.5, 0.36, 0.26, 0.06, "#6b4528", 0, 0.18, 0, g); ell(g, M("#d8c9a0"), -0.1, 0.2, 0.13, 0.12, 0.12, 0.02); }
+        g.scale.setScalar(1.35);
+        g.visible = false;
+        return g;
+      }
+      const queue2 = people(cajaSet, 14, 4242);
+      const QPOS = Array.from({ length: 14 }, (_, i) => [1.6 + i * 0.85, 1.25 + (i % 2) * 0.35]);
+      const OBJS = Array.from({ length: 10 }, (_, i) => ({ g: mkObj(i % 6), at: 46.0 + i * 0.42, tgt: i }));
+
+      /* ---------- 7. CÁRCEL: SE ABREN LAS REJAS (amnistía) ---------- */
+      const jailSet = group(scene);
+      add(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), mat("#a0968a", { roughness: 0.95 }), 0, 0, 0, jailSet, { cast: false });
+      {
+        const wl = M("#b4a790", { roughness: 0.9 });
+        rb(11, 5, 1.2, 0.1, wl, -7.5, 2.5, 0, jailSet); rb(11, 5, 1.2, 0.1, wl, 7.5, 2.5, 0, jailSet);
+        rb(4.4, 1.2, 1.4, 0.1, wl, 0, 4.6, 0, jailSet);
+        rb(26.4, 0.3, 1.5, 0.06, "#8d8273", 0, 5.1, 0, jailSet);
+        [-13, 13].forEach((x) => { rb(2.6, 6.6, 2.6, 0.12, wl, x, 3.3, 0, jailSet); rb(3.0, 0.3, 3.0, 0.06, "#8d8273", x, 6.7, 0, jailSet); });
+        rb(4, 4, 6, 0.05, "#1d1a18", 0, 2, -3.6, jailSet, { cast: false });
+        const plate = paintTex(600, 120, (c, w, h) => { c.fillStyle = "#3a3430"; rr(c, 0, 0, w, h, 10); c.fill(); txt(c, "CÁRCEL PÚBLICA", w / 2, h / 2 + 4, COND(70), "#e9dfc8"); });
+        plane(3.6, 0.72, plate, 0, 4.6, 0.72, jailSet, { lit: true, transparent: false });
+      }
+      const gates = [-1, 1].map((s) => {
+        const pv = group(jailSet, s * 2, 0, 0.5);
+        const bars = M("#2c2a28", { roughness: 0.4, metalness: 0.6 });
+        for (let k = 0; k < 8; k++) cyl(0.05, 0.05, 3.9, bars, -s * (0.12 + k * 0.25), 1.95, 0, pv);
+        [0.4, 2.0, 3.7].forEach((y) => rb(2.0, 0.12, 0.1, 0.03, bars, -s * 1.0, y, 0, pv));
+        return { pv, s };
+      });
+      const prisoners = people(jailSet, 10, 55, { colors: ["#8c8c88", "#7a7a76", "#9a9690"], noHats: true });
+      const families = people(jailSet, 16, 66);
+
+      /* ---------- 8. MAPA: VALPARAÍSO -> RAPA NUI (Natural Earth) ---------- */
+      const S = 0.01;
+      const mapSet = group(scene);
+      {
+        const ocean = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShaderMaterial({
+          vertexShader: "varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+          fragmentShader: [
+            "varying vec3 vW;",
+            "void main(){",
+            "  float d = length(vW.xz - vec2(-17.0, -6.0));",
+            "  vec3 base = mix(vec3(0.42,0.6,0.66), vec3(0.24,0.4,0.47), smoothstep(5.0, 40.0, d));",
+            "  vec2 q = vW.xz / 5.0;",
+            "  vec2 gg = abs(fract(q - 0.5) - 0.5) / fwidth(q);",
+            "  float line = 1.0 - min(min(gg.x, gg.y), 1.0);",
+            "  base = mix(base, vec3(0.86,0.82,0.72), line * 0.18);",
+            "  gl_FragColor = vec4(base, 1.0);",
+            "}"].join("\n"),
+        }));
+        ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.02;
+        mapSet.add(ocean);
+        const shapesOf = (polys) => polys.map((p) => new THREE.Shape(p.map((q) => new THREE.Vector2(q[0] * S, q[1] * S))));
+        const extrude = (polys, depth) => { const g = new THREE.ExtrudeGeometry(shapesOf(polys), { depth, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); return g; };
+        const D = GEO.chile;
+        Object.values(D.neighbors).forEach((polys) => add(extrude(polys, 0.12), M("#c4b799", { roughness: 0.9 }), 0, 0, 0, mapSet, { cast: false }));
+        const line = new THREE.LineBasicMaterial({ color: 0x8f8166, transparent: true, opacity: 0.6 });
+        Object.values(D.regions).forEach((polys) => {
+          add(extrude(polys, 0.3), M("#bfa97f", { roughness: 0.85 }), 0, 0, 0, mapSet);
+          polys.forEach((p) => mapSet.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p.map((q) => new THREE.Vector3(q[0] * S, 0.305, -q[1] * S))), line)));
+        });
+        // Rapa Nui (contorno real, muy pequeño a esta escala: se marca con un anillo).
+        add(extrude([D.rapanui], 0.3), M("#bfa97f"), 0, 0, 0, mapSet);
+      }
+      const CTm = (k, y = 0.34) => { const p = GEO.chile.cities[k]; return V3(p[0] * S, y, -p[1] * S); };
+      const VALPO = CTm("Valparaiso"), RAPA = CTm("HangaRoa");
+      const markers = [VALPO, RAPA].map((p) => { const g = group(mapSet, p.x, p.y, p.z); ball(0.09, basic("#b0261e"), 0, 0, 0, g, { cast: false }); const ring = add(new THREE.TorusGeometry(0.9, 0.08, 8, 64), basic("#b0261e", { transparent: true, opacity: 0.8, depthWrite: false }), 0, 0, 0, g, { cast: false, recv: false }); ring.rotation.x = Math.PI / 2; return { g, ring }; });
+      const seaCurve = new THREE.QuadraticBezierCurve3(VALPO.clone(), V3(-17, 0.34, -9.5), RAPA.clone());
+      const DASH = 90;
+      const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.03, 0.07), basic("#7a2a20"), DASH);
+      mapSet.add(dashes);
+      const ship = group(mapSet);
+      rb(0.9, 0.22, 0.32, 0.08, "#2a2622", 0, 0.12, 0, ship); rb(0.4, 0.2, 0.24, 0.05, "#e9e1cf", -0.05, 0.32, 0, ship); cyl(0.05, 0.06, 0.25, "#b0261e", 0.08, 0.5, 0, ship);
+      ship.scale.setScalar(1.6);
+
+      /* ---------- 9. EL SENADO (hemiciclo) ---------- */
+      const senSet = group(scene);
+      add(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), mat("#5a3a26", { roughness: 0.7 }), 0, 0, 0, senSet, { cast: false });
+      rb(2.4, 0.04, 14, 0.02, "#8e2a22", 0, 0.02, -2, senSet, { cast: false });
+      const ROWS = 5;
+      for (let i = 0; i < ROWS; i++) {
+        const rIn = 3.6 + i * 1.3, rOut = rIn + 1.25, hh = 0.32 * (i + 1);
+        const s = new THREE.Shape();
+        s.absarc(0, 0, rOut, 0.12, Math.PI - 0.12, false);
+        s.absarc(0, 0, rIn, Math.PI - 0.12, 0.12, true);
+        const g = new THREE.ExtrudeGeometry(s, { depth: hh, bevelEnabled: false, curveSegments: 64 });
+        g.rotateX(-Math.PI / 2);
+        add(g, M(i % 2 ? "#6b3f24" : "#74462a", { roughness: 0.6 }), 0, 0, 0, senSet);
+        const desk = add(new THREE.TorusGeometry(rIn + 0.18, 0.07, 10, 96, Math.PI - 0.3), M("#3a2414", { roughness: 0.4 }), 0, hh + 0.28, 0, senSet);
+        desk.rotation.x = -Math.PI / 2; desk.rotation.z = 0.15;
+      }
+      rb(4.2, 1.1, 1.3, 0.1, "#4a2a18", 0, 0.55, 2.2, senSet);
+      rb(4.4, 0.08, 1.5, 0.03, "#8e2a22", 0, 1.12, 2.2, senSet);
+      flag(senSet, 2.6, 0, 2.6, 1.2);
+      const wallZ = -(3.6 + ROWS * 1.3 + 1.6);
+      rb(34, 7.5, 0.6, 0.1, "#d9ccb0", 0, 3.75, wallZ, senSet);
+      for (let x = -15; x <= 15.01; x += 3.75) cyl(0.3, 0.32, 7.5, "#cbbd9e", x, 3.75, wallZ + 0.5, senSet);
+      const ban = { c: mk(1400, 260), key: -1 };
+      ban.x = ban.c.getContext("2d");
+      ban.tx = new THREE.CanvasTexture(ban.c); ban.tx.colorSpace = THREE.SRGBColorSpace;
+      const BAN_WORDS = ["DE", "LA", "CÁRCEL", "AL", "SENADO"];
+      function drawBanner(n) {
+        if (n === ban.key) return;
+        ban.key = n;
+        const c = ban.x, w = 1400, h = 260;
+        c.clearRect(0, 0, w, h);
+        c.fillStyle = "#7a1f1a"; rr(c, 0, 0, w, h, 18); c.fill();
+        c.strokeStyle = "#e3c27a"; c.lineWidth = 8; rr(c, 14, 14, w - 28, h - 28, 12); c.stroke();
+        c.font = COND(150); c.textBaseline = "middle"; c.textAlign = "left";
+        const full = BAN_WORDS.join(" ");
+        c.font = COND(Math.floor(150 * Math.min(1, (w - 120) / c.measureText(full).width)));
+        const tw = c.measureText(full).width; let x = (w - tw) / 2;
+        BAN_WORDS.forEach((wd, i) => { c.fillStyle = i < n ? "#ffe6a8" : "rgba(243,232,212,0.16)"; c.fillText(wd, x, h / 2 + 8); x += c.measureText(wd + " ").width; });
+        ban.tx.needsUpdate = true;
+      }
+      drawBanner(0);
+      const banM = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 1.23),basic("#ffffff", { map: ban.tx, transparent: true }));
+      banM.position.set(0, 5.6, wallZ + 0.85); senSet.add(banM);
+      const banGlow = glowSprite(senSet, "#ffd890", 0, 18, 5, 0, 5.6, wallZ + 1.4);
+      const lamps = [-6, 0, 6].map((x) => glowSprite(senSet, "#ffe2b0", 0.35, 5, 5, x, 6.5, -4));
+      const SEATS = [];
+      for (let i = 0; i < ROWS; i++) { const r = 3.6 + i * 1.3 + 0.72, hh = 0.32 * (i + 1), n = Math.floor((Math.PI - 0.5) * r / 0.62); for (let k = 0; k < n; k++) { const a = 0.25 + (k + 0.5) * (Math.PI - 0.5) / n; SEATS.push([Math.cos(a) * r, hh, -Math.sin(a) * r]); } }
+      const senators = people(senSet, SEATS.length, 1934);
+      const senOrder = SEATS.map((_, i) => ({ i, k: rng(i * 7 + 3)() }));
+
+      /* ---------- FOTOS: TRATAMIENTO DE NOTICIERO ---------- */
+      const IMG = (id) => document.getElementById(id);
+      const fotos = { montero: IMG("f-montero"), grove: IMG("f-grove"), grupo: IMG("f-grupo"), biplano: IMG("f-biplano"), multitud: IMG("f-multitud") };
+      const graded = {};
+      function grade(key) {
+        // Plata cálida monocroma: gris, estiramiento de niveles, curva en S suave, salida 14-238 y tinte de proyección.
+        if (graded[key]) return graded[key];
+        const img = fotos[key];
+        if (!img.complete || !img.naturalWidth) return null;
+        const w = img.naturalWidth, h = img.naturalHeight, c = mk(w, h), x = c.getContext("2d");
+        x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, 0, w, h), p = d.data;
+        const hist = new Uint32Array(256), L = new Uint8Array(w * h);
+        for (let i = 0, j = 0; i < p.length; i += 4, j++) { const l = Math.round(0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]); L[j] = l; hist[l]++; }
+        const pct = (q) => { let s = 0, n = w * h * q; for (let v = 0; v < 256; v++) { s += hist[v]; if (s >= n) return v; } return 255; };
+        const lo = pct(0.006), hi = pct(0.996);
+        for (let i = 0, j = 0; i < p.length; i += 4, j++) {
+          // Estiramiento moderado (60 %) para no exagerar manchas de las copias pequeñas.
+          let v = mix(L[j] / 255, clamp((L[j] - lo) / Math.max(1, hi - lo)), 0.6);
+          v = clamp(v + 0.06 * Math.sin((v - 0.5) * Math.PI));
+          v = 14 + v * 224;
+          p[i] = Math.min(255, v * (0xef / 255) + 0x17 * (1 - v / 255));
+          p[i + 1] = Math.min(255, v * (0xe7 / 255) + 0x14 * (1 - v / 255));
+          p[i + 2] = Math.min(255, v * (0xd6 / 255) + 0x0f * (1 - v / 255));
+        }
+        x.putImageData(d, 0, 0);
+        return (graded[key] = c);
+      }
+      // Dibuja una foto "de archivo" dentro de una ventana redondeada, con fondo de la misma foto difuminada.
+      function photo(ctx, key, gate, o, t) {
+        const g = grade(key);
+        if (o.bg !== false) { ctx.fillStyle = "#0d0c0a"; ctx.fillRect(0, 0, W, H); }
+        if (!g) return;
+        const iw = g.width, ih = g.height;
+        if (o.bg !== false) {
+          ctx.save(); ctx.filter = "blur(26px) brightness(0.32)";
+          const s = Math.max(W / iw, H / ih) * 1.1;
+          ctx.drawImage(g, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
+          ctx.restore();
+        }
+        ctx.save();
+        rr(ctx, gate.x, gate.y, gate.w, gate.h, 26); ctx.clip();
+        const z = o.zoom || 1;
+        const s = Math.max(gate.w / iw, gate.h / ih) * z;
+        const dw = iw * s, dh = ih * s;
+        ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+        if (o.blur) ctx.filter = "blur(" + o.blur.toFixed(2) + "px)";
+        ctx.drawImage(g, gate.x + (gate.w - dw) * o.fx, gate.y + (gate.h - dh) * o.fy, dw, dh);
+        ctx.filter = "none"; ctx.globalAlpha = 1;
+        if (o.dim) { ctx.fillStyle = "rgba(8,7,6," + o.dim.toFixed(3) + ")"; ctx.fillRect(gate.x, gate.y, gate.w, gate.h); }
+        ctx.restore();
+        ctx.strokeStyle = "rgba(243,238,228,0.28)"; ctx.lineWidth = 2; rr(ctx, gate.x + 1, gate.y + 1, gate.w - 2, gate.h - 2, 25); ctx.stroke();
+      }
+
+      /* ---------- TOMAS ---------- */
+      function path(keys, t) {
+        const n = keys.length;
+        if (n === 1) return keys[0];
+        const t0 = keys[0].t, t1 = keys[n - 1].t;
+        const x = prog(t, t0, t1);
+        const u = 0.3 * x + 0.7 * io(x);
+        const tau = t0 + u * (t1 - t0);
+        let i = 0;
+        while (i < n - 2 && tau > keys[i + 1].t) i++;
+        const s = clamp((tau - keys[i].t) / (keys[i + 1].t - keys[i].t));
+        const P = (j) => keys[Math.max(0, Math.min(n - 1, j))];
+        const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * s + (2 * a - 5 * b + 4 * c - d) * s * s + (-a + 3 * b - 3 * c + d) * s * s * s);
+        const out = { p: [0, 0, 0], g: [0, 0, 0] };
+        ["p", "g"].forEach((k) => { for (let c = 0; c < 3; c++) out[k][c] = cr(P(i - 1)[k][c], P(i)[k][c], P(i + 1)[k][c], P(i + 2)[k][c]); });
+        return out;
+      }
+      const K = (t, p, g) => ({ t, p, g });
+      const DUSK = { sky: "dusk", sun: [60, 22, 30], sunC: "#ffb070", sunI: 2.1, hemi: [0x8fa7c9, 0x5a4636, 0.55], fog: ["#c99a72", 120, 320], exp: 1.0 };
+      const NOON = { sky: "day", sun: [30, 50, 26], sunC: "#fff3df", sunI: 2.6, hemi: [0xcfe2f3, 0x9a7a52, 0.9], fog: ["#efe2c8", 120, 400], exp: 1.05 };
+      const DAY = { sky: "day", sun: [26, 34, 30], sunC: "#fff0d8", sunI: 2.5, hemi: [0xcfe2f3, 0x7a5a3c, 0.85], fog: ["#e6d8c0", 110, 360], exp: 1.05 };
+      const LAMP = { sky: "warm", sun: [-6, 12, 8], sunC: "#ffd6a0", sunI: 2.2, hemi: [0xf0d8b8, 0x3a2414, 0.5], fog: ["#3a2a20", 40, 120], exp: 1.05 };
+      const HALL = { sky: "hall", sun: [8, 16, 12], sunC: "#ffe2bb", sunI: 2.0, hemi: [0xf0dcc0, 0x3a2414, 0.6], fog: ["#3a2a1e", 60, 160], exp: 1.05 };
+      const SEA = { sky: "sea", sun: [-10, 40, 20], sunC: "#fff3e0", sunI: 2.2, hemi: [0xdfeaf0, 0x8a7a5a, 0.9], fog: ["#6f97a6", 200, 600], exp: 1.0 };
+      const TS = (y, w, amp) => ({ y, w, amp });
+      const SHOTS = [
+        { id: "ident", a: 0, b: 2.92, set: citySet, L: DUSK, r: 44, tg: [0, 0, 6], band: TS(0.5, 0.075, 30), cam: [K(0, [52, 46, 64], [0, 0, 4]), K(2.92, [43, 37, 53], [2, 0, 6])] },
+        { id: "salitre", a: 2.92, b: 4.06, set: salSet, L: NOON, r: 30, tg: [0, 0, 0], band: TS(0.5, 0.075, 30), cam: [K(2.92, [40, 32, 46], [1, 2, 0]), K(4.06, [34, 27, 40], [1, 2, 0])] },
+        { id: "pobreza", a: 4.06, b: 5.6, set: citySet, L: DUSK, r: 10, tg: [0, 0, 1], band: TS(0.5, 0.06, 30), cam: [K(4.06, [9, 7.2, 13], [0, 0.6, 1.2]), K(5.6, [7.6, 6.2, 11], [0, 0.6, 1.2])] },
+        { id: "colapso", a: 5.6, b: 8.0, set: citySet, L: DUSK, r: 44, tg: [-8, 0, 8], band: TS(0.5, 0.08, 30), cam: [K(5.6, [-50, 52, 60], [-8, 0, 8]), K(8.0, [-41, 43, 50], [-7, 0, 7])] },
+        { id: "montero", a: 8.0, b: 15.06, kind: "photo" },
+        { id: "protesta", a: 15.06, b: 17.6, set: monSet, L: DAY, r: 26, tg: [0, 0, 10], band: TS(0.55, 0.09, 30), cam: [K(15.06, [24, 25, 50], [0, 1.5, 12]), K(17.6, [17, 20, 42], [0, 1.5, 12])] },
+        { id: "duelo", a: 17.6, b: 29.68, kind: "photo" },
+        { id: "bosque", a: 29.68, b: 32.2, set: baseSet, L: NOON, r: 30, tg: [0, 0, 0], band: TS(0.52, 0.08, 30), cam: [K(29.68, [36, 27, 40], [-2, 1, -1]), K(32.2, [28, 21, 31], [3, 1.5, -1])] },
+        { id: "grupo", a: 32.2, b: 33.6, kind: "photo" },
+        { id: "biplano", a: 33.6, b: 35.38, kind: "photo" },
+        { id: "multitud", a: 35.38, b: 38.96, kind: "photo" },
+        { id: "cal", a: 38.96, b: 41.9, set: calSet, L: LAMP, r: 8, tg: [0, 1, 0], band: TS(0.46, 0.08, 26), cam: [K(38.96, [4.6, 5.6, 13.5], [0, 2.3, 0]), K(41.9, [3.0, 4.6, 11.2], [0, 2.3, 0])] },
+        { id: "caja", a: 41.9, b: 51.58, set: cajaSet, L: DAY, r: 22, tg: [3, 0, 0], band: TS(0.5, 0.1, 30), cam: [K(41.9, [24, 20, 34], [3, 4.5, 0]), K(51.58, [19, 15, 28], [3, 5.0, 0.5])] },
+        { id: "carcel", a: 51.58, b: 53.82, set: jailSet, L: DAY, r: 18, tg: [0, 0, 2], band: TS(0.52, 0.09, 30), cam: [K(51.58, [12, 11, 24], [0, 1.8, 1.5]), K(53.82, [9, 8.5, 19], [0, 1.6, 2])] },
+        { id: "germen", a: 53.82, b: 61.0, set: monSet, L: DAY, r: 20, tg: [0, 0, 16], band: TS(0.5, 0.09, 30), cam: [K(53.82, [14, 12, 44], [0, 2.0, 15]), K(58.5, [10, 9.5, 38], [0, 2.6, 15]), K(61.0, [8, 10.5, 37], [0, 3.0, 14])] },
+        { id: "mapa", a: 61.0, b: 64.46, set: mapSet, L: SEA, r: 40, tg: [-17, 0, -6], band: TS(0.5, 0.2, 16), up: [-0.98, 0, -0.19], cam: [K(61.0, [2, 34, -3.5], [-3, 0, -3.8]), K(62.7, [-15, 88, -6.0], [-17, 0, -6.5]), K(64.46, [-29, 46, -9.0], [-31, 0, -9.4])] },
+        { id: "senado", a: 64.46, b: 70.26, set: senSet, L: HALL, r: 18, tg: [0, 0, -4], band: TS(0.46, 0.1, 26), cam: [K(64.46, [0, 13.5, 18], [0, 2.0, -5]), K(67.6, [0, 13, 17.6], [0, 3.4, -7]), K(70.26, [0, 13, 18], [0, 4.2, -8])] },
+        { id: "final", a: 70.26, b: DUR + 1, kind: "photo" },
+      ];
+      const allSets = SHOTS.map((s) => s.set).filter((s, i, a) => s && a.indexOf(s) === i);
+      const ROUND = (s) => SHOTS.findIndex((x) => x.id === s);
+
+      function poseCam(shot, t) {
+        const c = path(shot.cam, t);
+        camera.position.set(c.p[0] + Math.sin(t * 0.63) * 0.04, c.p[1] + Math.sin(t * 0.81 + 1.3) * 0.03, c.p[2]);
+        if (shot.up) camera.up.set(shot.up[0], shot.up[1], shot.up[2]); else camera.up.set(0, 1, 0);
+        camera.lookAt(c.g[0], c.g[1], c.g[2]);
+        camera.updateMatrixWorld(true);
+      }
+
+      function updateScene(t, shot) {
+        allSets.forEach((s) => (s.visible = s === shot.set));
+        const L = shot.L;
+        scene.background = SKY[L.sky];
+        scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2];
+        renderer.toneMappingExposure = L.exp;
+        poseCam(shot, t);
+        sunLight.position.set(shot.tg[0] + L.sun[0], L.sun[1], shot.tg[2] + L.sun[2]);
+        sunLight.target.position.set(shot.tg[0], shot.tg[1], shot.tg[2]);
+        sunLight.color.set(L.sunC); sunLight.intensity = L.sunI;
+        hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = L.hemi[2];
+        const sc = sunLight.shadow.camera;
+        sc.left = -shot.r; sc.right = shot.r; sc.top = shot.r; sc.bottom = -shot.r; sc.near = 1; sc.far = 260;
+        sc.updateProjectionMatrix();
+        const ts = step(t, 8); // actores a saltos (8 por segundo), como un time-lapse de maqueta
+
+        if (shot.set === citySet) {
+          const off = shot.id === "colapso" ? io(prog(t, 6.5, 7.75)) : 0;
+          setWindows(off);
+          smokes.forEach((S2, i) => {
+            const ph = ((ts * 0.35 + S2.k / 6 + S2.n * 0.13) % 1);
+            S2.s.position.set(S2.x + ph * 2.2, 9.4 + ph * 5, S2.z - ph * 1.2);
+            S2.s.scale.setScalar(1.2 + ph * 3.5);
+            S2.s.material.opacity = (1 - ph) * 0.55 * (1 - off);
+          });
+          furnace.forEach((g) => (g.material.opacity = 0.55 * (1 - off) * (0.85 + 0.15 * Math.sin(ts * 9))));
+          trams.forEach((T) => {
+            const u = ((ts * 0.06 + T.k * 0.5) % 1);
+            if (T.k === 0) { T.g.position.set(-55 + u * 110, 0.16, 6.5 + 0.5); T.g.rotation.y = 0; }
+            else { T.g.position.set(-6.5 - 0.5, 0.16, 55 - u * 110); T.g.rotation.y = Math.PI / 2; }
+          });
+          // Fila de la olla común: avanza a saltos.
+          // (en la Plaza de Armas: la fila rodea la pileta hacia la olla)
+          for (let i = 0; i < queue.n; i++) {
+            const sh = (Math.floor(ts * 2) % 4) * 0.025;
+            const a = Math.PI / 2 - 0.36 * (i + 1) + sh, R = 2.45 + Math.sin(i * 2.3) * 0.08;
+            queue.set(i, Math.cos(a) * R, 0.2, Math.sin(a) * R, 1, -a + Math.PI);
+          }
+          queue.done();
+          {
+            const r = rng(31);
+            for (let i = 0; i < cityCrowd.n; i++) {
+              const bx = (r() - 0.5) * 100, side = r() < 0.5, sp = 0.6 + r();
+              const u = ((ts * sp * 0.012 + r()) % 1);
+              const lane = (Math.round(bx / 13) * 13) + (side ? 5.6 : -5.6);
+              if (r() < 0.5) cityCrowd.set(i, -50 + u * 100, 0.16, lane, 1, 0); else cityCrowd.set(i, lane, 0.16, -50 + u * 100, 1, Math.PI / 2);
+            }
+            cityCrowd.done();
+          }
+          steams.forEach((s, k) => { const ph = (t * 0.6 + k / 4) % 1; s.position.set(Math.sin(k * 2 + t) * 0.15, 0.95 + ph * 1.6, 0); s.scale.setScalar(0.5 + ph * 1.2); s.material.opacity = (1 - ph) * 0.45; });
+          fireG.material.opacity = 0.75 + 0.2 * Math.sin(t * 13);
+        }
+
+        if (shot.set === salSet) {
+          dust.forEach((d, k) => { const ph = (t * 0.25 + k * 0.2) % 1; d.position.set(-14 + k * 6 + ph * 6, 0.6 + ph * 0.8, 8 - ph * 3); d.material.opacity = Math.sin(ph * Math.PI) * 0.35; d.scale.set(3 + ph * 3, 1.4 + ph, 1); });
+        }
+
+        if (shot.set === monSet) {
+          const protesta = shot.id === "protesta";
+          // La multitud crece a saltos (time-lapse) mientras crece el descontento.
+          const grow = protesta ? clamp(0.25 + 0.75 * prog(ts, 15.1, 17.3)) : 0;
+          const shown = Math.floor(grow * monCrowd.n);
+          for (let i = 0; i < monCrowd.n; i++) {
+            const [x, z, ph] = monPts[i];
+            if (i < shown) monCrowd.set(i, x + Math.sin(ts * 2 + ph * 9) * 0.06, 0.16 + Math.abs(Math.sin(ts * 3 + ph * 7)) * 0.05, z, 1, Math.PI + (ph - 0.5) * 0.6);
+            else monCrowd.set(i, 0, -50, 0, 0.001);
+          }
+          monCrowd.done();
+          signs.forEach((S2) => { S2.g.visible = protesta && ts >= S2.at; S2.g.position.y = 0.2 + Math.abs(Math.sin(ts * 3.2 + S2.ph * 6)) * 0.25; });
+          // El árbol: semilla -> brote -> árbol.
+          const gk = shot.id === "germen" ? prog(t, 54.2, 58.6) : 0;
+          tree.visible = shot.id === "germen";
+          seedB.visible = gk < 0.12;
+          const sp = clamp(gk / 0.25);
+          sprout.forEach((s, k) => { s.visible = gk > 0.02 && gk < 0.35; s.scale.set(0.18 * sp, 0.08 * sp, 0.1 * sp); });
+          const tk = io(clamp((gk - 0.15) / 0.85));
+          trunk.scale.set(Math.max(0.001, 0.3 + 0.7 * tk), Math.max(0.001, tk), Math.max(0.001, 0.3 + 0.7 * tk));
+          trunk.position.y = 0.56 + 1.6 * tk;
+          canopy.forEach((c, k) => { const ck = settle(clamp((gk - 0.35 - k * 0.06) / 0.4)); c.b.scale.setScalar(Math.max(0.001, ck)); c.b.position.set(c.x * tk, 0.56 + (c.y - 0.56) * tk, c.z * tk); });
+          // Gente que se acerca a mirar el árbol (a saltos).
+          for (let i = 0; i < treePeople.n; i++) {
+            const a = (i / treePeople.n) * Math.PI * 2 + 0.3, R = mix(7.5, 2.6 + (i % 3) * 0.6, io(prog(ts, 55.0 + (i % 5) * 0.4, 58.0 + (i % 5) * 0.4)));
+            if (shot.id === "germen") treePeople.set(i, Math.cos(a) * R, 0.16, 16 + Math.sin(a) * R, 1, -a - Math.PI / 2);
+            else treePeople.set(i, 0, -50, 0, 0.001);
+          }
+          treePeople.done();
+        }
+
+        if (shot.set === baseSet) {
+          planes.forEach((P) => {
+            const t0 = 29.7 + P.k * 0.55;
+            const u = Math.max(0, step(t, 12) - t0);
+            const x = -9 + P.k * -3.5 + u * u * 4.2 + u * 1.5;
+            const lift = Math.max(0, x - 2);
+            P.g.position.set(x, 0.62 + lift * lift * 0.035 + Math.min(lift, 12) * 0.12, 1 + (P.k % 2 ? 1.6 : -1.6) * 0.6);
+            P.g.rotation.set(0, 0, Math.min(0.28, lift * 0.03));
+            P.prop.rotation.x = t * 40 + P.k;
+          });
+          for (let i = 0; i < troops.n; i++) {
+            const c = i % 8, r = Math.floor(i / 8);
+            const march = step(t, 8) * 0.35;
+            troops.set(i, 6 + c * 0.75 - (march % 0.75) * 0, 0, 7.2 + r * 0.8, 1, Math.PI / 2 + Math.sin(step(t, 4) * 3 + i) * 0.05);
+          }
+          troops.done();
+        }
+
+        if (shot.set === calSet) {
+          pages.forEach((P, i) => {
+            if (P.d === 16) { P.hinge.rotation.x = 0; P.hinge.visible = true; return; }
+            const tf = 39.35 + i * 0.165;
+            const k = prog(t, tf, tf + 0.32);
+            P.hinge.rotation.x = -2.9 * eOut(k);
+            P.hinge.position.y = 3.66 + 1.2 * eIn(k);
+            P.hinge.position.z = 0.02 + (16 - P.d) * 0.006 + 1.5 * eIn(k);
+            P.hinge.visible = k < 1;
+          });
+          lampG.material.opacity = 0.3 + 0.03 * Math.sin(t * 7);
+        }
+
+        if (shot.set === cajaSet) {
+          const door = V3(0, 1.0, 0.2);
+          for (let i = 0; i < queue2.n; i++) {
+            const [qx, qz] = QPOS[i];
+            const ob = OBJS.find((o) => o.tgt === i);
+            let x = qx, z = qz, ry = -Math.PI / 2;
+            if (ob) {
+              const leave = Math.max(0, step(t, 8) - (ob.at + 0.75));
+              if (leave > 0) { z = qz + leave * 2.2; ry = 0; x = qx + leave * 0.6; }
+            }
+            queue2.set(i, x, 0.16, z, 1, ry);
+          }
+          queue2.done();
+          OBJS.forEach((O) => {
+            const [qx, qz] = QPOS[O.tgt];
+            const u = prog(t, O.at, O.at + 0.75);
+            O.g.visible = t >= O.at;
+            if (!O.g.visible) return;
+            const leave = Math.max(0, step(t, 8) - (O.at + 0.75));
+            const tx = qx + leave * 0.6, tz = qz + leave * 2.2;
+            O.g.position.set(mix(door.x, tx, u), mix(door.y, 1.25, u) + Math.sin(u * Math.PI) * 2.4, mix(door.z, tz, u));
+            O.g.rotation.set(u * 5.5 * (O.tgt % 2 ? 1 : -1), u * 3, 0);
+          });
+          const mk2 = prog(t, 48.4, 49.2);
+          drawMarquee(mk2);
+          marqGlow.material.opacity = 0.5 * mk2 * (0.9 + 0.1 * Math.sin(t * 11));
+        }
+
+        if (shot.set === jailSet) {
+          const o = io(prog(t, 51.9, 52.6));
+          gates.forEach((G) => (G.pv.rotation.y = G.s * -1.45 * o));
+          for (let i = 0; i < prisoners.n; i++) {
+            const st = 52.2 + i * 0.16;
+            const u = Math.max(0, step(t, 10) - st);
+            const z = -2.2 + u * 3.4, x = (i % 3 - 1) * 0.7 + Math.sin(i * 1.7) * 0.4 + (z > 2 ? (i % 2 ? 1 : -1) * (z - 2) * 0.8 : 0);
+            if (t >= st) prisoners.set(i, x, 0, Math.min(z, 7.5), 1, 0); else prisoners.set(i, 0, -50, 0, 0.001);
+          }
+          prisoners.done();
+          for (let i = 0; i < families.n; i++) {
+            const s = i % 2 ? 1 : -1, k = Math.floor(i / 2);
+            const hop = t > 52.4 ? Math.abs(Math.sin(step(t, 10) * 7 + i)) * 0.12 : 0;
+            families.set(i, s * (3.0 + (k % 4) * 0.8), hop, 3.2 + Math.floor(k / 4) * 0.9, 1, s > 0 ? -Math.PI / 2 - 0.5 : Math.PI / 2 + 0.5);
+          }
+          families.done();
+        }
+
+        if (shot.set === mapSet) {
+          const k = prog(t, 61.5, 63.9);
+          const ks = step(k, 16);
+          for (let i = 0; i < DASH; i++) {
+            const u = (i + 0.5) / DASH;
+            const p = seaCurve.getPoint(u), p2 = seaCurve.getPoint(Math.min(1, u + 0.002));
+            dmy.position.copy(p); dmy.lookAt(p2); dmy.rotateY(Math.PI / 2); dmy.scale.setScalar(u <= ks ? 1 : 0.0001); dmy.updateMatrix();
+            dashes.setMatrixAt(i, dmy.matrix);
+          }
+          dashes.instanceMatrix.needsUpdate = true;
+          const p = seaCurve.getPoint(ks), p2 = seaCurve.getPoint(Math.min(1, ks + 0.01));
+          ship.position.set(p.x, 0.02, p.z); ship.lookAt(p2.x, 0.02, p2.z); ship.rotateY(-Math.PI / 2);
+          ship.visible = k > 0 && k < 1;
+          markers.forEach((m, i) => { const ph = (t * 0.8 + i * 0.5) % 1; m.ring.scale.setScalar(0.6 + ph * 1.8); m.ring.material.opacity = (1 - ph) * 0.8; });
+        }
+
+        if (shot.set === senSet) {
+          const fill = prog(step(t, 10), 64.6, 66.4);
+          const ov = t > 66.3;
+          senOrder.forEach(({ i, k }) => {
+            const [x, y, z] = SEATS[i];
+            if (k < fill) {
+              const hop = ov ? Math.abs(Math.sin(step(t, 12) * 8 + i * 1.3)) * 0.22 : 0;
+              senators.set(i, x, y + hop, z, 1, Math.atan2(x, z) + Math.PI);
+            } else senators.set(i, 0, -50, 0, 0.001);
+          });
+          senators.done();
+          const n = [68.32, 68.7, 68.86, 69.38, 69.62].filter((w) => t >= w - 0.3 + 0.02).length;
+          drawBanner(n);
+          banGlow.material.opacity = 0.12 * n;
+        }
+      }
+
+      /* ---------- POST: tilt-shift, noticiero, transiciones ---------- */
+      const bufA = mk(CW, CH), bufB = mk(CW, CH), aCtx = bufA.getContext("2d"), bCtx = bufB.getContext("2d");
+      const small = mk(405, 720), sX = small.getContext("2d");
+      const SUBS = 6, SHUTTER = 1 / 120;
+      const proj = new THREE.Vector3();
+      function tiltShift(ctx, band) {
+        // Banda nítida horizontal y desenfoque creciente arriba y abajo (lente basculante de maqueta).
+        [[band.amp * 0.4, band.w, band.w + 0.14], [band.amp, band.w + 0.1, band.w + 0.36]].forEach(([b, w0, w1]) => {
+          sX.globalCompositeOperation = "source-over";
+          sX.clearRect(0, 0, 405, 720);
+          sX.filter = "blur(" + (b / 4).toFixed(2) + "px)";
+          sX.drawImage(ctx.canvas, -10, -10, 425, 740);
+          sX.filter = "none";
+          sX.globalCompositeOperation = "destination-in";
+          const g = sX.createLinearGradient(0, 0, 0, 720);
+          const st = [[0, 1], [band.y - w1, 1], [band.y - w0, 0], [band.y + w0, 0], [band.y + w1, 1], [1, 1]];
+          let last = 0;
+          st.forEach(([p, a]) => { const q = clamp(Math.max(last, p)); last = q; g.addColorStop(q, "rgba(0,0,0," + a + ")"); });
+          sX.fillStyle = g; sX.fillRect(0, 0, 405, 720);
+          sX.globalCompositeOperation = "source-over";
+          ctx.drawImage(small, 0, 0, CW, CH);
+        });
+      }
+      function render3d(ctx, shot, t) {
+        ctx.globalCompositeOperation = "source-over";
+        for (let k = SUBS - 1; k >= 0; k--) {
+          const tk = Math.max(shot.a, t - (k / (SUBS - 1)) * SHUTTER);
+          updateScene(tk, shot);
+          renderer.render(scene, camera);
+          ctx.globalAlpha = 1 / (SUBS - k);
+          ctx.drawImage(glCanvas, 0, 0);
+        }
+        ctx.globalAlpha = 1;
+        let band = shot.band;
+        if (shot.id === "bosque") {
+          // La banda nítida sigue al avión que va adelante.
+          proj.copy(planes[0].g.position).project(camera);
+          band = TS(clamp(0.5 - proj.y * 0.5, 0.35, 0.65), band.w, band.amp);
+        }
+        if (shot.id === "caja") {
+          // Cambio de foco hacia el letrero de la azotea cuando se enciende "LA TÍA RICA".
+          const b = io(prog(t, 47.9, 48.4)) * (1 - io(prog(t, 49.7, 50.2)));
+          band = TS(mix(band.y, 0.16, b), band.w, band.amp);
+        }
+        tiltShift(ctx, band);
+      }
+      // Fotos de archivo: cada toma decide encuadre, empuje y paneles.
+      function renderPhoto(ctx, shot, t) {
+        ctx.setTransform(PR, 0, 0, PR, 0, 0);
+        const u = prog(t, shot.a, shot.b);
+        if (shot.id === "montero") {
+          photo(ctx, "montero", { x: 90, y: 380, w: 900, h: 760 }, { fx: 0.5, fy: 0.12, zoom: mix(1.0, 1.1, u) }, t);
+        } else if (shot.id === "duelo") {
+          // Pantalla dividida: arriba el gobierno (Montero), abajo Grove. Luego el panel de Grove ocupa todo.
+          const ex = io(prog(t, 25.9, 26.75));
+          const top = { x: 90, y: 380, w: 900, h: mix(372, 0.001, ex) };
+          const bot = { x: 90, y: mix(764, 380, ex), w: 900, h: mix(376, 760, ex) };
+          ctx.fillStyle = "#0d0c0a"; ctx.fillRect(0, 0, W, H);
+          const bgk = prog(t, 17.6, 29.68);
+          if (top.h > 2) photo(ctx, "montero", top, { fx: 0.5, fy: 0.16, zoom: mix(1.0, 1.08, bgk), bg: false, dim: t > 24.4 ? 0.45 * prog(t, 24.4, 25.0) : 0 }, t);
+          photo(ctx, "grove", bot, { fx: 0.5, fy: 0.3, zoom: mix(1.04, 1.12, bgk), bg: false, blur: 0.6 }, t);
+          // Grieta luminosa entre ambos (choque).
+          if (ex < 1 && t > 17.75) {
+            const k = clamp((t - 17.75) / 0.5), y = 760 - ex * 380;
+            ctx.save(); ctx.strokeStyle = "#f3eee4"; ctx.lineWidth = 5; ctx.shadowColor = "rgba(255,230,180,0.9)"; ctx.shadowBlur = 22;
+            ctx.beginPath(); const pts = [0, 6, -8, 5, -6, 8, -4, 6, -7, 4, 0];
+            pts.forEach((dy, i) => { const x = 60 + (i / 10) * 960 * k; if (i === 0) ctx.moveTo(x, y + dy); else ctx.lineTo(x, y + dy); });
+            ctx.stroke(); ctx.restore();
+          }
+        } else if (shot.id === "grupo") {
+          photo(ctx, "grupo", { x: 40, y: 420, w: 1000, h: 640 }, { fx: mix(0.62, 0.72, u), fy: 0.3, zoom: mix(1.05, 1.16, u) }, t);
+        } else if (shot.id === "biplano") {
+          photo(ctx, "biplano", { x: 40, y: 380, w: 1000, h: 760 }, { fx: 0.62, fy: mix(0.85, 0.08, io(u)), zoom: 1.12 }, t);
+        } else if (shot.id === "multitud") {
+          photo(ctx, "multitud", { x: 40, y: 520, w: 1000, h: 560 }, { fx: mix(0.35, 0.6, u), fy: 0.5, zoom: mix(1.02, 1.1, u), blur: 0.5 }, t);
+        } else if (shot.id === "final") {
+          photo(ctx, "grove", { x: 90, y: 380, w: 900, h: 760 }, { fx: 0.5, fy: 0.3, zoom: mix(1.0, 1.12, prog(t, 70.26, 75.2)), blur: 0.6 }, t);
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      }
+      function renderShot(ctx, shot, t) {
+        if (shot.kind === "photo") renderPhoto(ctx, shot, t); else render3d(ctx, shot, t);
+      }
+
+      // Efecto de película: titileo, vaivén del cuadro, rayas y polvo (a 24 cuadros por segundo), viñeta.
+      const vig = mk(CW, CH);
+      {
+        const v = vig.getContext("2d"), g = v.createRadialGradient(CW / 2, CH * 0.45, CH * 0.22, CW / 2, CH * 0.45, CH * 0.62);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.62)");
+        v.fillStyle = g; v.fillRect(0, 0, CW, CH);
+      }
+      function noise(n) { return rng(n * 7919 + 17)() * 2 - 1; }
+      function filmLook(ctx, t, strength) {
+        const f = Math.floor(t * 24);
+        ctx.globalAlpha = 0.55 + 0.45 * strength; ctx.drawImage(vig, 0, 0); ctx.globalAlpha = 1;
+        if (strength <= 0) return;
+        const fl = 0.035 * noise(f) + 0.02 * Math.sin(t * Math.PI * 2 * 3);
+        ctx.fillStyle = fl > 0 ? "rgba(255,248,232," + (fl * strength).toFixed(3) + ")" : "rgba(0,0,0," + (-fl * strength).toFixed(3) + ")";
+        ctx.fillRect(0, 0, CW, CH);
+        // Rayas verticales (cada una vive 9 cuadros).
+        for (let s = 0; s < 3; s++) {
+          const life = Math.floor((f + s * 3) / 9), r = rng(life * 31 + s * 101);
+          if (r() < 0.45) continue;
+          const x = r() * CW, a = (0.18 + r() * 0.2) * strength;
+          ctx.strokeStyle = r() < 0.6 ? "rgba(250,244,230," + a.toFixed(3) + ")" : "rgba(20,16,12," + a.toFixed(3) + ")";
+          ctx.lineWidth = 1.5 + r() * 2;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.bezierCurveTo(x + (r() - 0.5) * 12, CH * 0.33, x + (r() - 0.5) * 12, CH * 0.66, x + (r() - 0.5) * 8, CH); ctx.stroke();
+        }
+        // Motas de polvo de un cuadro.
+        const r = rng(f * 13 + 5), n = Math.floor(r() * 5);
+        for (let i = 0; i < n; i++) {
+          ctx.fillStyle = r() < 0.5 ? "rgba(20,16,12," + (0.5 * strength).toFixed(2) + ")" : "rgba(250,244,230," + (0.45 * strength).toFixed(2) + ")";
+          ctx.beginPath(); ctx.ellipse(r() * CW, r() * CH, 2 + r() * 6, 1.5 + r() * 4, r() * 3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Transiciones: iris (cierre y apertura en círculo), barrido diagonal con borde de luz, y desenfoque.
+      const TRANS = [
+        { at: 8.0, type: "iris" }, { at: 17.6, type: "wipe" }, { at: 29.68, type: "blur" }, { at: 38.96, type: "iris" },
+        { at: 41.9, type: "wipe" }, { at: 61.0, type: "blur" }, { at: 64.46, type: "wipe" }, { at: 70.26, type: "iris" },
+      ];
+      const shotAt = (t) => { let i = SHOTS.findIndex((s) => t >= s.a && t < s.b); return SHOTS[i < 0 ? SHOTS.length - 1 : i]; };
+      const grainEl = document.getElementById("w-grain");
+      const grctx = grainEl.getContext("2d");
+      const grImg = grctx.createImageData(540, 960);
+      function drawGrain(t) {
+        const r = rng(Math.floor(t * 24) + 7), d = grImg.data;
+        for (let i = 0; i < d.length; i += 4) { const g = r() * 255; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; }
+        grctx.putImageData(grImg, 0, 0);
+      }
+      const n12 = document.getElementById("n-12");
+      function renderAt(t) {
+        t = clamp(t, 0, DUR - 1 / 120);
+        const shot = shotAt(t);
+        const tr = TRANS.find((x) => x.type === "wipe" && t >= x.at - 0.2 && t < x.at + 0.2);
+        renderShot(aCtx, shot, t);
+        outCtx.save();
+        outCtx.globalCompositeOperation = "source-over";
+        outCtx.filter = shot.kind === "photo" ? "none" : "saturate(1.35) contrast(1.05)";
+        if (tr) {
+          // Barrido diagonal: la toma nueva entra desde la izquierda con un borde de luz.
+          const prev = shotAt(tr.at - 0.001), next = shotAt(tr.at + 0.001);
+          const other = shot === next ? prev : next;
+          renderShot(bCtx, other, shot === next ? Math.min(t, other.b - 0.001) : Math.max(t, other.a));
+          const p = io(prog(t, tr.at - 0.2, tr.at + 0.2));
+          const nextBuf = shot === next ? bufA : bufB, prevBuf = shot === next ? bufB : bufA;
+          outCtx.filter = prev.kind === "photo" ? "none" : "saturate(1.35) contrast(1.05)";
+          outCtx.drawImage(prevBuf, 0, 0);
+          const x0 = mix(-CW * 0.4, CW * 1.4, p), sk = CH * 0.3;
+          outCtx.save();
+          outCtx.beginPath(); outCtx.moveTo(-10, -10); outCtx.lineTo(x0 + sk, -10); outCtx.lineTo(x0 - sk, CH + 10); outCtx.lineTo(-10, CH + 10); outCtx.closePath(); outCtx.clip();
+          outCtx.filter = next.kind === "photo" ? "none" : "saturate(1.35) contrast(1.05)";
+          outCtx.drawImage(nextBuf, 0, 0);
+          outCtx.restore();
+          outCtx.filter = "none";
+          outCtx.strokeStyle = "rgba(255,246,226,0.95)"; outCtx.lineWidth = 9; outCtx.shadowColor = "rgba(255,230,180,0.9)"; outCtx.shadowBlur = 30;
+          outCtx.beginPath(); outCtx.moveTo(x0 + sk, -10); outCtx.lineTo(x0 - sk, CH + 10); outCtx.stroke(); outCtx.shadowBlur = 0;
+        } else {
+          outCtx.drawImage(bufA, 0, 0);
+        }
+        outCtx.restore();
+        // Efecto de película: completo en las fotos, suave en las maquetas.
+        filmLook(outCtx, t, shot.kind === "photo" ? 1 : 0.25);
+        // Iris.
+        for (const T of TRANS) {
+          if (T.type !== "iris") continue;
+          let r = -1;
+          if (t >= T.at - 0.32 && t < T.at) r = 1 - io(prog(t, T.at - 0.32, T.at));
+          else if (t >= T.at && t < T.at + 0.32) r = io(prog(t, T.at, T.at + 0.32));
+          if (r >= 0) {
+            outCtx.save(); outCtx.fillStyle = "#000000"; outCtx.beginPath(); outCtx.rect(0, 0, CW, CH);
+            outCtx.arc(CW / 2, CH * 0.42, Math.max(0.5, r * CH * 0.62), 0, Math.PI * 2, true); outCtx.fill("evenodd"); outCtx.restore();
+          }
+        }
+        // Cierre final en iris sobre el rostro de Grove y negro.
+        if (t >= 74.55) {
+          const r = 1 - io(prog(t, 74.55, 75.15));
+          outCtx.save(); outCtx.fillStyle = "#000000"; outCtx.beginPath(); outCtx.rect(0, 0, CW, CH);
+          outCtx.arc(CW / 2, CH * 0.38, Math.max(0.5, r * CH * 0.62), 0, Math.PI * 2, true); outCtx.fill("evenodd"); outCtx.restore();
+        }
+        drawGrain(t);
+        // Desenfoque en dos cortes grandes.
+        let blur = 0;
+        for (const T of TRANS) {
+          if (T.type !== "blur") continue;
+          if (t >= T.at - 0.26 && t < T.at) blur = Math.max(blur, 22 * eIn(prog(t, T.at - 0.26, T.at)));
+          if (t >= T.at && t < T.at + 0.42) blur = Math.max(blur, 22 * (1 - eOut(prog(t, T.at, T.at + 0.42))));
+        }
+        canvas.style.filter = blur > 0.05 ? "blur(" + blur.toFixed(2) + "px)" : "none";
+        canvas.style.transform = blur > 0.05 ? "scale(" + (1 + blur * 0.004).toFixed(4) + ")" : "none";
+        // Vaivén del cuadro (solo en fotos).
+        if (shot.kind === "photo" && blur <= 0.05) {
+          const f = Math.floor(t * 24);
+          canvas.style.transform = "translate(" + (1.6 * noise(f * 3 + 1)).toFixed(2) + "px," + (2.2 * noise(f * 3 + 2)).toFixed(2) + "px) scale(1.004)";
+        }
+        n12.textContent = String(Math.round(12 * io(prog(t, 40.0, 41.3))));
+        // Negro total al final.
+        if (t >= 75.15) { outCtx.fillStyle = "#000000"; outCtx.fillRect(0, 0, CW, CH); }
+      }
+
+      // Todo texto entra y sale con Fade In y Fade Out.
+      const tl = gsap.timeline({ paused: true });
+      [["#c-p0", 0.0, 2.85], ["#c-salitre", 2.92, 4.06], ["#c-pobreza", 4.1, 5.56], ["#c-dev", 5.8, 7.95], ["#t-src0", 2.92, 7.95],
+       ["#c-mon", 9.7, 12.3], ["#c-rad", 12.4, 15.0], ["#t-src1", 8.3, 15.0], ["#c-desc", 15.12, 17.52], ["#t-src2", 15.12, 17.52],
+       ["#c-choque", 17.95, 19.35], ["#c-gob", 19.4, 26.0], ["#c-izq", 22.3, 26.0], ["#c-grove", 27.0, 29.62], ["#t-src3", 19.4, 29.62],
+       ["#c-p1", 29.8, 33.55], ["#t-src4", 29.8, 32.15], ["#t-src5", 32.2, 35.32], ["#c-ren", 33.7, 35.32], ["#t-src7", 35.45, 38.9],
+       ["#c-12", 39.3, 41.85], ["#t-src8", 39.6, 41.85], ["#c-caja", 44.1, 48.25], ["#c-cosas", 49.4, 51.5], ["#t-src9", 44.1, 51.5], ["#t-src10", 51.7, 53.75],
+       ["#c-est", 55.2, 59.3], ["#c-ps", 59.5, 60.95], ["#t-src11", 59.5, 60.95], ["#c-rapa", 62.2, 64.4], ["#t-src12", 61.2, 64.4],
+       ["#c-sen", 65.2, 67.9], ["#t-src13", 65.2, 70.15], ["#c-fin", 70.45, 74.55]].forEach(([sel, at, end]) => {
+        if (at > 0.01) tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.inOut" }, at);
+        tl.to(sel, { opacity: 0, duration: 0.28, ease: "sine.inOut" }, end - 0.29);
+      });
+      // Sellos: se estampan con un golpe breve.
+      [["#s-gd", 5.9, 7.95], ["#s-rs", 36.2, 38.9], ["#s-amn", 52.2, 53.75]].forEach(([sel, at, end]) => {
+        tl.fromTo(sel, { opacity: 0, scale: 1.45 }, { opacity: 0.95, scale: 1, duration: 0.2, ease: "power3.in" }, at - 0.2);
+        tl.to(sel, { opacity: 0, duration: 0.28, ease: "sine.inOut" }, end - 0.29);
+      });
+      tl.set({}, {}, 76.6);
+      window.__timelines["world"] = tl;
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { painters.forEach((p) => p()); marq.key = -1; ban.key = -1; });
+      renderAt(0);
+    })();
+  </script>
+</template>
