@@ -23,3 +23,6 @@ node_modules/
 
 # Capturas de revisión (no son parte del proyecto)
 _snap*/
+
+# Videos de origen dentro de los proyectos: van a Drive, no a GitHub
+*.mp4

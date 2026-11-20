@@ -119,7 +119,7 @@ Desde el 2026-11-13 el proyecto es un repositorio Git que se sube a GitHub (priv
 - `guardar.ps1`: copia las skills (`~\.claude\skills`) y la memoria de Claude a `_entorno\`, registra los cambios y los sube. Córrelo al terminar cada video: `powershell -ExecutionPolicy Bypass -File _entorno\guardar.ps1 "video X listo"`.
 - `instalar.ps1`: en un PC nuevo instala Git, Node, FFmpeg, Python, yt-dlp y Whisper en las mismas rutas, agrega el PATH, descarga el proyecto y restaura skills y memoria: `powershell -ExecutionPolicy Bypass -File instalar.ps1 -Repo <dirección del repositorio>`.
 
-No van a GitHub (ver `.gitignore`): los MP4 terminados, `data-centers\assets\video\hector.mp4` (124 MB, sobre el límite de 100 MB), las cachés `.hyperframes\` y los registros. Esos y `D:\PACK SONIDOS 2025 (manuDT)` se respaldan en Google Drive. Ningún archivo nuevo puede pasar de 100 MB: si un video del usuario pesa más, agrégalo al `.gitignore` y guárdalo en Drive.
+No van a GitHub (ver `.gitignore`): **ningún MP4** (ni terminados ni clips de origen; el usuario lo pidió el 2026-11-19: "no respaldes los videos en github, solo los proyectos"), las capturas de revisión `_snap*`, `data-centers\assets\video\hector.mp4` (124 MB, sobre el límite de 100 MB), las cachés `.hyperframes\` y los registros. Esos y `D:\PACK SONIDOS 2025 (manuDT)` se respaldan en Google Drive. Ningún archivo nuevo puede pasar de 100 MB: si un video del usuario pesa más, agrégalo al `.gitignore` y guárdalo en Drive.
 
 ## Errores ya resueltos: no repetir
 - **Whisper en la GTX 1660 Super:** con `fp16` da `NaN`. El comando `whisper` (`whisper.cmd`) ya lo desactiva; si llamas a `D:\whisper-env\Scripts\whisper.exe` directamente, agrega `--fp16 False`.
