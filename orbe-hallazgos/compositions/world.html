@@ -1,0 +1,560 @@
+<template>
+  <style>
+    @font-face { font-family: "GothamX"; src: local("Gotham Light"), local("Gotham-Light"); font-weight: 300; }
+    @font-face { font-family: "GothamX"; src: local("Gotham Medium"), local("Gotham-Medium"); font-weight: 500; }
+    @font-face { font-family: "GothamX"; src: local("Gotham Bold"), local("Gotham-Bold"), local("Gotham Black"); font-weight: 800; }
+    @font-face { font-family: "BahnC"; src: local("Bahnschrift SemiBold Condensed"), local("Bahnschrift"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b2a20; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    #w-imgs { display: none; }
+    .ov { position: absolute; opacity: 0; font-family: "GothamX", "Montserrat", sans-serif; }
+    .banda { left: 0; width: 1010px; top: 300px; background: #00927a; color: #ffffff; border-radius: 0 64px 64px 0; padding: 30px 70px 34px 56px; font-size: 60px; line-height: 70px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .banda b { font-weight: 800; }
+    .banda span { font-weight: 300; }
+    .banda.gris { background: #58595b; }
+    #ley { width: 860px; }
+    #ley .sup { display: block; font-size: 40px; line-height: 48px; font-weight: 300; }
+    #fuente { left: 48px; right: 48px; top: 196px; font-family: "BahnC", sans-serif; font-weight: 600; font-size: 30px; line-height: 36px; color: #58595b; }
+    #nota { left: 48px; top: 196px; font-family: "BahnC", sans-serif; font-weight: 600; font-size: 30px; color: #7fcdb2; }
+    #sello { left: 0; right: 0; top: 330px; text-align: center; }
+    #sello-in { display: inline-block; border: 6px solid #00927a; border-radius: 14px; padding: 16px 40px 12px; color: #00927a; font-weight: 800; font-size: 74px; line-height: 80px; letter-spacing: 0.04em; background: rgba(244, 245, 240, 0.86); }
+    #cmn { left: 0; right: 0; top: 498px; text-align: center; }
+    #cmn-in { display: inline-block; background: #0f3d2e; color: #ffffff; padding: 18px 34px; font-weight: 800; font-size: 38px; line-height: 46px; letter-spacing: 0.03em; }
+    #caja { left: 60px; right: 60px; top: 300px; background: #00927a; color: #ffffff; border-radius: 40px; padding: 34px 40px 38px; text-align: center; font-size: 56px; line-height: 66px; text-transform: uppercase; letter-spacing: 0.02em; }
+    #caja b { font-weight: 800; color: #edef8e; }
+    #caja span { font-weight: 300; display: block; font-size: 48px; line-height: 58px; }
+    #marca-c { right: 44px; top: 56px; width: 200px; }
+    #marca-b { right: 40px; top: 44px; width: 212px; }
+    #logo-fin { left: 240px; top: 690px; width: 600px; }
+    #pildora { left: 0; right: 0; top: 1040px; text-align: center; }
+    #pil-in { display: inline-block; background: #00927a; color: #edef8e; border-radius: 999px; padding: 22px 56px; font-weight: 800; font-size: 44px; line-height: 50px; letter-spacing: 0.04em; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    #cursor { left: 880px; top: 1100px; width: 60px; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="45" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <img id="marca-c" class="ov" src="assets/img/logo-orbe-color.png" alt="ORBE" data-layout-ignore />
+    <img id="marca-b" class="ov" src="assets/img/logo-orbe-blanco.png" alt="ORBE" data-layout-ignore />
+    <div id="sabias" class="ov banda" data-layout-ignore><b>¿Sabías que</b><br /><span id="sabias-2">…no te pertenecen?</span></div>
+    <div id="ley" class="ov banda" data-layout-ignore><b>Ley 17.288</b><span class="sup">de Monumentos Nacionales</span></div>
+    <div id="fuente" class="ov" data-layout-ignore>Fuente: Ley 17.288 de Monumentos Nacionales, arts. 21, 26 y 38</div>
+    <div id="sello" class="ov" data-layout-ignore><div id="sello-in">AVISO INMEDIATO</div></div>
+    <div id="cmn" class="ov" data-layout-ignore><div id="cmn-in">CONSEJO DE MONUMENTOS NACIONALES</div></div>
+    <div id="delito" class="ov banda gris" data-layout-ignore><span>Remover o dañar sin autorización</span><br /><b>= delito</b></div>
+    <div id="caja" class="ov" data-layout-ignore><b>Anticiparse</b><span>cuesta menos que detenerse</span></div>
+    <div id="nota" class="ov" data-layout-ignore>Representación ilustrativa</div>
+    <img id="logo-fin" class="ov" src="assets/img/logo-orbe-blanco.png" alt="ORBE Ambiental &amp; Legal" data-layout-ignore />
+    <div id="pildora" class="ov" data-layout-ignore><div id="pil-in">ORBECONSULTORES.COM</div></div>
+    <svg id="cursor" class="ov" viewBox="0 0 24 32" data-layout-ignore><path d="M2 2 L2 26 L8 20 L12 30 L16 28 L12 18 L20 18 Z" fill="#ffffff" stroke="#0f3d2e" stroke-width="1.6" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    (function () {
+      const TOTAL = 45, DUR = 42.95;
+      // Paleta del sistema de diseño de ORBE
+      const VERDE = "#00927a", PROF = "#0f3d2e", GLOBO = "#00a190", AGUA = "#2ec4a5", MENTA = "#7fcdb2", LIMA = "#edef8e", GRAF = "#58595b", CREMA = "#f4f5f0";
+      const DARK = "#0b2a20", FRONT = "#e6fff4";
+      const W = 1080, H = 1920, C30 = Math.cos(Math.PI / 6);
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const io = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+      const eOut = (x) => 1 - Math.pow(1 - x, 3);
+      const mix = (a, b, x) => a + (b - a) * x;
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+      const el = (id) => document.getElementById(id);
+      const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+      const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+      const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+      const mixc = (a, b, x) => [mix(a[0], b[0], x), mix(a[1], b[1], x), mix(a[2], b[2], x)];
+      // Tres tonos por cara (Isometric Infographic): arriba se aclara hacia blanco cálido, la cara +x se oscurece hacia un oscuro frío
+      const WARM = hex("#fffaf0"), COOL = hex("#1c2a2a");
+      const tones = (h) => { const c = hex(h); return { top: rgb(mixc(c, WARM, 0.22)), left: rgb(c), right: rgb(mixc(c, COOL, 0.24)) }; };
+
+      const out = el("w-canvas"), o = out.getContext("2d");
+      const S = mk(W, H), s = S.getContext("2d");   // escena sólida (maqueta)
+      const P = mk(W, H), p = P.getContext("2d");   // nube de puntos
+
+      /* ---------- cámara isométrica (sin perspectiva; solo se desplaza y acerca) ---------- */
+      // [t, tx, ty, tz, k (px por unidad), cy (alto del centro en pantalla)]
+      const CAM = [
+        [0, 8, 5, 0, 38, 1010], [2.6, 8, 5, 0, 40, 930], [4.4, 8, 5, 0, 43, 860], [7.4, 7.4, 4.5, -0.5, 62, 860],
+        [10.6, 7.0, 3.9, -1.0, 98, 880], [13.3, 8.2, 5.2, 0, 44, 850], [16.6, 8.6, 5, 0, 47, 850], [20.6, 8.4, 4.8, 0, 50, 850],
+        [22.6, 7.0, 3.9, -1.0, 132, 820], [25.2, 7.0, 3.9, -1.0, 140, 820], [27.0, 7.8, 5.6, 0, 46, 860], [29.6, 8, 5, 0, 45, 850],
+        [31.6, 8, 5, 0, 47, 840], [34.6, 8, 5, 0, 52, 840], [36.4, 8, 5, 0, 54, 850], [45, 8, 5, 0, 56, 850],
+      ];
+      function camAt(t) {
+        // Hermite con tangentes por diferencias: la cámara nunca frena del todo entre tomas
+        let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+        const a = CAM[i], b = CAM[i + 1], pa = CAM[Math.max(0, i - 1)], nb = CAM[Math.min(CAM.length - 1, i + 2)];
+        const u = clamp((t - a[0]) / (b[0] - a[0])), h = b[0] - a[0];
+        const r = [];
+        for (let j = 1; j < 6; j++) {
+          const m0 = 0.5 * ((b[j] - a[j]) / h + (a[j] - pa[j]) / Math.max(1e-3, a[0] - pa[0] || h)) * h * 0.6;
+          const m1 = 0.5 * ((nb[j] - b[j]) / Math.max(1e-3, nb[0] - b[0] || h) + (b[j] - a[j]) / h) * h * 0.6;
+          const u2 = u * u, u3 = u2 * u;
+          r.push((2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * m1);
+        }
+        return { tx: r[0], ty: r[1], tz: r[2], k: r[3], cy: r[4] };
+      }
+      let cam = camAt(0);
+      const pr = (x, y, z) => [W / 2 + ((x - y) - (cam.tx - cam.ty)) * C30 * cam.k, cam.cy + (((x + y) - (cam.tx + cam.ty)) * 0.5 - (z - cam.tz)) * cam.k];
+
+      function poly(c, pts, fill) { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = fill; c.fill(); }
+      // Caja: solo se ven la tapa, la cara +y (izquierda) y la cara +x (derecha)
+      function box(c, x, y, z, w, d, h, col, tn) {
+        const T = tn || tones(col);
+        poly(c, [pr(x, y + d, z), pr(x + w, y + d, z), pr(x + w, y + d, z + h), pr(x, y + d, z + h)], T.left);
+        poly(c, [pr(x + w, y, z), pr(x + w, y + d, z), pr(x + w, y + d, z + h), pr(x + w, y, z + h)], T.right);
+        poly(c, [pr(x, y, z + h), pr(x + w, y, z + h), pr(x + w, y + d, z + h), pr(x, y + d, z + h)], T.top);
+      }
+      function isoCircle(c, x, y, z, r) { const q = pr(x, y, z); c.beginPath(); c.ellipse(q[0], q[1], r * cam.k * 1.2247, r * cam.k * 0.7071, 0, 0, Math.PI * 2); }
+
+      /* ---------- la obra ---------- */
+      const BX = 16, BY = 10, BASE = -2.4;
+      const PIT = { x0: 6, x1: 9, y0: 3, y1: 6, z: -1.4 };
+      const STRATA = [[0, -0.3, "#8c6a4a"], [-0.3, -1.1, "#b98b5e"], [-1.1, -1.7, "#a37a55"], [-1.7, -2.4, "#7e6a58"]];
+      const GROUND = tones("#d6c19c");
+      function strataFace(c, ax, ay, bx, by, zTop, zBot, side) {
+        STRATA.forEach(([z0, z1, col]) => {
+          const a = Math.min(zTop, z0), b = Math.max(zBot, z1); if (a <= b) return;
+          const T = tones(col);
+          poly(c, [pr(ax, ay, a), pr(bx, by, a), pr(bx, by, b), pr(ax, ay, b)], side === "r" ? T.right : T.left);
+        });
+      }
+      function board(c, pit) {
+        // sombra suave bajo la maqueta
+        const sh = pr(BX / 2 + 1, BY / 2 + 1, BASE - 0.6);
+        const g = c.createRadialGradient(sh[0], sh[1], 10, sh[0], sh[1], 16 * cam.k);
+        g.addColorStop(0, "rgba(15,61,46,0.20)"); g.addColorStop(1, "rgba(15,61,46,0)");
+        c.save(); c.translate(sh[0], sh[1]); c.scale(1, 0.5); c.translate(-sh[0], -sh[1]); c.fillStyle = g; c.fillRect(sh[0] - 18 * cam.k, sh[1] - 18 * cam.k, 36 * cam.k, 36 * cam.k); c.restore();
+        strataFace(c, 0, BY, BX, BY, 0, BASE, "l");
+        strataFace(c, BX, 0, BX, BY, 0, BASE, "r");
+        poly(c, [pr(0, 0, 0), pr(BX, 0, 0), pr(BX, BY, 0), pr(0, BY, 0)], GROUND.top);
+        // textura: hileras tenues de tierra compactada
+        c.strokeStyle = "rgba(140,106,74,0.12)"; c.lineWidth = 1;
+        for (let i = 1; i < BX; i++) { const a = pr(i, 0, 0), b = pr(i, BY, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+        if (pit) pitDraw(c);
+      }
+      const pitOpening = (c) => { c.beginPath(); [pr(PIT.x0, PIT.y0, 0), pr(PIT.x1, PIT.y0, 0), pr(PIT.x1, PIT.y1, 0), pr(PIT.x0, PIT.y1, 0)].forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); };
+      function pitDraw(c) {
+        c.save(); pitOpening(c); c.clip();
+        poly(c, [pr(PIT.x0, PIT.y0, PIT.z), pr(PIT.x1, PIT.y0, PIT.z), pr(PIT.x1, PIT.y1, PIT.z), pr(PIT.x0, PIT.y1, PIT.z)], tones("#a37a55").top);
+        // paredes del fondo, con los estratos (cara que mira a +x y cara que mira a +y)
+        strataFace(c, PIT.x0, PIT.y0, PIT.x0, PIT.y1, 0, PIT.z, "r");
+        strataFace(c, PIT.x0, PIT.y0, PIT.x1, PIT.y0, 0, PIT.z, "l");
+        c.restore();
+      }
+
+      /* ---------- piezas ---------- */
+      function vasija(c, x, y, z, sc, buried, col) {
+        // perfil de revolución: r(h)
+        const prof = [[0, 0.17], [0.12, 0.3], [0.32, 0.4], [0.55, 0.35], [0.72, 0.2], [0.8, 0.15], [0.88, 0.2], [0.92, 0.21]];
+        const k = cam.k * sc, base = pr(x, y, z), F = 1.2247;
+        const L = prof.map(([h, r]) => [base[0] - r * k * F, base[1] - h * k]);
+        const R = prof.map(([h, r]) => [base[0] + r * k * F, base[1] - h * k]).reverse();
+        const T = col || { lt: "#cf7e50", dk: "#9c5532", rim: "#4a2a1c", ink: "#5a3020" };
+        c.save();
+        c.beginPath(); c.moveTo(base[0], base[1] + 0.17 * k * 0.7071);
+        L.forEach((q) => c.lineTo(q[0], q[1])); R.forEach((q) => c.lineTo(q[0], q[1])); c.closePath();
+        c.fillStyle = T.lt; c.fill(); c.clip();
+        c.fillStyle = T.dk; c.fillRect(base[0] + 0.02 * k, base[1] - k, k, k * 1.2);
+        // franja decorativa (ilustrativa)
+        c.strokeStyle = T.ink; c.lineWidth = Math.max(1.5, k * 0.025);
+        [0.5, 0.6].forEach((h) => { c.beginPath(); c.ellipse(base[0], base[1] - h * k, 0.5 * k * F, 0.12 * k, 0, 0, Math.PI); c.stroke(); });
+        c.beginPath();
+        for (let i = 0; i <= 12; i++) { const a = Math.PI * (i / 12), xx = base[0] - Math.cos(a) * 0.37 * k * F, yy = base[1] - 0.55 * k + Math.sin(a) * 0.1 * k + (i % 2 ? -0.04 : 0.04) * k; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
+        c.stroke();
+        c.restore();
+        c.fillStyle = T.rim; c.beginPath(); c.ellipse(base[0], base[1] - 0.92 * k, 0.21 * k * F * 0.8, 0.21 * k * 0.7071 * 0.8, 0, 0, Math.PI * 2); c.fill();
+        if (buried > 0) {
+          // tierra que la cubre: un montículo de la misma tierra del fondo
+          const hb = buried * 0.9 * k, T2 = tones("#a37a55");
+          c.beginPath(); c.moveTo(base[0] - 0.75 * k * F, base[1] + 0.1 * k);
+          c.quadraticCurveTo(base[0] - 0.4 * k, base[1] - hb * 1.2, base[0], base[1] - hb);
+          c.quadraticCurveTo(base[0] + 0.45 * k, base[1] - hb * 1.15, base[0] + 0.8 * k * F, base[1] + 0.12 * k);
+          c.closePath(); c.fillStyle = T2.top; c.fill();
+        }
+      }
+      function shrub(c, x, y, r) {
+        const q = pr(x, y, r * 0.9), k = cam.k;
+        [[-0.45, 0.2, 0.7], [0.4, 0.25, 0.75], [0, -0.2, 0.9]].forEach(([dx, dy, rr]) => {
+          const cx = q[0] + dx * r * k, cy = q[1] + dy * r * k, R = rr * r * k;
+          c.save(); c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = "#5fa98a"; c.fill(); c.clip();
+          c.fillStyle = "#3f8a6c"; c.fillRect(cx + R * 0.1, cy - R, R, R * 2);
+          c.fillStyle = "#86c7a8"; c.beginPath(); c.arc(cx - R * 0.3, cy - R * 0.35, R * 0.55, 0, Math.PI * 2); c.fill(); c.restore();
+        });
+      }
+      function person(c, x, y, opt = {}) {
+        const k = cam.k, f = pr(x, y, 0), hgt = 1.75 * k;
+        const bx = f[0], by = f[1];
+        c.save();
+        c.globalAlpha *= opt.alpha == null ? 1 : opt.alpha;
+        // piernas y cuerpo (sin cara: figura mínima)
+        poly(c, [[bx - 0.16 * k, by], [bx - 0.05 * k, by], [bx - 0.03 * k, by - 0.8 * k], [bx - 0.2 * k, by - 0.8 * k]], "#3f4042");
+        poly(c, [[bx + 0.05 * k, by], [bx + 0.16 * k, by], [bx + 0.2 * k, by - 0.8 * k], [bx + 0.03 * k, by - 0.8 * k]], "#4d4e50");
+        poly(c, [[bx - 0.24 * k, by - 0.78 * k], [bx + 0.24 * k, by - 0.78 * k], [bx + 0.28 * k, by - 1.4 * k], [bx - 0.28 * k, by - 1.4 * k]], LIMA);
+        poly(c, [[bx + 0.02 * k, by - 0.78 * k], [bx + 0.24 * k, by - 0.78 * k], [bx + 0.28 * k, by - 1.4 * k], [bx + 0.02 * k, by - 1.4 * k]], "#d5d77a");
+        c.fillStyle = "#c79a74"; c.beginPath(); c.arc(bx, by - 1.56 * k, 0.15 * k, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ffffff"; c.beginPath(); c.arc(bx, by - 1.6 * k, 0.17 * k, Math.PI, 0); c.fill(); c.fillRect(bx - 0.22 * k, by - 1.61 * k, 0.44 * k, 0.04 * k);
+        // brazo
+        c.strokeStyle = "#cfd16e"; c.lineCap = "round"; c.lineWidth = 0.11 * k;
+        const sx = bx + 0.24 * k, sy = by - 1.32 * k, ar = opt.arm || 0;
+        c.beginPath(); c.moveTo(sx, sy);
+        if (opt.phone) { c.lineTo(sx + 0.18 * k, sy + 0.14 * k); c.lineTo(bx + 0.14 * k, by - 1.6 * k); }
+        else c.lineTo(sx + mix(0.05, 0.32, ar) * k, sy + mix(0.55, -0.5, ar) * k);
+        c.stroke();
+        c.restore();
+        return [bx, by - hgt];
+      }
+      function caseta(c) {
+        box(c, 0.8, 7, 0, 3.2, 1.8, 1.4, "#e9e9e2");
+        // ventanas en la cara +y
+        const T = tones(MENTA);
+        [[1.2, 1.9], [2.5, 3.2]].forEach(([a, b]) => poly(c, [pr(a, 8.8, 0.55), pr(b, 8.8, 0.55), pr(b, 8.8, 1.1), pr(a, 8.8, 1.1)], T.left));
+        box(c, 0.7, 6.9, 1.4, 3.4, 2.0, 0.12, GRAF);
+      }
+      function mound(c, x, y) {
+        const T = tones("#b98b5e"), a = pr(x - 1, y, 0), b = pr(x + 1, y, 0), d = pr(x, y + 0.9, 0), e = pr(x, y - 0.9, 0), top = pr(x, y, 0.8);
+        poly(c, [a, d, top], T.left); poly(c, [d, b, top], T.right); poly(c, [a, top, b, e], T.top);
+      }
+      function excavator(c, t, dx) {
+        const X = 9.4 + dx, Y = 3.6;
+        box(c, X, Y - 0.1, 0, 2.8, 0.5, 0.55, "#3e3f41");
+        box(c, X, Y + 1.5, 0, 2.8, 0.5, 0.55, "#3e3f41");
+        box(c, X + 0.35, Y + 0.05, 0.55, 2.2, 1.85, 0.85, "#ecece6");
+        box(c, X + 1.9, Y + 0.05, 1.4, 0.65, 1.85, 0.35, GRAF);
+        // cabina con vidrio menta
+        box(c, X + 0.45, Y + 0.1, 1.4, 1.0, 0.8, 1.05, "#ecece6");
+        const Tg = tones(MENTA);
+        poly(c, [pr(X + 0.55, Y + 0.9, 1.65), pr(X + 1.35, Y + 0.9, 1.65), pr(X + 1.35, Y + 0.9, 2.3), pr(X + 0.55, Y + 0.9, 2.3)], Tg.left);
+        // brazo: pluma y balancín
+        const dig = arm(t), Px = X + 0.4, Py = Y + 1.2, Pz = 1.3;
+        const a = dig[0], b = dig[1];
+        const Ex = Px - 2.6 * Math.cos(a), Ez = Pz + 2.6 * Math.sin(a);
+        const Tx = Ex - 2.0 * Math.sin(b), Tz = Ez - 2.0 * Math.cos(b);
+        beam(c, [Px, Pz], [Ex, Ez], Py, 0.42, 0.42, "#ecece6");
+        beam(c, [Ex, Ez], [Tx, Tz], Py, 0.34, 0.3, "#d9d9d2");
+        // balde
+        const T = tones(GRAF), q1 = pr(Tx + 0.1, Py + 0.3, Tz + 0.25), q2 = pr(Tx - 0.55, Py + 0.3, Tz - 0.05), q3 = pr(Tx - 0.3, Py + 0.3, Tz - 0.45), q4 = pr(Tx + 0.25, Py + 0.3, Tz - 0.2);
+        poly(c, [pr(Tx + 0.1, Py - 0.3, Tz + 0.25), q1, q4, pr(Tx + 0.25, Py - 0.3, Tz - 0.2)], T.right);
+        poly(c, [q1, q2, q3, q4], T.left);
+      }
+      function beam(c, A, B, y, wy, th, col) {
+        const T = tones(col), y0 = y - wy / 2, y1 = y + wy / 2;
+        poly(c, [pr(A[0], y1, A[1] + th / 2), pr(B[0], y1, B[1] + th / 2), pr(B[0], y1, B[1] - th / 2), pr(A[0], y1, A[1] - th / 2)], T.left);
+        poly(c, [pr(A[0], y0, A[1] + th / 2), pr(B[0], y0, B[1] + th / 2), pr(B[0], y1, B[1] + th / 2), pr(A[0], y1, A[1] + th / 2)], T.top);
+      }
+      // Ángulos del brazo: cava dos veces y se detiene en alto cuando aparece la vasija
+      function arm(t) {
+        const D = Math.PI / 180;
+        const up = [44 * D, 22 * D], down = [6 * D, -2 * D];
+        if (t < 3.3) return up;
+        const cyc = (u) => (1 - Math.cos(Math.PI * 2 * u)) / 2;
+        if (t < 7.0) { const u = cyc(((t - 3.3) / 1.85) % 1); return [mix(up[0], down[0], u), mix(up[1], down[1], u)]; }
+        return up;
+      }
+      function fence(c, t, side) {
+        const X0 = 5.4, X1 = 9.6, Y0 = 2.4, Y1 = 6.6, H = 1.15;
+        const segs = side === "back" ? [[X1, Y0, X0, Y0, 0], [X0, Y0, X0, Y1, 0.15]] : [[X0, Y1, X1, Y1, 0.6], [X1, Y1, X1, Y0, 0.9]];
+        segs.forEach(([ax, ay, bx, by, delay]) => {
+          const n = Math.round(Math.hypot(bx - ax, by - ay) / 1.05);
+          const hs = [];
+          for (let i = 0; i <= n; i++) hs.push(H * eOut(prog(t, 17.0 + delay + i * 0.07, 17.35 + delay + i * 0.07)));
+          for (let i = 0; i < n; i++) {
+            const u0 = i / n, u1 = (i + 1) / n, x0 = mix(ax, bx, u0), y0 = mix(ay, by, u0), x1 = mix(ax, bx, u1), y1 = mix(ay, by, u1), h = Math.min(hs[i], hs[i + 1]);
+            if (h <= 0.01) continue;
+            poly(c, [pr(x0, y0, 0.05), pr(x1, y1, 0.05), pr(x1, y1, h * 0.92), pr(x0, y0, h * 0.92)], "rgba(0,146,122,0.16)");
+            c.strokeStyle = "rgba(0,146,122,0.45)"; c.lineWidth = 1;
+            for (let j = 1; j < 4; j++) { const a = pr(x0, y0, h * 0.92 * j / 4), b = pr(x1, y1, h * 0.92 * j / 4); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+            const a = pr(x0, y0, h * 0.92), b = pr(x1, y1, h * 0.92);
+            c.strokeStyle = PROF; c.lineWidth = Math.max(2, cam.k * 0.05); c.setLineDash([cam.k * 0.18, cam.k * 0.12]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]);
+          }
+          for (let i = 0; i <= n; i++) if (hs[i] > 0.01) box(c, mix(ax, bx, i / n) - 0.06, mix(ay, by, i / n) - 0.06, 0, 0.12, 0.12, hs[i], VERDE);
+        });
+      }
+      function ring(c, x, y, r, a, t, z = 0.02) {
+        if (a <= 0) return;
+        c.save(); c.globalAlpha = a;
+        isoCircle(c, x, y, z, r * (0.85 + 0.15 * eOut(a))); c.strokeStyle = VERDE; c.lineWidth = Math.max(3, cam.k * 0.07); c.stroke();
+        isoCircle(c, x, y, z, r * 1.18); c.setLineDash([cam.k * 0.2, cam.k * 0.16]); c.lineDashOffset = -t * cam.k * 0.6; c.lineWidth = 2; c.strokeStyle = PROF; c.stroke(); c.setLineDash([]);
+        c.restore();
+      }
+
+      // Mano con guante (formas planas de caras), en píxeles relativos a la punta de los dedos
+      function glove(c, x, y, sc, a, gray) {
+        c.save(); c.translate(x, y); c.rotate(-0.62); c.scale(sc, sc); c.globalAlpha = a;
+        const L = gray ? "#b9bab6" : "#c9c4b4", D = gray ? "#8e8f8b" : "#a19b88", M = gray ? "#a6a7a3" : "#b6b09e", CUFF = gray ? "#7d8a86" : VERDE;
+        // dedos (hacia abajo), palma y puño
+        [[-62, 0, 26, 120], [-30, 10, 27, 140], [2, 6, 27, 134], [34, -10, 25, 112]].forEach(([fx, fy, fw, fl], i) => {
+          c.fillStyle = i % 2 ? M : L; c.beginPath(); c.roundRect(fx, fy - fl, fw, fl, 13); c.fill();
+          c.fillStyle = D; c.fillRect(fx + fw * 0.62, fy - fl + 10, fw * 0.38, fl - 22);
+        });
+        poly(c, [[-72, -96], [64, -110], [74, -250], [-70, -246]], L);
+        poly(c, [[10, -100], [64, -110], [74, -250], [14, -248]], M);
+        poly(c, [[-70, -150], [-120, -80], [-104, -64], [-50, -120]], D);
+        poly(c, [[-80, -246], [80, -252], [84, -330], [-76, -324]], CUFF);
+        c.restore();
+      }
+
+      function obra(c, t, opt) {
+        // fondo crema con retícula isométrica de puntos
+        c.fillStyle = CREMA; c.fillRect(0, 0, W, H);
+        c.fillStyle = "rgba(15,61,46,0.10)";
+        for (let i = -12; i < 30; i++) for (let j = -12; j < 26; j++) { const q = pr(i, j, BASE); if (q[0] > -10 && q[0] < W + 10 && q[1] > -10 && q[1] < H + 10) c.fillRect(q[0] - 1.5, q[1] - 1.5, 3, 3); }
+        board(c, true);
+        const reveal = io(prog(t, 8.6, 9.7));
+        // vasija en el fondo de la excavación (recortada a la abertura)
+        c.save(); pitOpening(c); c.clip();
+        if (!opt.noVase) vasija(c, 6.8, 3.7, PIT.z, 1, mix(0.62, 0.22, reveal));
+        c.restore();
+        fence(c, t, "back");
+        mound(c, 4.3, 3.4);
+        shrub(c, 1.4, 1.2, 0.55); shrub(c, 2.6, 1.9, 0.45); shrub(c, 0.9, 4.6, 0.5);
+        caseta(c);
+        const w2 = person(c, 4.7, 9.1, { phone: t > 18.7 && t < 22.2 });
+        // señal de aviso (llamada) junto a la persona de la caseta
+        const sig = prog(t, 18.82, 19.1) * (1 - prog(t, 21.4, 21.9));
+        if (sig > 0) { c.save(); c.strokeStyle = VERDE; c.lineCap = "round"; c.lineWidth = Math.max(3, cam.k * 0.07); for (let i = 0; i < 3; i++) { const ph = ((t - 18.82) * 1.4 + i / 3) % 1; c.globalAlpha = sig * (1 - ph); c.beginPath(); c.arc(w2[0] + 0.1 * cam.k, w2[1] + 0.2 * cam.k, (0.3 + ph * 0.7) * cam.k, -1.1, -0.2); c.stroke(); } c.restore(); }
+        fence(c, t, "front");
+        person(c, 9.9, 7.7, { arm: io(prog(t, 16.9, 17.3)) * (1 - io(prog(t, 21.2, 21.8))) });
+        excavator(c, t, 3.2 * io(prog(t, 17.3, 18.9)));
+        shrub(c, 14.8, 8.9, 0.6); shrub(c, 15.1, 1.0, 0.5); shrub(c, 12.6, 9.4, 0.45);
+        // límite del terreno: línea punteada que se dibuja al decir "tu terreno"
+        const lt = io(prog(t, 12.2, 13.3)) * (1 - prog(t, 14.6, 15.2));
+        if (lt > 0) {
+          const pts = [pr(0.25, 0.25, 0), pr(BX - 0.25, 0.25, 0), pr(BX - 0.25, BY - 0.25, 0), pr(0.25, BY - 0.25, 0), pr(0.25, 0.25, 0)];
+          c.save(); c.strokeStyle = PROF; c.lineWidth = Math.max(3, cam.k * 0.06); c.setLineDash([cam.k * 0.35, cam.k * 0.22]);
+          const per = 2 * (BX + BY - 1), len = per * lt; let acc = 0;
+          c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+          const segL = [BX - 0.5, BY - 0.5, BX - 0.5, BY - 0.5];
+          for (let i = 0; i < 4; i++) { const u = clamp((len - acc) / segL[i]); if (u <= 0) break; c.lineTo(mix(pts[i][0], pts[i + 1][0], u), mix(pts[i][1], pts[i + 1][1], u)); acc += segL[i]; }
+          c.globalAlpha = Math.min(1, lt * 3); c.stroke(); c.restore();
+          [[0.25, 0.25], [BX - 0.25, 0.25], [BX - 0.25, BY - 0.25], [0.25, BY - 0.25]].forEach(([x, y], i) => { const h = 0.7 * eOut(prog(t, 12.2 + i * 0.25, 12.5 + i * 0.25)) * (1 - prog(t, 14.6, 15.2)); if (h > 0.02) box(c, x - 0.07, y - 0.07, 0, 0.14, 0.14, h, PROF); });
+        }
+        // marcador del hallazgo: "!" sobre la vasija mientras se dice "Si aparece un hallazgo…"
+        const pin = io(prog(t, 14.45, 14.85)) * (1 - prog(t, 16.9, 17.3));
+        if (pin > 0) {
+          const a = pr(6.8, 3.7, -0.3), b = pr(6.8, 3.7, mix(0.4, 2.6, pin)), R = 0.62 * cam.k * (0.7 + 0.3 * pin);
+          c.save(); c.globalAlpha = Math.min(1, pin * 1.5);
+          c.strokeStyle = PROF; c.lineWidth = 3; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1] + R); c.stroke(); c.setLineDash([]);
+          c.fillStyle = VERDE; c.beginPath(); c.arc(b[0], b[1], R, 0, Math.PI * 2); c.fill();
+          c.lineWidth = 4; c.strokeStyle = "#ffffff"; c.stroke();
+          c.fillStyle = "#ffffff"; c.font = `800 ${Math.round(R * 1.3)}px GothamX`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("!", b[0], b[1] + R * 0.06);
+          c.restore();
+        }
+        // anillos: la empresa (caseta) y los contratistas
+        ring(c, 2.4, 7.9, 2.3, io(prog(t, 27.7, 28.1)) * (1 - prog(t, 29.5, 29.95)), t);
+        ring(c, 4.7, 9.1, 0.7, io(prog(t, 28.6, 28.95)) * (1 - prog(t, 29.5, 29.95)), t);
+        ring(c, 9.9, 7.7, 0.7, io(prog(t, 28.75, 29.1)) * (1 - prog(t, 29.5, 29.95)), t);
+      }
+
+      /* ---------- nubes de puntos (LiDAR) ---------- */
+      const RAMP = [hex("#1d5a47"), hex(GLOBO), hex(MENTA), hex("#e2f3dc")];
+      const ramp = (u) => { u = clamp(u) * 3; const i = Math.min(2, Math.floor(u)); return mixc(RAMP[i], RAMP[i + 1], u - i); };
+      function samplePts(seed, withObra) {
+        const r = rng(seed), pts = [];
+        const add = (x, y, z, kind) => pts.push({ x, y, z, kind, s: r() });
+        const inPit = (x, y) => x > PIT.x0 && x < PIT.x1 && y > PIT.y0 && y < PIT.y1;
+        for (let x = 0.1; x < BX; x += 0.2) for (let y = 0.1; y < BY; y += 0.2) {
+          const jx = x + (r() - 0.5) * 0.14, jy = y + (r() - 0.5) * 0.14;
+          if (withObra && inPit(jx, jy)) add(jx, jy, PIT.z, 0);
+          else add(jx, jy, withObra ? 0 : 0.12 * Math.sin(jx * 0.6) * Math.cos(jy * 0.5), 0);
+        }
+        const boxPts = (x, y, z, w, d, h, n) => { for (let i = 0; i < n; i++) { const f = r(); if (f < 0.4) add(x + r() * w, y + r() * d, z + h, 1); else if (f < 0.7) add(x + r() * w, y + d, z + r() * h, 1); else add(x + w, y + r() * d, z + r() * h, 1); } };
+        const blob = (x, y, rr, hh, n) => { for (let i = 0; i < n; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * rr; add(x + Math.cos(a) * q, y + Math.sin(a) * q, hh * (0.35 + 0.65 * r()) * (1 - 0.5 * q / rr), 2); } };
+        if (withObra) {
+          boxPts(9.4, 3.5, 0, 2.8, 2.2, 1.4, 260); boxPts(9.85, 3.7, 1.4, 1.0, 0.8, 1.05, 90); boxPts(0.8, 7, 0, 3.2, 1.8, 1.4, 220);
+          [[1.4, 1.2], [2.6, 1.9], [0.9, 4.6], [14.8, 8.9], [15.1, 1.0], [12.6, 9.4]].forEach(([x, y]) => blob(x, y, 0.6, 1.0, 60));
+        } else {
+          // terreno antes de la obra: matorral y algunos árboles
+          for (let i = 0; i < 46; i++) { const x = 0.6 + r() * (BX - 1.2), y = 0.6 + r() * (BY - 1.2), big = r() < 0.25; blob(x, y, big ? 0.9 : 0.5, big ? 2.6 : 1.1, big ? 150 : 50); }
+        }
+        return pts;
+      }
+      const PTS_OBRA = samplePts(11, true).sort((a, b) => a.x + a.y + a.z * 0.5 - (b.x + b.y + b.z * 0.5));
+      const PTS_PRE = samplePts(23, false).sort((a, b) => a.x + a.y + a.z * 0.5 - (b.x + b.y + b.z * 0.5));
+      // Rasgo enterrado (ilustrativo): un recinto circular y un muro bajo el lugar de la futura excavación
+      const FEAT = (x, y) => { const d = Math.hypot(x - 7.5, (y - 4.5) * 1.1); return Math.abs(d - 1.7) < 0.14 || (Math.abs(y - 4.5) < 0.1 && x > 5.6 && x < 9.4) || (Math.abs(x - 7.5) < 0.1 && y > 2.9 && y < 6.1); };
+      PTS_PRE.forEach((q) => { q.feat = q.kind === 0 && FEAT(q.x, q.y); });
+
+      function drawPts(c, pts, t, mode) {
+        const k = cam.k, sz = clamp(k * 0.085, 2, 6);
+        const dX = droneX(t), cut = mode === "pre" ? mix(3.2, 0.25, io(prog(t, 32.3, 33.5))) : 99;
+        const feat = io(prog(t, 33.2, 33.8));
+        for (const q of pts) {
+          let z = q.z, a = 1, col;
+          const hgt = q.kind === 2 ? q.z : 0;
+          if (mode === "pre") {
+            const scanned = q.x < dX;
+            if (q.kind === 2 && hgt > cut) { const u = clamp((hgt - cut) / 0.8); z += u * 1.6; a = 1 - u; if (a <= 0.02) continue; }
+            col = q.kind === 2 ? ramp(0.35 + hgt / 3.2 * 0.6) : ramp(0.12 + q.s * 0.12);
+            if (!scanned) { col = mixc(col, hex(DARK), 0.55); }
+            else if (q.x > dX - 0.6) col = mixc(col, hex(FRONT), 1 - (dX - q.x) / 0.6);
+            if (q.feat && feat > 0) col = mixc(col, hex(LIMA), feat);
+          } else {
+            col = q.kind === 0 ? ramp(0.1 + q.s * 0.15 + (q.z < -0.5 ? -0.05 : 0)) : ramp(0.45 + q.z / 2.6 * 0.55);
+          }
+          const sp = pr(q.x, q.y, z);
+          if (sp[0] < -8 || sp[0] > W + 8 || sp[1] < -8 || sp[1] > H + 8) continue;
+          c.globalAlpha = a; c.fillStyle = rgb(col); c.fillRect(sp[0] - sz / 2, sp[1] - sz / 2, sz, sz);
+        }
+        c.globalAlpha = 1;
+      }
+      const droneX = (t) => mix(-1.5, BX + 1.5, io(prog(t, 30.5, 33.9)));
+      function drone(c, t) {
+        const x = droneX(t), y = BY / 2 + 0.4 * Math.sin(t * 1.3), z = 4.6 + 0.12 * Math.sin(t * 2.1);
+        if (x < -1.4 || x > BX + 1.4) return;
+        // abanico del escáner hasta el suelo
+        const d = pr(x, y, z), g0 = pr(x, 0, 0), g1 = pr(x, BY, 0);
+        c.fillStyle = "rgba(230,255,244,0.08)"; poly(c, [d, g0, g1], "rgba(230,255,244,0.08)");
+        c.strokeStyle = FRONT; c.lineWidth = 3; c.shadowColor = FRONT; c.shadowBlur = 16; c.beginPath(); c.moveTo(g0[0], g0[1]); c.lineTo(g1[0], g1[1]); c.stroke(); c.shadowBlur = 0;
+        const T = tones("#e9eeea");
+        box(c, x - 0.3, y - 0.3, z, 0.6, 0.6, 0.22, "#e9eeea", T);
+        [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].forEach(([ax, ay]) => {
+          const a = pr(x, y, z + 0.15), b = pr(x + ax, y + ay, z + 0.2);
+          c.strokeStyle = "#cfd8d3"; c.lineWidth = Math.max(2, cam.k * 0.06); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+          isoCircle(c, x + ax, y + ay, z + 0.25, 0.32); c.fillStyle = "rgba(127,205,178,0.45)"; c.fill();
+        });
+      }
+      function grid(c, t) {
+        const g = prog(t, 32.6, 33.9); if (g <= 0) return;
+        const dX = droneX(t);
+        c.save(); c.strokeStyle = "rgba(237,239,142,0.55)"; c.lineWidth = 1.5;
+        for (let i = 3; i <= 12; i++) { if (i > dX) break; const u = clamp((g * 12 - (i - 3) * 0.4)); if (u <= 0) continue; const a = pr(i, 2, 0), b = pr(i, mix(2, 7, u), 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+        for (let j = 2; j <= 7; j++) { const u = clamp(g * 1.6 - (j - 2) * 0.12); if (u <= 0) continue; const a = pr(3, j, 0), b = pr(Math.min(dX, mix(3, 12, u)), j, 0); if (b[0] <= a[0] && dX < 3) continue; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+        c.restore();
+      }
+
+      /* ---------- globo de alambre (eco del logo) ---------- */
+      const GLB = [];
+      { for (let m = 0; m < 8; m++) for (let i = 0; i <= 64; i++) { const la = -Math.PI / 2 + Math.PI * i / 64; GLB.push([la, (m / 8) * Math.PI]); }
+        [-60, -30, 0, 30, 60].forEach((d) => { const la = d * Math.PI / 180, n = Math.round(110 * Math.cos(la)); for (let i = 0; i < n; i++) GLB.push([la, (i / n) * Math.PI * 2]); }); }
+      function globePts(t, cx, cy, R) {
+        const rot = t * 0.55, tilt = 0.32, res = [];
+        for (const [la, lo] of GLB) {
+          const x = Math.cos(la) * Math.sin(lo + rot), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo + rot);
+          const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+          res.push([cx + x * R, cy - y2 * R, z2]);
+        }
+        return res;
+      }
+      function drawGlobe(c, t, cx, cy, R, a) {
+        if (a <= 0 || R < 2) return;
+        const g = globePts(t, cx, cy, R), sz = clamp(R * 0.018, 2, 5.5);
+        c.save();
+        const halo = c.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.5); halo.addColorStop(0, "rgba(0,161,144,0.18)"); halo.addColorStop(1, "rgba(0,161,144,0)");
+        c.globalAlpha = a; c.fillStyle = halo; c.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
+        for (const q of g) { c.globalAlpha = a * (q[2] > 0 ? 1 : 0.28); c.fillStyle = q[2] > 0 ? rgb(mixc(hex(GLOBO), hex("#e2f3dc"), q[2] * 0.6)) : GLOBO; c.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz); }
+        c.restore();
+      }
+
+      /* ---------- fondo oscuro ---------- */
+      function darkBg(c) {
+        const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d3326"); g.addColorStop(1, "#071d16");
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        const v = c.createRadialGradient(W / 2, H * 0.45, 200, W / 2, H * 0.45, 1250); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.35)");
+        c.fillStyle = v; c.fillRect(0, 0, W, H);
+      }
+      function seam(y) {
+        // frente del escaneo: una línea de luz fría, sin color
+        const g = o.createLinearGradient(0, y - 60, 0, y + 60); g.addColorStop(0, "rgba(230,255,244,0)"); g.addColorStop(0.5, "rgba(230,255,244,0.35)"); g.addColorStop(1, "rgba(230,255,244,0)");
+        o.fillStyle = g; o.fillRect(0, y - 60, W, 120); o.fillStyle = FRONT; o.fillRect(0, y - 1.5, W, 3);
+      }
+
+      /* ---------- render por cuadro ---------- */
+      const SW1 = [2.95, 3.75], SW2 = [29.95, 30.75];
+      let lastT = 0;
+      function renderAt(t) {
+        lastT = t;
+        t = clamp(t, 0, TOTAL - 1 / 120);
+        cam = camAt(t);
+        o.globalCompositeOperation = "source-over"; o.globalAlpha = 1; o.filter = "none";
+        if (t < SW1[1]) {
+          // Apertura: globo de puntos que baja hacia la obra, también en puntos
+          p.globalAlpha = 1; darkBg(p); drawPts(p, PTS_OBRA, t, "obra");
+          const pit = pr(7.5, 4.5, -1.2), u = io(prog(t, 1.4, 2.9));
+          drawGlobe(p, t, mix(540, pit[0], u), mix(800, pit[1], u), mix(225, 24, u), 1 - prog(t, 2.6, 2.95));
+          o.drawImage(P, 0, 0);
+          const yf = mix(-80, H + 80, io(prog(t, SW1[0], SW1[1])));
+          if (yf > -80) { obra(s, t, {}); o.save(); o.beginPath(); o.rect(0, 0, W, Math.max(0, yf)); o.clip(); o.drawImage(S, 0, 0); o.restore(); seam(yf); }
+        } else if (t < SW2[0]) {
+          obra(s, t, {});
+          o.drawImage(S, 0, 0);
+          // Foco: todo pasa a gris cálido menos la vasija
+          const f = io(prog(t, 8.5, 9.4)) * (1 - io(prog(t, 11.6, 12.3))) + io(prog(t, 22.0, 22.6)) * (1 - io(prog(t, 25.6, 26.4)));
+          if (f > 0) {
+            o.save(); o.globalAlpha = f * 0.9; o.filter = "saturate(0.08) brightness(1.08) contrast(0.8)"; o.drawImage(S, 0, 0); o.restore();
+            if (t < 13) ring(o, 6.8, 3.7, 0.75, f, t, PIT.z + 0.02);
+            o.save(); pitOpening(o); o.clip(); vasija(o, 6.8, 3.7, PIT.z, 1, mix(0.62, 0.22, io(prog(t, 8.6, 9.7)))); o.restore();
+          }
+          // La mano que intenta sacarla, se congela y se apaga
+          if (t > 21.8 && t < 26.6) {
+            const v = pr(6.8, 3.7, PIT.z + 0.95), u = io(prog(t, 21.95, 23.3)), fr = prog(t, 23.82, 24.4);
+            const gx = v[0] + mix(560, 70, u), gy = v[1] + mix(-760, -40, u);
+            const a = (1 - 0.62 * io(fr)) * (1 - prog(t, 25.6, 26.3)) * prog(t, 21.85, 22.1);
+            glove(o, gx, gy, cam.k / 140 * 1.05, a, fr > 0.3);
+          }
+        } else {
+          // Antes de la obra: escaneo LiDAR, cuadrícula de prospección y regreso al globo
+          p.globalAlpha = 1; darkBg(p);
+          const m = io(prog(t, 35.8, 37.6));
+          if (m < 1) {
+            if (m > 0) p.globalAlpha = 1 - m;
+            drawPts(p, PTS_PRE, t, "pre"); grid(p, t); drone(p, t); p.globalAlpha = 1;
+          }
+          // los puntos del suelo vuelan a formar el globo
+          if (m > 0) {
+            const R = mix(260, 300, io(prog(t, 37.6, 39.6))) * (1 - io(prog(t, 39.7, 40.5)) * 0.76);
+            const cy = mix(820, 846, io(prog(t, 39.7, 40.5))), cx = mix(540, 369, io(prog(t, 39.7, 40.5)));
+            const g = globePts(t, cx, cy, R), sz = clamp(R * 0.018, 2, 5.5), fadeG = 1 - io(prog(t, 40.1, 40.6));
+            for (let i = 0; i < g.length; i++) {
+              const q = PTS_PRE[(i * 7) % PTS_PRE.length], sp = pr(q.x, q.y, q.z), d = clamp((m - (i % 13) * 0.02) / 0.74);
+              const x = mix(sp[0], g[i][0], io(d)), y = mix(sp[1], g[i][1], io(d));
+              p.globalAlpha = fadeG * (g[i][2] > 0 || d < 1 ? 1 : 0.28);
+              p.fillStyle = g[i][2] > 0 ? rgb(mixc(hex(GLOBO), hex("#e2f3dc"), g[i][2] * 0.6)) : GLOBO;
+              p.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+            }
+            p.globalAlpha = 1;
+          }
+          if (t < SW2[1]) {
+            o.drawImage(P, 0, 0);
+            const yf = mix(-80, H + 80, io(prog(t, SW2[0], SW2[1])));
+            obra(s, t, {}); o.save(); o.beginPath(); o.rect(0, yf, W, H - yf); o.clip(); o.drawImage(S, 0, 0); o.restore(); seam(yf);
+          } else o.drawImage(P, 0, 0);
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const fin = (id, a, b, fi = 0.35, fo = 0.28) => { tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: fi, ease: "sine.out" }, a); tl.to(id, { opacity: 0, duration: fo, ease: "sine.inOut" }, b - fo); };
+      // marca de agua: logo a color sobre crema, blanco sobre fondo oscuro
+      tl.fromTo("#marca-b", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "sine.inOut" }, 3.0);
+      fin("#marca-c", 3.1, 30.35, 0.45, 0.4);
+      tl.to("#marca-b", { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 30.2);
+      tl.to("#marca-b", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 39.7);
+      // titulares
+      tl.fromTo("#sabias", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 0.25);
+      tl.fromTo("#sabias-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 3.5);
+      tl.to("#sabias", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 4.95);
+      fin("#ley", 5.45, 13.7);
+      fin("#fuente", 5.45, 29.9);
+      // sello estampado y rótulo del Consejo
+      tl.fromTo("#sello", { opacity: 0, scale: 1.35, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.18, ease: "power3.in" }, 18.8);
+      tl.to("#sello", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 21.6);
+      fin("#cmn", 19.9, 21.9);
+      fin("#delito", 24.9, 29.75);
+      fin("#caja", 31.5, 35.7);
+      fin("#nota", 30.9, 35.7);
+      // cierre
+      tl.fromTo("#logo-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 40.15);
+      tl.fromTo("#pildora", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 41.2);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.55, ease: "power2.out" }, 41.55);
+      tl.to("#pil-in", { scale: 0.95, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 1 }, 42.15);
+      tl.to("#cursor", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 43.4);
+      tl.set({}, {}, TOTAL);
+      window.__timelines["world"] = tl;
+
+      const fontsReady = Promise.all(["800 60px GothamX", "300 60px GothamX", "600 30px BahnC"].map((f) => document.fonts.load(f).catch(() => null)));
+      fontsReady.then(() => renderAt(lastT));
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    })();
+  </script>
+</template>

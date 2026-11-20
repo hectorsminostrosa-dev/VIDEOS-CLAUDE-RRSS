@@ -1,0 +1,245 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "Track 1 has 54 timed elements in this HTML file. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Videos PROYECTO CLAUDE\\rene-pinochet-v2\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 998 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Videos PROYECTO CLAUDE\\rene-pinochet-v2\\compositions\\world.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 75.28,
+    "samples": [
+      4.182,
+      12.547,
+      20.911,
+      29.276,
+      37.64,
+      46.004,
+      54.369,
+      62.733,
+      71.098
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.73:1; WCAG AA requires 3:1.",
+        "text": "más",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(159,156,153)",
+        "ratio": 2.73,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(78,78,78)",
+        "large": true,
+        "selector": "#w-3-0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 226.96875,
+          "y": 1250,
+          "width": 114.4375,
+          "height": 76.796875
+        },
+        "time": 4.182,
+        "times": [
+          4.182
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.37:1; WCAG AA requires 3:1.",
+        "text": "queridas",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(189,161,173)",
+        "ratio": 2.37,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(88,88,88)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(4) > div > span:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 361.125,
+          "y": 1258,
+          "width": 233.9375,
+          "height": 60
+        },
+        "time": 4.182,
+        "times": [
+          4.182
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.66:1; WCAG AA requires 3:1.",
+        "text": "del",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(204,200,197)",
+        "ratio": 1.66,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(111,111,111)",
+        "large": true,
+        "selector": "#w-3-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 614.78125,
+          "y": 1250,
+          "width": 81.890625,
+          "height": 76.796875
+        },
+        "time": 4.182,
+        "times": [
+          4.182
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.7:1; WCAG AA requires 3:1.",
+        "text": "país?",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(201,198,194)",
+        "ratio": 1.7,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(109,109,109)",
+        "large": true,
+        "selector": "#w-3-3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 716.390625,
+          "y": 1250,
+          "width": 136.640625,
+          "height": 76.796875
+        },
+        "time": 4.182,
+        "times": [
+          4.182
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      4.182,
+      20.911,
+      37.64,
+      54.369,
+      71.098
+    ],
+    "checked": 17,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.12599999999999767,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "cf7920ce-8052-4852-937e-8f3f92b92752",
+    "revision": "15aff214-3914-4a40-8771-60b41c8cae44",
+    "report": "D:\\Videos PROYECTO CLAUDE\\rene-pinochet-v2\\.hyperframes\\artifacts\\checks\\cf7920ce-8052-4852-937e-8f3f92b92752.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.9.13",
+    "latestVersion": "0.9.69",
+    "updateAvailable": true,
+    "checkedAt": "2026-11-19T02:20:37.534Z",
+    "skillsOutdated": 9,
+    "skillsMissing": 0
+  }
+}

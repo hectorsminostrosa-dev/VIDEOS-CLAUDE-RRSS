@@ -1,0 +1,562 @@
+[
+ {
+  "text": "¿Sabías",
+  "start": 0,
+  "end": 0.72
+ },
+ {
+  "text": "que",
+  "start": 0.72,
+  "end": 0.84
+ },
+ {
+  "text": "si",
+  "start": 0.84,
+  "end": 1.06
+ },
+ {
+  "text": "encuentras",
+  "start": 1.06,
+  "end": 1.42
+ },
+ {
+  "text": "restos",
+  "start": 1.42,
+  "end": 1.8
+ },
+ {
+  "text": "arqueológicos",
+  "start": 1.8,
+  "end": 2.46
+ },
+ {
+  "text": "en",
+  "start": 2.46,
+  "end": 2.76
+ },
+ {
+  "text": "tu",
+  "start": 2.76,
+  "end": 2.92
+ },
+ {
+  "text": "obra,",
+  "start": 2.92,
+  "end": 3.2
+ },
+ {
+  "text": "no",
+  "start": 3.56,
+  "end": 3.76
+ },
+ {
+  "text": "te",
+  "start": 3.76,
+  "end": 3.94
+ },
+ {
+  "text": "pertenecen?",
+  "start": 3.94,
+  "end": 4.5
+ },
+ {
+  "text": "En",
+  "start": 4.82,
+  "end": 5.02
+ },
+ {
+  "text": "Chile,",
+  "start": 5.02,
+  "end": 5.22
+ },
+ {
+  "text": "la",
+  "start": 5.42,
+  "end": 5.52
+ },
+ {
+  "text": "Ley",
+  "start": 5.52,
+  "end": 5.64
+ },
+ {
+  "text": "17",
+  "start": 5.64,
+  "end": 6.12
+ },
+ {
+  "text": ".288",
+  "start": 6.12,
+  "end": 7.54
+ },
+ {
+  "text": "establece",
+  "start": 7.54,
+  "end": 8.08
+ },
+ {
+  "text": "que",
+  "start": 8.08,
+  "end": 8.24
+ },
+ {
+  "text": "los",
+  "start": 8.24,
+  "end": 8.42
+ },
+ {
+  "text": "sitios",
+  "start": 8.42,
+  "end": 8.66
+ },
+ {
+  "text": "y",
+  "start": 8.66,
+  "end": 8.8
+ },
+ {
+  "text": "objetos",
+  "start": 8.8,
+  "end": 9.1
+ },
+ {
+  "text": "arqueológicos",
+  "start": 9.1,
+  "end": 9.8
+ },
+ {
+  "text": "son",
+  "start": 9.8,
+  "end": 10.04
+ },
+ {
+  "text": "propiedad",
+  "start": 10.04,
+  "end": 10.46
+ },
+ {
+  "text": "del",
+  "start": 10.46,
+  "end": 10.7
+ },
+ {
+  "text": "Estado,",
+  "start": 10.7,
+  "end": 11.1
+ },
+ {
+  "text": "aunque",
+  "start": 11.62,
+  "end": 11.8
+ },
+ {
+  "text": "estén",
+  "start": 11.8,
+  "end": 12.38
+ },
+ {
+  "text": "en",
+  "start": 12.38,
+  "end": 12.7
+ },
+ {
+  "text": "tu",
+  "start": 12.7,
+  "end": 12.88
+ },
+ {
+  "text": "terreno.",
+  "start": 12.88,
+  "end": 13.22
+ },
+ {
+  "text": "Si",
+  "start": 13.86,
+  "end": 14.04
+ },
+ {
+  "text": "aparece",
+  "start": 14.04,
+  "end": 14.4
+ },
+ {
+  "text": "un",
+  "start": 14.4,
+  "end": 14.64
+ },
+ {
+  "text": "hallazgo",
+  "start": 14.64,
+  "end": 15.08
+ },
+ {
+  "text": "durante",
+  "start": 15.08,
+  "end": 15.46
+ },
+ {
+  "text": "la",
+  "start": 15.46,
+  "end": 15.7
+ },
+ {
+  "text": "excavación,",
+  "start": 15.7,
+  "end": 16.32
+ },
+ {
+  "text": "hay",
+  "start": 16.64,
+  "end": 16.82
+ },
+ {
+  "text": "que",
+  "start": 16.82,
+  "end": 17
+ },
+ {
+  "text": "detener",
+  "start": 17,
+  "end": 17.3
+ },
+ {
+  "text": "los",
+  "start": 17.3,
+  "end": 17.58
+ },
+ {
+  "text": "trabajos",
+  "start": 17.58,
+  "end": 17.98
+ },
+ {
+  "text": "en",
+  "start": 17.98,
+  "end": 18.18
+ },
+ {
+  "text": "ese",
+  "start": 18.18,
+  "end": 18.3
+ },
+ {
+  "text": "sector",
+  "start": 18.3,
+  "end": 18.62
+ },
+ {
+  "text": "y",
+  "start": 18.62,
+  "end": 18.82
+ },
+ {
+  "text": "avisar",
+  "start": 18.82,
+  "end": 19.2
+ },
+ {
+  "text": "de",
+  "start": 19.2,
+  "end": 19.32
+ },
+ {
+  "text": "inmediato",
+  "start": 19.32,
+  "end": 19.68
+ },
+ {
+  "text": "al",
+  "start": 19.68,
+  "end": 19.96
+ },
+ {
+  "text": "Consejo",
+  "start": 19.96,
+  "end": 20.4
+ },
+ {
+  "text": "de",
+  "start": 20.4,
+  "end": 20.54
+ },
+ {
+  "text": "Monumentos",
+  "start": 20.54,
+  "end": 21
+ },
+ {
+  "text": "Nacionales.",
+  "start": 21,
+  "end": 21.88
+ },
+ {
+  "text": "Moverlos,",
+  "start": 21.96,
+  "end": 22.46
+ },
+ {
+  "text": "sacarlos",
+  "start": 22.66,
+  "end": 23.02
+ },
+ {
+  "text": "o",
+  "start": 23.02,
+  "end": 23.3
+ },
+ {
+  "text": "dañarlos",
+  "start": 23.3,
+  "end": 23.82
+ },
+ {
+  "text": "sin",
+  "start": 23.82,
+  "end": 24.02
+ },
+ {
+  "text": "autorización",
+  "start": 24.02,
+  "end": 24.56
+ },
+ {
+  "text": "es",
+  "start": 24.56,
+  "end": 24.94
+ },
+ {
+  "text": "un",
+  "start": 24.94,
+  "end": 25.12
+ },
+ {
+  "text": "delito,",
+  "start": 25.12,
+  "end": 25.5
+ },
+ {
+  "text": "y",
+  "start": 25.68,
+  "end": 25.8
+ },
+ {
+  "text": "la",
+  "start": 25.8,
+  "end": 26.04
+ },
+ {
+  "text": "responsabilidad",
+  "start": 26.04,
+  "end": 26.6
+ },
+ {
+  "text": "también",
+  "start": 26.6,
+  "end": 26.96
+ },
+ {
+  "text": "alcanza",
+  "start": 26.96,
+  "end": 27.46
+ },
+ {
+  "text": "a",
+  "start": 27.46,
+  "end": 27.6
+ },
+ {
+  "text": "la",
+  "start": 27.6,
+  "end": 27.78
+ },
+ {
+  "text": "empresa",
+  "start": 27.78,
+  "end": 28.04
+ },
+ {
+  "text": "y",
+  "start": 28.04,
+  "end": 28.26
+ },
+ {
+  "text": "a",
+  "start": 28.26,
+  "end": 28.38
+ },
+ {
+  "text": "los",
+  "start": 28.38,
+  "end": 28.64
+ },
+ {
+  "text": "contratistas.",
+  "start": 28.64,
+  "end": 29.1
+ },
+ {
+  "text": "Por",
+  "start": 30,
+  "end": 30.14
+ },
+ {
+  "text": "eso,",
+  "start": 30.14,
+  "end": 30.54
+ },
+ {
+  "text": "lo",
+  "start": 30.7,
+  "end": 30.76
+ },
+ {
+  "text": "mejor",
+  "start": 30.76,
+  "end": 31.06
+ },
+ {
+  "text": "es",
+  "start": 31.06,
+  "end": 31.56
+ },
+ {
+  "text": "anticiparse,",
+  "start": 31.56,
+  "end": 32.2
+ },
+ {
+  "text": "estudiar",
+  "start": 32.4,
+  "end": 32.66
+ },
+ {
+  "text": "el",
+  "start": 32.66,
+  "end": 32.86
+ },
+ {
+  "text": "componente",
+  "start": 32.86,
+  "end": 33.24
+ },
+ {
+  "text": "arqueológico",
+  "start": 33.24,
+  "end": 33.9
+ },
+ {
+  "text": "antes",
+  "start": 33.9,
+  "end": 34.26
+ },
+ {
+  "text": "de",
+  "start": 34.26,
+  "end": 34.48
+ },
+ {
+  "text": "empezar",
+  "start": 34.48,
+  "end": 34.8
+ },
+ {
+  "text": "a",
+  "start": 34.8,
+  "end": 35.14
+ },
+ {
+  "text": "construir.",
+  "start": 35.14,
+  "end": 35.34
+ },
+ {
+  "text": "En",
+  "start": 35.76,
+  "end": 35.88
+ },
+ {
+  "text": "ORBE",
+  "start": 35.88,
+  "end": 36.08
+ },
+ {
+  "text": "te",
+  "start": 36.08,
+  "end": 36.4
+ },
+ {
+  "text": "acompañamos",
+  "start": 36.4,
+  "end": 36.84
+ },
+ {
+  "text": "con",
+  "start": 36.84,
+  "end": 37.06
+ },
+ {
+  "text": "especialistas",
+  "start": 37.06,
+  "end": 37.64
+ },
+ {
+  "text": "en",
+  "start": 37.64,
+  "end": 37.8
+ },
+ {
+  "text": "arqueología",
+  "start": 37.8,
+  "end": 38.28
+ },
+ {
+  "text": "y",
+  "start": 38.28,
+  "end": 38.56
+ },
+ {
+  "text": "gestión",
+  "start": 38.56,
+  "end": 39.06
+ },
+ {
+  "text": "ante",
+  "start": 39.06,
+  "end": 39.34
+ },
+ {
+  "text": "el",
+  "start": 39.34,
+  "end": 39.6
+ },
+ {
+  "text": "Consejo.",
+  "start": 39.6,
+  "end": 40.16
+ },
+ {
+  "text": "Conoce",
+  "start": 40.28,
+  "end": 40.58
+ },
+ {
+  "text": "más",
+  "start": 40.58,
+  "end": 40.9
+ },
+ {
+  "text": "en",
+  "start": 40.9,
+  "end": 41.24
+ },
+ {
+  "text": "orbeconsultores",
+  "start": 41.24,
+  "end": 42.2
+ },
+ {
+  "text": ".com.",
+  "start": 42.2,
+  "end": 42.88
+ }
+]

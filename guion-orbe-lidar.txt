@@ -1,0 +1,64 @@
+GUION · ORBE Ambiental & Legal · Geomática y LiDAR
+Duración: unos 40 s de voz más 3 s de cierre. Unas 107 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: pregunta visual (sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: Un bosque denso en 3D, visto desde arriba, sin que se vea el suelo. Entra la franja verde "¿CÓMO VES EL SUELO" (800) "…SIN CORTAR UN ÁRBOL?" (300).
+LOCUCIÓN: ¿Cómo ves el suelo de un bosque… sin cortar un solo árbol?
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: Entra un dron por la derecha (el globo de alambre de ORBE se transforma en el dron). Debajo del dron se abre un abanico de líneas láser finas en verde agua que barren el bosque. Tarjeta: "LiDAR" con el rótulo "Light Detection and Ranging".
+LOCUCIÓN: Con un dron y un láser. Se llama LiDAR, y dispara miles de pulsos de luz por segundo hacia el terreno.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Primer plano de un solo pulso: baja, toca una hoja (un punto blanco), sigue entre las ramas (otro punto) y llega al suelo (un punto lima). Una línea de tiempo corta muestra la ida y vuelta.
+LOCUCIÓN: Cada pulso mide cuánto tarda en volver. Algunos rebotan en las hojas, pero otros pasan por los huecos y llegan al suelo.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: La escena se convierte en una nube de puntos. Contador: "1.000.000+ PUNTOS". Los árboles se vuelven transparentes y se apagan, y queda el terreno desnudo con relieve y curvas de nivel. Cifra gigante tenue de fondo.
+LOCUCIÓN: Con millones de esos puntos se arma una nube 3D: el terreno, la vegetación y cada desnivel, con precisión de centímetros.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Sobre el terreno aparecen, uno por uno: una flecha de pendiente, el trazado de un cauce en verde agua y un volumen calculado (una caja translúcida). Marcas HUD de esquina, como un visor. Caja destacada: "MEDIR (800) ANTES DE DISEÑAR".
+LOCUCIÓN: Así se calculan pendientes, cauces y volúmenes antes de diseñar un proyecto, sin recorrer cada metro a pie.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: El dron se aleja y la nube de puntos vuelve a formar el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE usamos drones, láser y análisis geoespacial para conocer el territorio antes de ejecutar tu proyecto.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: OpenTopography / USGS"
+
+ENLACES DE FUENTE:
+- OpenTopography, "What is Lidar?": https://opentopography.org/lidar_basics
+- ArcGIS, "¿Qué son los datos lidar?": https://desktop.arcgis.com/es/arcmap/latest/manage-data/las-dataset/what-is-lidar-data-.htm
+- GIS Geography, "A Complete Guide to LiDAR": https://gisgeography.com/lidar-light-detection-and-ranging/
+
+DATOS VERIFICADOS:
+- Pulsos por segundo: los escáneres aéreos emiten entre decenas de miles y millones por segundo. El guion dice "miles", que es una formulación conservadora.
+- Precisión: entre 1 y 15 cm en general ("precisión de centímetros").
+- No "atraviesa" la vegetación: llega al suelo por los huecos entre las hojas. El guion lo dice así.
+- El último retorno se usa para el modelo del terreno desnudo y los intermedios para la vegetación.
+
+ILUSTRATIVO (avisar al entregar):
+- El contador "1.000.000+ PUNTOS" es un orden de magnitud. La cantidad real depende del vuelo y del área.
+- La pendiente, el cauce y el volumen son ejemplos genéricos, no de un proyecto real de ORBE.
+- El dron es genérico, no un modelo comercial.
+
+PENDIENTE:
+- Confirmar el dominio del cierre (.com o .cl).
+- Confirmar con ORBE si usan LiDAR en dron (el sitio dice "drones, láser y análisis geoespacial").

@@ -1,0 +1,557 @@
+[
+ {
+  "text": "¿Cómo",
+  "start": 0.55,
+  "end": 0.76
+ },
+ {
+  "text": "ves",
+  "start": 0.76,
+  "end": 0.98
+ },
+ {
+  "text": "el",
+  "start": 0.98,
+  "end": 1.14
+ },
+ {
+  "text": "suelo",
+  "start": 1.14,
+  "end": 1.28
+ },
+ {
+  "text": "de",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "text": "un",
+  "start": 1.44,
+  "end": 1.58
+ },
+ {
+  "text": "bosque…",
+  "start": 1.58,
+  "end": 2.08
+ },
+ {
+  "text": "sin",
+  "start": 2.08,
+  "end": 2.08
+ },
+ {
+  "text": "cortar",
+  "start": 2.08,
+  "end": 2.54
+ },
+ {
+  "text": "un",
+  "start": 2.54,
+  "end": 3
+ },
+ {
+  "text": "solo",
+  "start": 3,
+  "end": 3.24
+ },
+ {
+  "text": "árbol?",
+  "start": 3.24,
+  "end": 3.64
+ },
+ {
+  "text": "Con",
+  "start": 4.08,
+  "end": 4.32
+ },
+ {
+  "text": "un",
+  "start": 4.32,
+  "end": 4.48
+ },
+ {
+  "text": "dron",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "text": "y",
+  "start": 4.64,
+  "end": 4.76
+ },
+ {
+  "text": "un",
+  "start": 4.76,
+  "end": 4.9
+ },
+ {
+  "text": "láser.",
+  "start": 4.9,
+  "end": 5.36
+ },
+ {
+  "text": "Se",
+  "start": 5.46,
+  "end": 5.6
+ },
+ {
+  "text": "llama",
+  "start": 5.6,
+  "end": 5.82
+ },
+ {
+  "text": "LiDAR,",
+  "start": 5.82,
+  "end": 6.22
+ },
+ {
+  "text": "y",
+  "start": 6.62,
+  "end": 6.76
+ },
+ {
+  "text": "dispara",
+  "start": 6.76,
+  "end": 7.06
+ },
+ {
+  "text": "miles",
+  "start": 7.06,
+  "end": 7.32
+ },
+ {
+  "text": "de",
+  "start": 7.32,
+  "end": 7.5
+ },
+ {
+  "text": "pulsos",
+  "start": 7.5,
+  "end": 7.84
+ },
+ {
+  "text": "de",
+  "start": 7.84,
+  "end": 7.94
+ },
+ {
+  "text": "luz",
+  "start": 7.94,
+  "end": 8.1
+ },
+ {
+  "text": "por",
+  "start": 8.1,
+  "end": 8.3
+ },
+ {
+  "text": "segundo",
+  "start": 8.3,
+  "end": 8.7
+ },
+ {
+  "text": "hacia",
+  "start": 8.7,
+  "end": 9.18
+ },
+ {
+  "text": "el",
+  "start": 9.18,
+  "end": 9.38
+ },
+ {
+  "text": "terreno.",
+  "start": 9.38,
+  "end": 10.04
+ },
+ {
+  "text": "Cada",
+  "start": 10.22,
+  "end": 10.4
+ },
+ {
+  "text": "pulso",
+  "start": 10.4,
+  "end": 10.82
+ },
+ {
+  "text": "mide",
+  "start": 10.82,
+  "end": 11.16
+ },
+ {
+  "text": "cuánto",
+  "start": 11.16,
+  "end": 11.64
+ },
+ {
+  "text": "tarda",
+  "start": 11.64,
+  "end": 11.9
+ },
+ {
+  "text": "en",
+  "start": 11.9,
+  "end": 12.04
+ },
+ {
+  "text": "volver.",
+  "start": 12.04,
+  "end": 12.34
+ },
+ {
+  "text": "Algunos",
+  "start": 12.84,
+  "end": 13.2
+ },
+ {
+  "text": "rebotan",
+  "start": 13.2,
+  "end": 13.6
+ },
+ {
+  "text": "en",
+  "start": 13.6,
+  "end": 13.74
+ },
+ {
+  "text": "las",
+  "start": 13.74,
+  "end": 13.9
+ },
+ {
+  "text": "hojas,",
+  "start": 13.9,
+  "end": 14.32
+ },
+ {
+  "text": "pero",
+  "start": 14.56,
+  "end": 14.7
+ },
+ {
+  "text": "otros",
+  "start": 14.7,
+  "end": 15
+ },
+ {
+  "text": "pasan",
+  "start": 15,
+  "end": 15.44
+ },
+ {
+  "text": "por",
+  "start": 15.44,
+  "end": 15.7
+ },
+ {
+  "text": "los",
+  "start": 15.7,
+  "end": 15.9
+ },
+ {
+  "text": "huecos",
+  "start": 15.9,
+  "end": 16.2
+ },
+ {
+  "text": "y",
+  "start": 16.2,
+  "end": 16.38
+ },
+ {
+  "text": "llegan",
+  "start": 16.38,
+  "end": 16.6
+ },
+ {
+  "text": "al",
+  "start": 16.6,
+  "end": 16.78
+ },
+ {
+  "text": "suelo.",
+  "start": 16.78,
+  "end": 17.26
+ },
+ {
+  "text": "Con",
+  "start": 17.48,
+  "end": 17.66
+ },
+ {
+  "text": "millones",
+  "start": 17.66,
+  "end": 17.94
+ },
+ {
+  "text": "de",
+  "start": 17.94,
+  "end": 18.14
+ },
+ {
+  "text": "esos",
+  "start": 18.14,
+  "end": 18.3
+ },
+ {
+  "text": "puntos",
+  "start": 18.3,
+  "end": 18.58
+ },
+ {
+  "text": "se",
+  "start": 18.58,
+  "end": 18.82
+ },
+ {
+  "text": "arma",
+  "start": 18.82,
+  "end": 19.02
+ },
+ {
+  "text": "una",
+  "start": 19.02,
+  "end": 19.26
+ },
+ {
+  "text": "nube",
+  "start": 19.26,
+  "end": 19.48
+ },
+ {
+  "text": "3D,",
+  "start": 19.48,
+  "end": 20.14
+ },
+ {
+  "text": "el",
+  "start": 20.34,
+  "end": 20.52
+ },
+ {
+  "text": "terreno,",
+  "start": 20.52,
+  "end": 20.84
+ },
+ {
+  "text": "la",
+  "start": 21.04,
+  "end": 21.14
+ },
+ {
+  "text": "vegetación",
+  "start": 21.14,
+  "end": 21.74
+ },
+ {
+  "text": "y",
+  "start": 21.74,
+  "end": 22.2
+ },
+ {
+  "text": "cada",
+  "start": 22.2,
+  "end": 22.46
+ },
+ {
+  "text": "desnivel,",
+  "start": 22.46,
+  "end": 22.94
+ },
+ {
+  "text": "con",
+  "start": 23.1,
+  "end": 23.32
+ },
+ {
+  "text": "precisión",
+  "start": 23.32,
+  "end": 23.86
+ },
+ {
+  "text": "de",
+  "start": 23.86,
+  "end": 24.1
+ },
+ {
+  "text": "centímetros.",
+  "start": 24.1,
+  "end": 24.7
+ },
+ {
+  "text": "Así",
+  "start": 25.2,
+  "end": 25.46
+ },
+ {
+  "text": "se",
+  "start": 25.46,
+  "end": 25.72
+ },
+ {
+  "text": "calculan",
+  "start": 25.72,
+  "end": 26.14
+ },
+ {
+  "text": "pendientes,",
+  "start": 26.14,
+  "end": 26.78
+ },
+ {
+  "text": "cauces",
+  "start": 27.02,
+  "end": 27.36
+ },
+ {
+  "text": "y",
+  "start": 27.36,
+  "end": 27.62
+ },
+ {
+  "text": "volúmenes",
+  "start": 27.62,
+  "end": 28.2
+ },
+ {
+  "text": "antes",
+  "start": 28.2,
+  "end": 28.46
+ },
+ {
+  "text": "de",
+  "start": 28.46,
+  "end": 28.68
+ },
+ {
+  "text": "diseñar",
+  "start": 28.68,
+  "end": 28.96
+ },
+ {
+  "text": "un",
+  "start": 28.96,
+  "end": 29.12
+ },
+ {
+  "text": "proyecto,",
+  "start": 29.12,
+  "end": 29.42
+ },
+ {
+  "text": "sin",
+  "start": 29.82,
+  "end": 30.08
+ },
+ {
+  "text": "recorrer",
+  "start": 30.08,
+  "end": 30.84
+ },
+ {
+  "text": "cada",
+  "start": 30.84,
+  "end": 31.14
+ },
+ {
+  "text": "metro",
+  "start": 31.14,
+  "end": 31.36
+ },
+ {
+  "text": "a",
+  "start": 31.36,
+  "end": 31.52
+ },
+ {
+  "text": "pie.",
+  "start": 31.52,
+  "end": 31.66
+ },
+ {
+  "text": "En",
+  "start": 32.46,
+  "end": 32.56
+ },
+ {
+  "text": "ORBE",
+  "start": 32.56,
+  "end": 32.86
+ },
+ {
+  "text": "usamos",
+  "start": 32.86,
+  "end": 33.32
+ },
+ {
+  "text": "drones,",
+  "start": 33.32,
+  "end": 33.7
+ },
+ {
+  "text": "láser",
+  "start": 34.02,
+  "end": 34.28
+ },
+ {
+  "text": "y",
+  "start": 34.28,
+  "end": 34.44
+ },
+ {
+  "text": "análisis",
+  "start": 34.44,
+  "end": 34.82
+ },
+ {
+  "text": "geoespacial",
+  "start": 34.82,
+  "end": 35.48
+ },
+ {
+  "text": "para",
+  "start": 35.48,
+  "end": 35.94
+ },
+ {
+  "text": "conocer",
+  "start": 35.94,
+  "end": 36.28
+ },
+ {
+  "text": "el",
+  "start": 36.28,
+  "end": 36.54
+ },
+ {
+  "text": "territorio",
+  "start": 36.54,
+  "end": 37.16
+ },
+ {
+  "text": "antes",
+  "start": 37.16,
+  "end": 37.52
+ },
+ {
+  "text": "de",
+  "start": 37.52,
+  "end": 37.7
+ },
+ {
+  "text": "ejecutar",
+  "start": 37.7,
+  "end": 38.44
+ },
+ {
+  "text": "tu",
+  "start": 38.44,
+  "end": 38.6
+ },
+ {
+  "text": "proyecto.",
+  "start": 38.6,
+  "end": 38.96
+ }
+]

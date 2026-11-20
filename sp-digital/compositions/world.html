@@ -1,0 +1,1132 @@
+<template>
+  <style>
+    @font-face { font-family: "Bahnschrift"; src: local("Bahnschrift"); }
+    @font-face { font-family: "Bahnschrift"; src: local("Bahnschrift SemiBold"), local("Bahnschrift"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    #w-bloom { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; mix-blend-mode: screen; opacity: 0.45; pointer-events: none; }
+    #w-grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; mix-blend-mode: overlay; opacity: 0.045; pointer-events: none; }
+    #w-scrim { position: absolute; left: 0; right: 0; top: 1080px; height: 420px; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 34%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0) 100%); }
+    #w-imgs { display: none; }
+    .fixed { position: absolute; left: 0; right: 0; text-align: center; z-index: 10; }
+    .fixed.lft { left: 40px; right: auto; width: 690px; text-align: left; }
+    .card { display: inline-block; max-width: 940px; background: rgba(0, 0, 0, 0.84); border: 1.5px solid #d01a2a; border-left-width: 8px; border-radius: 12px; padding: 16px 28px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 22px rgba(208, 26, 42, 0.25); text-align: left; }
+    .lft .card { max-width: 690px; }
+    .ttl { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 42px; line-height: 1.12; color: #ffffff; }
+    .unit { font-family: "Bahnschrift", sans-serif; font-weight: 600; font-size: 36px; color: #ffffff; }
+    .sub { display: block; font-family: "Bahnschrift", sans-serif; font-size: 30px; line-height: 1.25; color: #e4e4e8; margin-top: 6px; font-weight: 400; }
+    .num { font-family: "Montserrat", sans-serif; font-weight: 700; color: #ffffff; font-size: 58px; }
+    .src { font-family: "Bahnschrift", sans-serif; font-size: 30px; line-height: 1.25; color: #ffffff; text-shadow: 0 1px 8px #000000, 0 0 3px #000000; padding: 0 50px; }
+    .stamp { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 70px; letter-spacing: 0.04em; color: #ffffff; border: 4px solid #ffffff; border-radius: 10px; padding: 8px 26px; white-space: nowrap; transform: rotate(-6deg); background: rgba(176, 10, 26, 0.55); }
+    .photo { position: absolute; z-index: 9; border: 3px solid #d01a2a; border-radius: 16px; overflow: hidden; background: #000000; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(208, 26, 42, 0.3); }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #w-flash { position: absolute; inset: 0; z-index: 30; background: #ffffff; opacity: 0; pointer-events: none; }
+    #w-end { position: absolute; inset: 0; z-index: 40; background: #000000; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="130" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1620" height="2880" data-layout-ignore></canvas>
+    <canvas id="w-bloom" width="270" height="480" data-layout-ignore></canvas>
+    <canvas id="w-grain" width="540" height="960" data-layout-ignore></canvas>
+    <div id="w-scrim" data-layout-ignore></div>
+    <div id="w-imgs" data-layout-ignore><img id="i-banner" src="assets/img/spdigital-banner.jpg" alt="" /><img id="i-logo" src="assets/img/sp-logo.jpg" alt="" /></div>
+
+    <!-- Tienda y crecimiento -->
+    <div id="w-2006" class="fixed lft clip" style="top: 230px" data-start="3.95" data-duration="2.75" data-track-index="1"><div id="c-2006" class="card"><span class="ttl">2006 · Negocio familiar<span class="sub">Partió como un pequeño emprendimiento</span></span></div></div>
+    <div id="w-27" class="fixed lft clip" style="top: 230px" data-start="7.5" data-duration="3.0" data-track-index="2"><div id="c-27" class="card"><span class="ttl"><span class="unit">≈ US$</span> <span id="n-27" class="num">0</span> <span class="unit">millones</span><span class="sub">en ventas el 2025, según la empresa</span></span></div></div>
+    <div id="w-srca" class="fixed src clip" style="top: 1150px" data-start="0.3" data-duration="10.2" data-track-index="3"><span id="t-srca">Fuentes: La Tercera (18 nov. 2026) y Tecnautas (10 nov. 2026)</span></div>
+
+    <!-- Desde 2022 -->
+    <div id="w-2022" class="fixed clip" style="top: 990px" data-start="12.04" data-duration="3.35" data-track-index="4"><div id="c-2022" class="card"><span class="ttl">Desde 2022: estrechez financiera<span class="sub">cubierta con créditos y factoring</span></span></div></div>
+    <div id="w-srcb" class="fixed src clip" style="top: 1170px" data-start="12.04" data-duration="3.35" data-track-index="5"><span id="t-srcb">Fuente: La Tercera, con el escrito de la empresa al tribunal</span></div>
+
+    <!-- Compra y deudas -->
+    <div id="w-dueno" class="fixed lft clip" style="top: 230px" data-start="16.4" data-duration="6.2" data-track-index="6"><div id="c-dueno" class="card"><span class="ttl">2026: cambio de dueño<span class="sub">En septiembre, el control pasó a Inversiones San Vicente SpA</span></span></div></div>
+    <div id="w-4376" class="fixed lft clip" style="top: 230px" data-start="23.98" data-duration="2.75" data-track-index="7"><div id="c-4376" class="card alert"><span class="ttl"><span class="unit">$</span><span id="n-4376" class="num">0</span> <span class="unit">millones</span><span class="sub">en deudas declaradas</span></span></div></div>
+    <div id="w-srcc" class="fixed src clip" style="top: 1150px" data-start="16.4" data-duration="10.3" data-track-index="8"><span id="t-srcc">Fuente: La Tercera (18 nov. 2026) · escena ilustrativa</span></div>
+
+    <!-- Mayoristas -->
+    <div id="w-prov" class="fixed lft clip" style="top: 230px" data-start="41.1" data-duration="7.8" data-track-index="9"><div id="c-prov" class="card"><span class="ttl"><span class="unit">$</span><span id="n-prov" class="num">0</span> <span class="unit">millones a proveedores</span><span class="sub">Los mayores: Ingram Micro Chile ($892 M) e Intcomex ($826 M)</span></span></div></div>
+    <div id="w-srcd" class="fixed src clip" style="top: 1150px" data-start="41.1" data-duration="7.8" data-track-index="10"><span id="t-srcd">Fuente: La Tercera · puertas y cinta ilustrativas</span></div>
+
+    <!-- Entropía -->
+    <div id="w-ent" class="fixed lft clip" style="top: 230px" data-start="51.4" data-duration="6.55" data-track-index="11"><div id="c-ent" class="card"><span class="ttl">Entropía organizacional<span class="sub">Tendencia de una organización al desorden</span></span></div></div>
+
+    <!-- Gente que se va -->
+    <div id="w-10" class="fixed lft clip" style="top: 230px" data-start="71.88" data-duration="3.3" data-track-index="12"><div id="c-10" class="card"><span class="ttl">10 años o más<span class="sub">de trayectoria: también se fueron</span></span></div></div>
+
+    <!-- Liquidación -->
+    <div id="w-lt" class="photo clip" style="left: 40px; top: 430px; width: 690px; height: 571px" data-start="101.3" data-duration="5.3" data-track-index="13"><img id="p-lt" src="assets/img/la-tercera.png" alt="Nota de La Tercera sobre la quiebra de SP Digital" /></div>
+    <div id="w-stamp" class="clip" style="position: absolute; left: 150px; top: 760px; z-index: 11;" data-start="103.36" data-duration="3.2" data-track-index="14"><span id="s-liq" class="stamp">LIQUIDACIÓN</span></div>
+    <div id="w-liq" class="fixed lft clip" style="top: 230px" data-start="102.66" data-duration="3.96" data-track-index="15"><div id="c-liq" class="card alert"><span class="ttl">15° Juzgado Civil de Santiago<span class="sub">Liquidación voluntaria, con pasivos por $4.376 millones</span></span></div></div>
+    <div id="w-srch" class="fixed src clip" style="top: 1150px" data-start="101.3" data-duration="5.3" data-track-index="16"><span id="t-srch">Fuente: La Tercera (18 nov. 2026)</span></div>
+
+    <!-- Fotos -->
+    <div id="w-rostro" class="photo clip" style="left: 40px; top: 400px; width: 690px; height: 460px" data-start="113.56" data-duration="2.2" data-track-index="17"><img id="p-rostro" src="assets/img/persona.jpg" alt="Rostro de la tienda" /></div>
+    <div id="w-spg" class="photo clip" style="left: 60px; top: 330px; width: 330px; height: 330px; background: #ffffff;" data-start="115.82" data-duration="1.75" data-track-index="18"><img id="p-spg" src="assets/img/sp-gaming.jpg" alt="Logo de SP Gaming Tournament" style="object-fit: contain;" /></div>
+    <div id="w-team" class="photo clip" style="left: 40px; top: 700px; width: 690px; height: 397px" data-start="116.4" data-duration="1.2" data-track-index="19"><img id="p-team" src="assets/img/intel-squad.jpg" alt="Equipo con trofeo" /></div>
+    <div id="w-srci" class="fixed src clip" style="top: 1150px" data-start="113.56" data-duration="4.0" data-track-index="20"><span id="t-srci">Imágenes entregadas por el autor</span></div>
+
+    <div id="w-flash" data-layout-ignore></div>
+    <div id="w-end" class="clip" data-start="128.75" data-duration="1.25" data-track-index="21"></div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 128.75;
+      const RED = "#d01a2a";
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const io = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+      const eOut = (x) => 1 - Math.pow(1 - x, 3);
+      const eIn = (x) => x * x * x;
+      const settle = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(6.5 * x));
+      const pop = (t, a, d = 0.55) => Math.max(0, settle(prog(t, a, a + d)));
+      const mix = (a, b, x) => a + (b - a) * x;
+      const D2R = Math.PI / 180;
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+          return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const C = (hex) => new THREE.Color(hex);
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      const el = (id) => document.getElementById(id);
+
+      /* ---------- RENDER ---------- */
+      const canvas = el("w-canvas");
+      const outCtx = canvas.getContext("2d");
+      const glCanvas = document.createElement("canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1.5);
+      renderer.setSize(1080, 1920, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      const scene = new THREE.Scene();
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color("#050505");
+      const envPanel = (w, h, hex, k, x, y, z) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), side: THREE.DoubleSide }));
+        m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+      };
+      envPanel(8, 8, "#ffffff", 1.6, 0, 10, 0);
+      envPanel(5, 4, "#ffffff", 1.4, 7, 3, 6);
+      envPanel(5, 8, "#ff2a3a", 1.4, -8, 2, -2);
+      envPanel(12, 2, "#ff2a3a", 0.9, 0, 1, -9);
+      envPanel(4, 3, "#ffffff", 1.0, 6, 1, -6);
+      envPanel(6, 3, "#ffffff", 0.7, -4, 4, 8);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.05, 900);
+      const hemi = new THREE.HemisphereLight(0xf4f4ff, 0x1a0a0c, 0.6);
+      scene.add(hemi);
+      const sunLight = new THREE.DirectionalLight(0xffffff, 2.0);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.bias = -0.0004;
+      sunLight.shadow.normalBias = 0.02;
+      sunLight.shadow.radius = 6;
+      scene.add(sunLight, sunLight.target);
+      const rimLight = new THREE.DirectionalLight(0xff2436, 1.6);
+      scene.add(rimLight, rimLight.target);
+      const spot = new THREE.SpotLight(0xffffff, 0, 0, 0.42, 0.55, 0);
+      spot.castShadow = true;
+      spot.shadow.mapSize.set(1024, 1024);
+      spot.shadow.bias = -0.0006;
+      spot.shadow.radius = 5;
+      scene.add(spot, spot.target);
+
+      const bloomEl = el("w-bloom");
+      const bctx = bloomEl.getContext("2d");
+      const scrimEl = el("w-scrim");
+      const flashEl = el("w-flash");
+      function gradTexOf(stops) {
+        const c = document.createElement("canvas");
+        c.width = 4; c.height = 256;
+        const x = c.getContext("2d");
+        const g = x.createLinearGradient(0, 0, 0, 256);
+        stops.forEach(([s, col]) => g.addColorStop(s, col));
+        x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+      // Fondos: negro con degradado hacia rojo oscuro.
+      const BG = {
+        red: gradTexOf([[0, "#040404"], [0.4, "#14050a"], [0.62, "#2a080e"], [0.86, "#0b0304"], [1, "#030303"]]),
+        deep: gradTexOf([[0, "#020202"], [0.5, "#0f0406"], [0.75, "#1f060b"], [1, "#050202"]]),
+      };
+
+      /* ---------- PIEZAS ---------- */
+      const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, flatShading: false, roughness: 0.6, metalness: 0 }, o));
+      const phys = (color, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.5, metalness: 0 }, o));
+      const basic = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color }, o));
+      function add(geo, color, x, y, z, parent, o = {}) {
+        const m = new THREE.Mesh(geo, color && (color.isMaterial || Array.isArray(color)) ? color : mat(color));
+        m.position.set(x, y, z);
+        m.castShadow = o.cast !== false;
+        m.receiveShadow = o.recv !== false;
+        parent.add(m);
+        return m;
+      }
+      const cyl = (r1, r2, h, color, x, y, z, parent, o) => add(new THREE.CylinderGeometry(r1, r2, h, 64), color, x, y, z, parent, o);
+      const ball = (r, color, x, y, z, parent, o) => add(new THREE.SphereGeometry(r, 48, 32), color, x, y, z, parent, o);
+      const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+      function roundedGeo(w, h, d, r) {
+        r = Math.min(r, Math.min(w, h, d) / 2 - 0.001);
+        const s = new THREE.Shape();
+        const x = -w / 2 + r, y = -h / 2 + r, iw = w - 2 * r, ih = h - 2 * r;
+        s.moveTo(x, y - r);
+        s.lineTo(x + iw, y - r);
+        s.absarc(x + iw, y, r, -Math.PI / 2, 0, false);
+        s.lineTo(x + iw + r, y + ih);
+        s.absarc(x + iw, y + ih, r, 0, Math.PI / 2, false);
+        s.lineTo(x, y + ih + r);
+        s.absarc(x, y + ih, r, Math.PI / 2, Math.PI, false);
+        s.lineTo(x - r, y);
+        s.absarc(x, y, r, Math.PI, Math.PI * 1.5, false);
+        const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelOffset: -r, bevelSegments: 6, curveSegments: 10 });
+        g.translate(0, 0, -(d - 2 * r) / 2);
+        return g;
+      }
+      const rb = (w, h, d, r, color, x, y, z, parent, o) => add(roundedGeo(w, h, d, r), color, x, y, z, parent, o);
+      const latheGeo = (pts, seg = 72) => new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p[0], p[1])), seg);
+      const lathe = (pts, color, x, y, z, parent, o) => add(latheGeo(pts), color, x, y, z, parent, o);
+      const tube = (pts, r, color, parent, o = {}) => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V3(...p))), o.seg || 64, r, o.rad || 16, false), color, 0, 0, 0, parent, o);
+      const painters = [];
+      function paintTex(w, h, draw) {
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const tx = new THREE.CanvasTexture(c);
+        tx.colorSpace = THREE.SRGBColorSpace;
+        tx.anisotropy = 8;
+        const run = () => { const x = c.getContext("2d"); x.clearRect(0, 0, w, h); draw(x, w, h); tx.needsUpdate = true; };
+        run();
+        painters.push(run);
+        return tx;
+      }
+      // Imágenes del usuario como texturas: se suben cuando el archivo terminó de cargar.
+      const imgTexs = [];
+      function imgTex(id) {
+        const t = new THREE.Texture(el(id));
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        imgTexs.push(t);
+        return t;
+      }
+      function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+      function txt(c, s, x, y, font, color, align = "center") { c.font = font; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle"; c.fillText(s, x, y); }
+      const MONT = (px) => "700 " + px + "px Montserrat, sans-serif";
+      const BAHN = (px, w = 400) => w + " " + px + "px Bahnschrift, sans-serif";
+      function plane(w, h, tex, x, y, z, parent, o = {}) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), o.lit ? mat("#ffffff", { map: tex, roughness: o.rough == null ? 0.85 : o.rough, transparent: !!o.transparent }) : basic("#ffffff", { map: tex, transparent: o.transparent !== false, depthWrite: !o.transparent }));
+        m.position.set(x, y, z);
+        m.castShadow = false; m.receiveShadow = !!o.lit;
+        parent.add(m);
+        return m;
+      }
+      const puffCanvas = document.createElement("canvas");
+      puffCanvas.width = puffCanvas.height = 128;
+      {
+        const p = puffCanvas.getContext("2d");
+        const g = p.createRadialGradient(64, 64, 4, 64, 64, 64);
+        g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.5, "rgba(255,255,255,0.45)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        p.fillStyle = g; p.fillRect(0, 0, 128, 128);
+      }
+      const puffTex = new THREE.CanvasTexture(puffCanvas);
+      const glowMat = (color, op = 0) => new THREE.SpriteMaterial({ map: puffTex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending });
+      const glow = (parent, color, op, s, x, y, z) => { const sp = new THREE.Sprite(glowMat(color, op)); sp.scale.set(s, s, 1); sp.position.set(x, y, z); parent.add(sp); return sp; };
+      // Rótulo 3D: pastilla negra con borde rojo, texto blanco (Montserrat) y bajada opcional (Bahnschrift).
+      function labelSprite(text, sub, border = RED, w = 1024) {
+        const h = sub ? 300 : 190;
+        const tx = paintTex(w, h, (c, W, H) => {
+          rr(c, 6, 6, W - 12, H - 12, 40);
+          c.fillStyle = "rgba(0,0,0,0.88)"; c.fill();
+          c.lineWidth = 6; c.strokeStyle = border; c.stroke();
+          txt(c, text, W / 2, sub ? 105 : H / 2, MONT(84), "#ffffff");
+          if (sub) txt(c, sub, W / 2, 210, BAHN(62), "#e4e4e8");
+        });
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
+        sp.renderOrder = 10;
+        sp.userData.aspect = w / h;
+        return sp;
+      }
+      const sizeLabel = (sp, hUnits) => sp.scale.set(hUnits * sp.userData.aspect, hUnits, 1);
+      const tmpV = new THREE.Vector3();
+      const TAN = Math.tan(17.5 * D2R);
+      function sizePx(sp, px) {
+        sp.updateWorldMatrix(true, false);
+        const d = camera.position.distanceTo(sp.getWorldPosition(tmpV));
+        sizeLabel(sp, Math.max(0.0001, (px / 1920) * 2 * TAN * d));
+      }
+
+      // Materiales base: grafito, negro brillante, blanco, rojo y cromo.
+      const graphite = mat("#1d1d22", { roughness: 0.5, metalness: 0.25 });
+      const graphite2 = mat("#2b2b31", { roughness: 0.45, metalness: 0.2 });
+      const gloss = phys("#0c0c0f", { roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 });
+      const whiteM = phys("#f1f1f4", { roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+      const redM = phys("#c8172a", { roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.1, emissive: C("#3a0006"), emissiveIntensity: 0.4 });
+      const chrome = mat("#e2e3e8", { metalness: 0.95, roughness: 0.16 });
+      const steel = mat("#9a9ca4", { metalness: 0.8, roughness: 0.32 });
+      const ledR = basic("#ff2a3a");
+      const ledW = basic("#ffffff");
+      // Suelo negro con grilla fina roja.
+      function gridTex(rep) {
+        const t = paintTex(512, 512, (c, W, H) => {
+          c.fillStyle = "#0b0b0d"; c.fillRect(0, 0, W, H);
+          c.strokeStyle = "rgba(255,50,70,0.22)"; c.lineWidth = 2;
+          for (let i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(i * 64, 0); c.lineTo(i * 64, H); c.stroke(); c.beginPath(); c.moveTo(0, i * 64); c.lineTo(W, i * 64); c.stroke(); }
+        });
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep);
+        return t;
+      }
+      function floor(parent, y = 0, size = 40) {
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat("#ffffff", { map: gridTex(size / 2), roughness: 0.32, metalness: 0.35 }));
+        f.rotation.x = -Math.PI / 2; f.position.y = y; f.receiveShadow = true; parent.add(f);
+        return f;
+      }
+      // Cortina metálica: lámina ondulada que baja desde arriba.
+      function makeShutter(parent, w, x, yTop, z) {
+        const tex = paintTex(256, 512, (c, W, H) => {
+          for (let i = 0; i < 16; i++) { const g = c.createLinearGradient(0, i * 32, 0, i * 32 + 32); g.addColorStop(0, "#6e7078"); g.addColorStop(0.5, "#c4c6cc"); g.addColorStop(1, "#3c3e44"); c.fillStyle = g; c.fillRect(0, i * 32, W, 32); }
+        });
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1), mat("#ffffff", { map: tex, metalness: 0.55, roughness: 0.4 }));
+        m.castShadow = true; m.receiveShadow = true;
+        parent.add(m);
+        const bar = rb(w + 0.04, 0.05, 0.06, 0.02, graphite2, x, yTop, z + 0.01, parent);
+        rb(w + 0.12, 0.12, 0.14, 0.04, graphite, x, yTop + 0.06, z - 0.02, parent);
+        return {
+          set(h) {
+            h = Math.max(0.002, h);
+            m.scale.y = h; m.position.set(x, yTop - h / 2, z);
+            tex.repeat.set(1, h / 0.96);
+            bar.position.y = yTop - h;
+          },
+        };
+      }
+      // Caja de producto: grafito con cinta roja.
+      const boxGeo = roundedGeo(1, 1, 1, 0.08);
+      const tapeGeo = new THREE.BoxGeometry(0.22, 1.02, 1.02);
+      function prodBox(parent, w, h, d) {
+        const g = group(parent);
+        const b = new THREE.Mesh(boxGeo, graphite2); b.castShadow = b.receiveShadow = true; g.add(b);
+        const tp = new THREE.Mesh(tapeGeo, redM); tp.castShadow = false; g.add(tp);
+        g.scale.set(w, h, d);
+        g.userData.size = [w, h, d];
+        return g;
+      }
+
+      /* ---------- A: LA TIENDA ---------- */
+      const storeSet = group(scene);
+      floor(storeSet);
+      const sWall = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), mat("#0d0d10", { roughness: 0.85 }));
+      sWall.position.set(0, 6, -0.5); sWall.receiveShadow = true; storeSet.add(sWall);
+      const facade = group(storeSet);
+      rb(2.3, 2.75, 0.4, 0.05, graphite, 0, 1.375, -0.2, facade);
+      const interiorTex = paintTex(512, 512, (c, W, H) => {
+        const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3a0a10"); g.addColorStop(0.6, "#1a0508"); g.addColorStop(1, "#070203"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        for (let s = 0; s < 4; s++) {
+          const y = 90 + s * 110; c.fillStyle = "#0a0a0c"; c.fillRect(30, y + 60, W - 60, 10);
+          for (let k = 0; k < 8; k++) { c.fillStyle = k % 3 ? "#d9d9de" : "#c8172a"; c.globalAlpha = 0.75; rr(c, 44 + k * 56, y + 14, 40, 46, 5); c.fill(); }
+          c.globalAlpha = 1;
+        }
+      });
+      const interior = plane(1.76, 1.62, interiorTex, 0, 0.86, 0.005, facade, { transparent: false });
+      const storeGlow = glow(facade, "#ff3040", 0.35, 2.4, 0, 0.9, 0.2);
+      const storeShutter = makeShutter(facade, 1.8, 0, 1.7, 0.03);
+      // Letrero con el logo real de SP Digital (recorte central del banner).
+      rb(2.0, 0.66, 0.14, 0.05, gloss, 0, 2.24, 0.02, facade);
+      const bannerTex = imgTex("i-banner");
+      bannerTex.repeat.set(0.46, 0.3); bannerTex.offset.set(0.27, 0.35);
+      const sign = plane(1.84, 0.54, bannerTex, 0, 2.24, 0.1, facade, { transparent: false });
+      const neon = add(new THREE.BoxGeometry(2.24, 0.02, 0.02), ledR, 0, 2.62, 0.02, facade, { cast: false });
+      const neon2 = add(new THREE.BoxGeometry(2.24, 0.02, 0.02), ledR, 0, 0.02, 0.06, facade, { cast: false });
+      // Notebook con la tienda online, sobre un pedestal.
+      const lap = group(storeSet, 1.02, 0, 1.05);
+      cyl(0.26, 0.3, 0.74, graphite, 0, 0.37, 0, lap);
+      add(new THREE.BoxGeometry(0.62, 0.012, 0.62), ledR, 0, 0.745, 0, lap, { cast: false });
+      const lapBody = group(lap, 0, 0.76, 0);
+      lapBody.rotation.y = -0.5;
+      rb(0.58, 0.03, 0.4, 0.012, steel, 0, 0.015, 0, lapBody);
+      const lid = group(lapBody, 0, 0.03, -0.19);
+      lid.rotation.x = -0.28;
+      rb(0.58, 0.38, 0.018, 0.012, steel, 0, 0.19, 0, lid);
+      const webTex = paintTex(640, 400, (c, W, H) => {
+        c.fillStyle = "#f4f4f6"; c.fillRect(0, 0, W, H);
+        c.fillStyle = "#111114"; c.fillRect(0, 0, W, 58);
+        txt(c, "TIENDA ONLINE", 26, 30, MONT(26), "#ffffff", "left");
+        c.fillStyle = RED; rr(c, W - 150, 14, 124, 30, 15); c.fill();
+        txt(c, "COMPRAR", W - 88, 30, BAHN(20, 600), "#ffffff");
+        for (let i = 0; i < 6; i++) { const x = 26 + (i % 3) * 200, y = 80 + Math.floor(i / 3) * 155; c.fillStyle = "#ffffff"; rr(c, x, y, 182, 140, 10); c.fill(); c.fillStyle = i % 2 ? "#2b2b31" : RED; rr(c, x + 40, y + 16, 100, 70, 8); c.fill(); c.fillStyle = "#c9c9cf"; c.fillRect(x + 20, y + 100, 140, 10); c.fillRect(x + 20, y + 118, 90, 10); }
+      });
+      const offTex = paintTex(640, 400, (c, W, H) => {
+        c.fillStyle = "#050505"; c.fillRect(0, 0, W, H);
+        txt(c, "OFFLINE", W / 2, H / 2 - 24, MONT(92), "#ff2a3a");
+        txt(c, "Sitio no disponible", W / 2, H / 2 + 60, BAHN(38), "#e4e4e8");
+      });
+      const screen = plane(0.54, 0.34, webTex, 0, 0.19, 0.011, lid, { transparent: false });
+      const lapGlow = glow(lap, "#ffffff", 0, 1.0, 0, 0.95, 0.1);
+
+      /* ---------- B: CRECIMIENTO ---------- */
+      const growSet = group(scene);
+      floor(growSet);
+      // Local pequeño de 2006
+      const kiosk = group(growSet, -1.25, 0, 0.5);
+      rb(0.7, 0.55, 0.5, 0.04, whiteM, 0, 0.275, 0, kiosk);
+      const awn = rb(0.8, 0.05, 0.3, 0.02, redM, 0, 0.6, 0.18, kiosk);
+      awn.rotation.x = 0.3;
+      rb(0.4, 0.32, 0.02, 0.01, mat("#2a0a0e", { emissive: C("#6a0a14"), emissiveIntensity: 0.6 }), 0, 0.22, 0.255, kiosk);
+      const kTex = paintTex(512, 160, (c, W, H) => { rr(c, 4, 4, W - 8, H - 8, 20); c.fillStyle = "#0b0b0d"; c.fill(); txt(c, "2006", W / 2, H / 2 + 4, MONT(104), "#ffffff"); });
+      plane(0.6, 0.19, kTex, 0, 0.75, 0.05, kiosk, { transparent: false });
+      // Pilas de cajas que crecen
+      const stacks = [];
+      {
+        const r = rng(26);
+        for (let i = 0; i < 18; i++) {
+          const col = i % 6, row = Math.floor(i / 6);
+          const x = -0.7 + col * 0.42 + (r() - 0.5) * 0.05, z = 0.3 - row * 0.5;
+          const n = 2 + Math.floor(r() * 3) + row * 2 + (col > 2 ? 2 : 0);
+          const items = [];
+          for (let k = 0; k < n; k++) { const b = prodBox(growSet, 0.34, 0.24, 0.34); b.position.set(x, 0.12 + k * 0.245, z); b.rotation.y = (r() - 0.5) * 0.2; items.push(b); }
+          stacks.push({ items, at: r() });
+        }
+      }
+      const growGlow = glow(growSet, "#ff3040", 0, 3.5, 0.4, 1.4, -1.0);
+
+      /* ---------- C: COMPRA Y DEUDAS ---------- */
+      const dealSet = group(scene);
+      const table = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), phys("#0f0f12", { roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
+      table.rotation.x = -Math.PI / 2; table.receiveShadow = true; dealSet.add(table);
+      const DOC = { x: 0.2, z: 0.3, w: 1.0, h: 1.36 };
+      const docTex = paintTex(800, 1088, (c, W, H) => {
+        c.fillStyle = "#f5f5f7"; c.fillRect(0, 0, W, H);
+        c.fillStyle = RED; c.fillRect(0, 0, W, 14);
+        txt(c, "CONTRATO DE", W / 2, 96, MONT(54), "#111114");
+        txt(c, "COMPRAVENTA", W / 2, 160, MONT(54), "#111114");
+        txt(c, "Comercializadora SP Digital SpA", W / 2, 232, BAHN(36, 600), "#55555c");
+        c.fillStyle = "#c9c9cf";
+        for (let i = 0; i < 13; i++) c.fillRect(80, 300 + i * 40, W - 160 - (i % 4 === 3 ? 200 : 0), 12);
+        c.fillStyle = "#111114"; c.fillRect(400, 930, 330, 4);
+        txt(c, "Firma", 565, 960, BAHN(28), "#55555c");
+      });
+      const doc = plane(DOC.w, DOC.h, docTex, DOC.x, 0.004, DOC.z, dealSet, { lit: true, transparent: false });
+      doc.rotation.x = -Math.PI / 2;
+      const sigCanvas = document.createElement("canvas");
+      sigCanvas.width = 800; sigCanvas.height = 1088;
+      const sigCtx = sigCanvas.getContext("2d");
+      const sigTex = new THREE.CanvasTexture(sigCanvas);
+      sigTex.colorSpace = THREE.SRGBColorSpace;
+      const sigPlane = new THREE.Mesh(new THREE.PlaneGeometry(DOC.w, DOC.h), basic("#ffffff", { map: sigTex, transparent: true, depthWrite: false }));
+      sigPlane.rotation.x = -Math.PI / 2; sigPlane.position.set(DOC.x, 0.006, DOC.z); dealSet.add(sigPlane);
+      const sigPt = (u) => [0.52 + 0.36 * u + 0.018 * Math.sin(u * 31), 0.835 - 0.032 * Math.sin(u * 23) * (1 - u * 0.4) - 0.01 * u];
+      let sigDrawn = -1;
+      function drawSig(p) {
+        const q = Math.round(p * 200);
+        if (q === sigDrawn) return;
+        sigDrawn = q;
+        sigCtx.clearRect(0, 0, 800, 1088);
+        if (q > 0) {
+          sigCtx.strokeStyle = "#141418"; sigCtx.lineWidth = 6; sigCtx.lineCap = sigCtx.lineJoin = "round";
+          sigCtx.beginPath();
+          for (let i = 0; i <= q; i++) { const [a, b] = sigPt(i / 200); if (i) sigCtx.lineTo(a * 800, b * 1088); else sigCtx.moveTo(a * 800, b * 1088); }
+          sigCtx.stroke();
+        }
+        sigTex.needsUpdate = true;
+      }
+      const docWorld = (u, v) => V3(DOC.x + (u - 0.5) * DOC.w, 0.006, DOC.z + (v - 0.5) * DOC.h);
+      // Lápiz
+      const pen = group(dealSet);
+      const penIn = group(pen);
+      cyl(0.022, 0.022, 0.42, gloss, 0, 0.23, 0, penIn);
+      cyl(0.023, 0.023, 0.04, chrome, 0, 0.42, 0, penIn);
+      cyl(0.0235, 0.0235, 0.02, redM, 0, 0.12, 0, penIn);
+      add(new THREE.ConeGeometry(0.022, 0.05, 32), chrome, 0, 0.0, 0, penIn).rotation.x = Math.PI;
+      penIn.position.y = 0.025;
+      // Carpeta roja y facturas impagas
+      const FOL = { x: -0.5, z: -0.75 };
+      const folder = group(dealSet, FOL.x, 0, FOL.z);
+      folder.rotation.y = 0.25;
+      rb(0.66, 0.014, 0.84, 0.006, redM, 0, 0.007, 0, folder);
+      const cover = group(folder, -0.33, 0.016, 0);
+      rb(0.66, 0.014, 0.84, 0.006, redM, 0.33, 0.007, 0, cover);
+      const invTex = paintTex(420, 560, (c, W, H) => {
+        c.fillStyle = "#f5f5f7"; c.fillRect(0, 0, W, H);
+        txt(c, "FACTURA", 30, 50, MONT(36), "#111114", "left");
+        c.fillStyle = "#c9c9cf"; for (let i = 0; i < 8; i++) c.fillRect(30, 110 + i * 34, W - 60 - (i % 3) * 60, 10);
+        txt(c, "$ ········", 30, 420, MONT(34), "#111114", "left");
+        c.save(); c.translate(W / 2 + 30, 300); c.rotate(-0.25);
+        c.strokeStyle = "#d01a2a"; c.lineWidth = 8; rr(c, -150, -46, 300, 92, 12); c.stroke();
+        txt(c, "DEUDA", 0, 4, MONT(64), "#d01a2a"); c.restore();
+      });
+      const invoices = [];
+      for (let i = 0; i < 8; i++) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), mat("#ffffff", { map: invTex, roughness: 0.8, side: THREE.DoubleSide }));
+        m.castShadow = true; dealSet.add(m); invoices.push(m);
+      }
+
+      /* ---------- D: MAYORISTAS ---------- */
+      const wholeSet = group(scene);
+      floor(wholeSet);
+      const wWall = rb(6.5, 3.2, 0.3, 0.05, graphite, 0, 1.6, -2.15, wholeSet);
+      const DOORS = [-1.25, 0, 1.25];
+      const CLOSE = [42.22, 42.5, 42.78];
+      const dark = basic("#050505");
+      const doorTex = paintTex(256, 256, (c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#160406"); g.addColorStop(1, "#3a0a10"); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+      const mayTex = paintTex(640, 140, (c, W, H) => { rr(c, 4, 4, W - 8, H - 8, 18); c.fillStyle = "#050505"; c.fill(); c.lineWidth = 4; c.strokeStyle = "#ffffff"; c.stroke(); txt(c, "MAYORISTA", W / 2, H / 2 + 3, MONT(66), "#ffffff"); });
+      const doors = DOORS.map((x) => {
+        plane(0.92, 1.16, doorTex, x, 0.58, -1.99, wholeSet, { transparent: false });
+        rb(1.06, 0.07, 0.1, 0.03, graphite2, x, 1.2, -1.96, wholeSet);
+        rb(0.07, 1.2, 0.1, 0.03, graphite2, x - 0.5, 0.6, -1.96, wholeSet);
+        rb(0.07, 1.2, 0.1, 0.03, graphite2, x + 0.5, 0.6, -1.96, wholeSet);
+        const sh = makeShutter(wholeSet, 0.92, x, 1.16, -1.96);
+        const lampM = basic("#ffffff");
+        const lamp = add(new THREE.SphereGeometry(0.06, 32, 20), lampM, x, 1.4, -1.94, wholeSet, { cast: false });
+        const lg = glow(wholeSet, "#ffffff", 0.4, 0.5, x, 1.4, -1.85);
+        plane(0.9, 0.2, mayTex, x, 1.68, -1.99, wholeSet, { transparent: false });
+        return { x, sh, lampM, lg };
+      });
+      // Cintas transportadoras hacia la bodega de SP
+      const BELT = { z0: -1.85, z1: 1.25, y: 0.3, v: 0.9 };
+      const beltTex = DOORS.map(() => {
+        const t = paintTex(64, 256, (c, W, H) => { c.fillStyle = "#141418"; c.fillRect(0, 0, W, H); c.fillStyle = "#2c2c33"; for (let i = 0; i < 8; i++) c.fillRect(0, i * 32, W, 8); });
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 10);
+        return t;
+      });
+      DOORS.forEach((x, i) => {
+        const L = BELT.z1 - BELT.z0;
+        rb(0.56, 0.1, L + 0.1, 0.03, graphite2, x, BELT.y - 0.06, (BELT.z0 + BELT.z1) / 2, wholeSet);
+        const top = new THREE.Mesh(new THREE.PlaneGeometry(0.48, L), mat("#ffffff", { map: beltTex[i], roughness: 0.7 }));
+        top.rotation.x = -Math.PI / 2; top.position.set(x, BELT.y - 0.005, (BELT.z0 + BELT.z1) / 2); top.receiveShadow = true; wholeSet.add(top);
+        [-0.24, 0.24].forEach((dx) => add(new THREE.BoxGeometry(0.02, 0.02, L), ledR, x + dx, BELT.y - 0.005, (BELT.z0 + BELT.z1) / 2, wholeSet, { cast: false }));
+        for (let k = 0; k < 4; k++) cyl(0.03, 0.03, 0.24, steel, x, 0.12, BELT.z0 + 0.2 + k * ((L - 0.4) / 3), wholeSet);
+      });
+      const bin = group(wholeSet, 0, 0, 1.75);
+      rb(3.4, 0.62, 0.7, 0.06, gloss, 0, 0.31, 0, bin);
+      const binTex = paintTex(1200, 160, (c, W, H) => { txt(c, "BODEGA SP DIGITAL", W / 2, H / 2 + 4, MONT(96), "#ffffff"); });
+      plane(2.6, 0.35, binTex, 0, 0.32, 0.36, bin);
+      add(new THREE.BoxGeometry(3.3, 0.02, 0.02), ledR, 0, 0.6, 0.36, bin, { cast: false });
+      const crates = [];
+      DOORS.forEach((x, b) => { for (let i = 0; i < 22; i++) { const g = prodBox(wholeSet, 0.3, 0.22, 0.3); crates.push({ g, b, s: 33.0 + i * 0.62 + b * 0.21 }); } });
+      // Tiempo efectivo de la cinta: avanza normal y frena hasta detenerse al "dejar de venderles".
+      const STOP = 44.44, RAMP = 0.76;
+      const beltT = (t) => (t < STOP ? t : t < STOP + RAMP ? STOP + (t - STOP) - ((t - STOP) * (t - STOP)) / (2 * RAMP) : STOP + RAMP / 2);
+
+      /* ---------- E: ENTROPÍA ---------- */
+      const orgSet = group(scene);
+      floor(orgSet);
+      const org = group(orgSet, -0.25, 0, 0);
+      const nodeGeo = roundedGeo(0.34, 0.34, 0.34, 0.07);
+      const nodes = [];
+      const NPOS = [[-1, 1.75], [0, 1.75], [1, 1.75], [-1.25, 0.95], [-0.75, 0.95], [-0.25, 0.95], [0.25, 0.95], [0.75, 0.95], [1.25, 0.95]];
+      {
+        const r = rng(51);
+        NPOS.forEach(([x, y], i) => {
+          const g = group(org, x, y, 0);
+          const m = new THREE.Mesh(nodeGeo, whiteM); m.castShadow = m.receiveShadow = true; g.add(m);
+          add(new THREE.BoxGeometry(0.35, 0.03, 0.35), ledR, 0, 0.09, 0, g, { cast: false });
+          nodes.push({ g, p0: V3(x, y, 0), p1: V3(x + (r() - 0.5) * 2.4, 0.4 + r() * 2.2, (r() - 0.5) * 1.8), rot: V3((r() - 0.5) * 5, (r() - 0.5) * 5, (r() - 0.5) * 5), ph: r() * 6 });
+        });
+      }
+      // Puesto del líder: vacío, solo un contorno rojo con signo de pregunta.
+      const leader = group(org, 0, 2.6, 0);
+      const ghostM = phys("#ff2a3a", { roughness: 0.1, transparent: true, opacity: 0.18, emissive: C("#ff2a3a"), emissiveIntensity: 0.5, depthWrite: false });
+      const ghost = add(roundedGeo(0.42, 0.42, 0.42, 0.08), ghostM, 0, 0, 0, leader, { cast: false });
+      const ghostEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.44, 0.44, 0.44)), new THREE.LineBasicMaterial({ color: 0xff2a3a, transparent: true, opacity: 0.9 }));
+      leader.add(ghostEdges);
+      const qTex = paintTex(256, 256, (c, W, H) => txt(c, "?", W / 2, H / 2 + 10, MONT(200), "#ffffff"));
+      const qSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: qTex, transparent: true, depthWrite: false, toneMapped: false }));
+      qSp.scale.set(0.34, 0.34, 1); leader.add(qSp);
+      const leaderGlow = glow(leader, "#ff2a3a", 0.5, 1.4, 0, 0, -0.1);
+      const linkGeo = new THREE.CylinderGeometry(0.012, 0.012, 1, 12);
+      const LINKS = [[-1, 0], [-1, 1], [-1, 2], [0, 3], [0, 4], [1, 5], [1, 6], [2, 7], [2, 8]];
+      const links = LINKS.map(() => { const m = new THREE.Mesh(linkGeo, basic("#ff4050", { transparent: true, opacity: 0.85 })); org.add(m); return m; });
+      const yAxis = V3(0, 1, 0);
+      function setLink(m, a, b) {
+        const d = b.clone().sub(a);
+        const L = d.length();
+        m.position.copy(a).addScaledVector(d, 0.5);
+        m.scale.set(1, Math.max(0.001, L), 1);
+        m.quaternion.setFromUnitVectors(yAxis, d.normalize());
+      }
+
+      /* ---------- G: LA GENTE SE VA Y LA TORRE SE DESMORONA ---------- */
+      const teamSet = group(scene);
+      floor(teamSet);
+      const TW = { x: 0.35, z: -0.2 };
+      const blocks = [];
+      {
+        const r = rng(77);
+        const bGeo = roundedGeo(0.6, 0.14, 0.19, 0.03);
+        for (let L = 0; L < 10; L++) {
+          for (let k = 0; k < 3; k++) {
+            const m = new THREE.Mesh(bGeo, L === 9 ? redM : (L + k) % 2 ? whiteM : graphite2);
+            m.castShadow = m.receiveShadow = true;
+            const even = L % 2 === 0;
+            const off = (k - 1) * 0.2;
+            const p0 = V3(TW.x + (even ? 0 : off), 0.07 + L * 0.142, TW.z + (even ? off : 0));
+            m.position.copy(p0);
+            m.rotation.y = even ? 0 : Math.PI / 2;
+            teamSet.add(m);
+            const ang = r() * Math.PI * 2;
+            blocks.push({ m, L, k, p0, ry: m.rotation.y, even, dir: V3(Math.cos(ang), 0, Math.sin(ang)), spin: (r() - 0.5) * 3, ts: 999, inner: false, jit: r() });
+          }
+        }
+        // "Se empezó a desmoronar por dentro": salen bloques del centro, uno a uno.
+        const innerOrder = [4, 7, 2, 6, 3, 8, 5];
+        innerOrder.forEach((L, i) => { const b = blocks[L * 3 + 1]; b.inner = true; b.ts = 76.12 + i * 0.62; b.dir = b.even ? V3(0, 0, 0) : V3(0, 0, 0); });
+        // "Se aceleró de forma muy rápida": cae el resto, de arriba hacia abajo.
+        blocks.forEach((b) => { if (!b.inner) b.ts = 81.1 + (9 - b.L) * 0.14 + b.jit * 0.2; });
+      }
+      const people = [];
+      {
+        const r = rng(10);
+        const cols = [redM, whiteM, graphite2, redM, whiteM, graphite2, whiteM, redM];
+        for (let i = 0; i < 8; i++) {
+          const g = group(teamSet);
+          const body = add(new THREE.CapsuleGeometry(0.06, 0.16, 8, 24), cols[i], 0, 0.15, 0, g);
+          ball(0.055, whiteM === cols[i] ? graphite2 : whiteM, 0, 0.33, 0, g);
+          const a = -2.6 + (i / 7) * 2.0 + (r() - 0.5) * 0.1;
+          const rad = 0.75 + r() * 0.25;
+          const p0 = V3(TW.x + Math.cos(a) * rad * 1.3, 0, TW.z - Math.sin(a) * rad);
+          g.position.copy(p0);
+          const out = V3(Math.cos(a) * 1.3, 0, -Math.sin(a)).normalize();
+          people.push({ g, p0, out, at: 74.02 + i * 0.22 + r() * 0.1 });
+        }
+      }
+
+      /* ---------- I: ESCENARIO (fotos) ---------- */
+      const stageSet = group(scene);
+      floor(stageSet);
+      const trophy = group(stageSet, 0.2, 0, -0.6);
+      cyl(0.32, 0.36, 0.3, gloss, 0, 0.15, 0, trophy);
+      add(new THREE.BoxGeometry(0.66, 0.02, 0.66), ledR, 0, 0.3, 0, trophy, { cast: false });
+      lathe([[0, 0], [0.16, 0], [0.15, 0.04], [0.05, 0.1], [0.04, 0.28], [0.08, 0.34], [0.22, 0.46], [0.26, 0.62], [0.27, 0.78], [0.24, 0.79], [0.22, 0.64], [0.0, 0.5]], chrome, 0, 0.3, 0, trophy);
+      const stageGlow = glow(stageSet, "#ff2a3a", 0.5, 3.4, 0.2, 1.0, -1.2);
+
+      /* ---------- OBJETOS JUNTO AL USUARIO (tomas a cámara) ---------- */
+      const ovSet = group(scene);
+      const KPX = 6.306 / 1920;
+      const scr = (px, py, z = 0) => V3((px - 540) * KPX, (960 - py) * KPX, z);
+      // Prensa que aprieta una pila de monedas (2022)
+      const clamp3 = group(ovSet);
+      rb(0.12, 0.86, 0.12, 0.04, redM, -0.3, 0, 0, clamp3, { cast: false });
+      rb(0.5, 0.12, 0.14, 0.04, redM, -0.1, 0.43, 0, clamp3, { cast: false });
+      rb(0.5, 0.12, 0.14, 0.04, redM, -0.1, -0.43, 0, clamp3, { cast: false });
+      const screw = group(clamp3, 0.02, 0, 0);
+      cyl(0.025, 0.025, 0.5, chrome, 0, 0.25, 0, screw, { cast: false });
+      cyl(0.08, 0.08, 0.025, chrome, 0, 0.0, 0, screw, { cast: false });
+      add(new THREE.CylinderGeometry(0.018, 0.018, 0.32, 24), chrome, 0, 0.5, 0, screw, { cast: false }).rotation.z = Math.PI / 2;
+      const coinM = mat("#d8d9de", { metalness: 0.95, roughness: 0.22 });
+      const coins = group(clamp3, 0.02, -0.37, 0);
+      for (let i = 0; i < 6; i++) { const c = cyl(0.13, 0.13, 0.04, coinM, (i % 2 ? 0.008 : -0.006), 0.02 + i * 0.044, 0, coins, { cast: false }); c.userData.y = 0.02 + i * 0.044; }
+      // Calendario 2022
+      const cal = group(ovSet);
+      rb(0.56, 0.6, 0.1, 0.05, whiteM, 0, 0, 0, cal, { cast: false });
+      rb(0.56, 0.16, 0.11, 0.05, redM, 0, 0.23, 0.002, cal, { cast: false });
+      [-0.15, 0.15].forEach((x) => { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.011, 12, 32), chrome); ring.position.set(x, 0.31, 0); cal.add(ring); });
+      const calTex = paintTex(512, 400, (c, W, H) => { txt(c, "2022", W / 2, H / 2 + 6, MONT(170), "#111114"); });
+      plane(0.5, 0.39, calTex, 0, -0.07, 0.052, cal);
+      // Silla de ejecutivo vacía (sin líder)
+      const chair = group(ovSet);
+      const leather = phys("#121215", { roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+      const chairTop = group(chair);
+      rb(0.5, 0.1, 0.46, 0.05, leather, 0, 0.1, 0, chairTop, { cast: false });
+      const back = rb(0.48, 0.62, 0.09, 0.07, leather, 0, 0.48, -0.21, chairTop, { cast: false });
+      back.rotation.x = -0.12;
+      add(new THREE.BoxGeometry(0.4, 0.015, 0.012), ledR, 0, 0.66, -0.16, chairTop, { cast: false });
+      [-0.27, 0.27].forEach((x) => rb(0.05, 0.05, 0.36, 0.02, chrome, x, 0.3, -0.02, chairTop, { cast: false }));
+      cyl(0.03, 0.03, 0.34, chrome, 0, -0.12, 0, chair, { cast: false });
+      for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; const leg = rb(0.3, 0.03, 0.05, 0.015, chrome, Math.cos(a) * 0.14, -0.3, Math.sin(a) * 0.14, chair, { cast: false }); leg.rotation.y = -a; ball(0.03, graphite, Math.cos(a) * 0.28, -0.34, Math.sin(a) * 0.28, chair, { cast: false }); }
+      const lbChair = labelSprite("Sin líder", null); ovSet.add(lbChair);
+      // Contrato que se rompe al retractarse
+      const ctr = group(ovSet);
+      const ctrDraw = (side) => (c, W, H) => {
+        c.save(); c.translate(-side * W, 0);
+        c.fillStyle = "#f5f5f7"; c.fillRect(0, 0, W * 2, H);
+        c.fillStyle = RED; c.fillRect(0, 0, W * 2, 12);
+        txt(c, "COMPRAVENTA", W, 70, MONT(46), "#111114");
+        c.fillStyle = "#c9c9cf"; for (let i = 0; i < 9; i++) c.fillRect(50, 130 + i * 36, W * 2 - 100 - (i % 3) * 70, 10);
+        c.fillStyle = "#111114"; c.fillRect(W - 40, 500, 220, 3);
+        c.restore();
+      };
+      const halves = [0, 1].map((side) => {
+        const g = group(ctr);
+        const tx = paintTex(256, 600, ctrDraw(side));
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.61), mat("#ffffff", { map: tx, roughness: 0.8, side: THREE.DoubleSide }));
+        m.position.x = side ? 0.13 : -0.13;
+        g.add(m);
+        return g;
+      });
+      // Brújula sin norte (dirección)
+      const compass = group(ovSet);
+      cyl(0.34, 0.34, 0.08, chrome, 0, 0, 0, compass, { cast: false });
+      const faceTex = paintTex(512, 512, (c, W, H) => {
+        c.fillStyle = "#0c0c0f"; c.beginPath(); c.arc(256, 256, 256, 0, 7); c.fill();
+        c.strokeStyle = "#ffffff"; c.lineWidth = 4;
+        for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2, l = i % 9 ? 18 : 40; c.beginPath(); c.moveTo(256 + Math.sin(a) * 230, 256 - Math.cos(a) * 230); c.lineTo(256 + Math.sin(a) * (230 - l), 256 - Math.cos(a) * (230 - l)); c.stroke(); }
+        txt(c, "N", 256, 120, MONT(64), "#ff2a3a"); txt(c, "S", 256, 396, MONT(56), "#ffffff"); txt(c, "E", 396, 260, MONT(56), "#ffffff"); txt(c, "O", 116, 260, MONT(56), "#ffffff");
+      });
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.3, 64), basic("#ffffff", { map: faceTex }));
+      face.rotation.x = -Math.PI / 2; face.position.y = 0.041; compass.add(face);
+      const needle = group(compass, 0, 0.07, 0);
+      const nN = add(new THREE.ConeGeometry(0.035, 0.22, 32), redM, 0, 0, -0.11, needle, { cast: false }); nN.rotation.x = -Math.PI / 2;
+      const nS = add(new THREE.ConeGeometry(0.035, 0.22, 32), whiteM, 0, 0, 0.11, needle, { cast: false }); nS.rotation.x = Math.PI / 2;
+      ball(0.03, chrome, 0, 0, 0, needle, { cast: false });
+      const glassC = add(new THREE.SphereGeometry(0.3, 48, 16, 0, Math.PI * 2, 0, 0.5), phys("#ffffff", { roughness: 0.03, transparent: true, opacity: 0.18, depthWrite: false }), 0, -0.18, 0, compass, { cast: false });
+      // Signo de pregunta 3D (decisiones)
+      const qm = group(ovSet);
+      tube([[-0.16, 0.2, 0], [-0.1, 0.33, 0], [0.04, 0.37, 0], [0.16, 0.29, 0], [0.17, 0.15, 0], [0.06, 0.05, 0], [0.0, -0.04, 0], [0.0, -0.12, 0]], 0.055, redM, qm, { cast: false, seg: 80 });
+      ball(0.06, redM, 0, -0.27, 0, qm, { cast: false });
+      // Martillo de juez
+      const gavel = group(ovSet);
+      cyl(0.24, 0.26, 0.07, mat("#1d1d22", { roughness: 0.35, metalness: 0.3 }), 0, -0.24, 0, gavel, { cast: false });
+      add(new THREE.BoxGeometry(0.4, 0.012, 0.012), ledR, 0, -0.2, 0.2, gavel, { cast: false });
+      const gArm = group(gavel, 0.36, -0.12, 0);
+      const gHead = group(gArm, -0.36, 0.08, 0);
+      add(new THREE.CylinderGeometry(0.075, 0.075, 0.3, 48), graphite2, 0, 0, 0, gHead, { cast: false }).rotation.x = Math.PI / 2;
+      [-0.1, 0.1].forEach((z) => { const band = new THREE.Mesh(new THREE.TorusGeometry(0.077, 0.012, 12, 48), redM); band.position.z = z; gHead.add(band); });
+      add(new THREE.CylinderGeometry(0.022, 0.026, 0.5, 24), chrome, 0.18, 0, 0, gHead, { cast: false }).rotation.z = Math.PI / 2;
+      const shock = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.23, 64), basic("#ff2a3a", { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+      shock.rotation.x = -Math.PI / 2; gavel.add(shock); shock.position.y = -0.2;
+      // Monedas que se van (costoso)
+      const cost = group(ovSet);
+      const costCoins = [];
+      for (let i = 0; i < 8; i++) { const c = cyl(0.11, 0.11, 0.035, coinM, 0, i * 0.038, 0, cost, { cast: false }); costCoins.push(c); }
+      // Reloj de arena (tiempo)
+      const hg = group(ovSet);
+      const glassM = phys("#ffffff", { roughness: 0.04, transparent: true, opacity: 0.2, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+      lathe([[0.03, 0], [0.16, 0.04], [0.2, 0.16], [0.16, 0.3], [0.03, 0.4]], glassM, 0, 0.02, 0, hg, { cast: false });
+      lathe([[0.03, 0], [0.16, 0.04], [0.2, 0.16], [0.16, 0.3], [0.03, 0.4]], glassM, 0, -0.38, 0, hg, { cast: false }).rotation.x = 0;
+      cyl(0.25, 0.25, 0.05, redM, 0, 0.44, 0, hg, { cast: false });
+      cyl(0.25, 0.25, 0.05, redM, 0, -0.4, 0, hg, { cast: false });
+      [0, 2.09, 4.19].forEach((a) => cyl(0.014, 0.014, 0.84, chrome, Math.cos(a) * 0.21, 0.02, Math.sin(a) * 0.21, hg, { cast: false }));
+      const sandM = mat("#f1f1f4", { roughness: 0.9 });
+      const sandTop = add(new THREE.ConeGeometry(0.16, 0.24, 48), sandM, 0, 0.14, 0, hg, { cast: false });
+      sandTop.rotation.x = Math.PI;
+      const sandBot = add(new THREE.ConeGeometry(0.17, 0.2, 48), sandM, 0, -0.27, 0, hg, { cast: false });
+      const stream = cyl(0.008, 0.008, 0.36, sandM, 0, -0.17, 0, hg, { cast: false });
+      // Peldaños de su carrera
+      const STEPS = [["Logística", 108.76], ["Comercial", 110.86], ["Marketing", 112.76]].map(([name, at], i) => {
+        const g = group(ovSet);
+        rb(0.8, 0.26, 0.12, 0.06, i === 2 ? redM : i === 1 ? whiteM : graphite2, 0, 0, 0, g, { cast: false });
+        const tx = paintTex(800, 260, (c, W, H) => { txt(c, name, W / 2, H / 2 + 4, MONT(112), i === 1 ? "#111114" : "#ffffff"); });
+        plane(0.8, 0.26, tx, 0, 0, 0.062, g);
+        return { g, at, i };
+      });
+      // Globos de conversación
+      const bubbles = [0, 1, 2].map((i) => {
+        const g = group(ovSet);
+        const m = i === 1 ? redM : whiteM;
+        rb(0.6, 0.36, 0.08, 0.15, m, 0, 0, 0, g, { cast: false });
+        const tail = add(new THREE.ConeGeometry(0.06, 0.14, 24), m, i === 1 ? 0.18 : -0.18, -0.2, 0, g, { cast: false });
+        tail.rotation.z = i === 1 ? -0.6 : 0.6;
+        tail.rotation.x = Math.PI;
+        const dots = [-0.13, 0, 0.13].map((x) => ball(0.035, i === 1 ? whiteM : graphite2, x, 0, 0.05, g, { cast: false }));
+        return { g, dots, i };
+      });
+
+      scene.traverse((o) => { if (o.material && o.material.isMeshBasicMaterial) o.material.toneMapped = false; });
+      screen.material.toneMapped = false;
+
+      /* ---------- TOMAS ---------- */
+      function path(keys, t) {
+        const n = keys.length;
+        if (n === 1) return keys[0];
+        const t0 = keys[0].t, t1 = keys[n - 1].t;
+        const x = prog(t, t0, t1);
+        const u = 0.3 * x + 0.7 * io(x);
+        const tau = t0 + u * (t1 - t0);
+        let i = 0;
+        while (i < n - 2 && tau > keys[i + 1].t) i++;
+        const s = clamp((tau - keys[i].t) / (keys[i + 1].t - keys[i].t));
+        const P = (j) => keys[Math.max(0, Math.min(n - 1, j))];
+        const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * s + (2 * a - 5 * b + 4 * c - d) * s * s + (-a + 3 * b - 3 * c + d) * s * s * s);
+        const out = { p: [0, 0, 0], g: [0, 0, 0] };
+        ["p", "g"].forEach((k) => { for (let c = 0; c < 3; c++) out[k][c] = cr(P(i - 1)[k][c], P(i)[k][c], P(i + 1)[k][c], P(i + 2)[k][c]); });
+        return out;
+      }
+      const OVCAM = [{ t: 0, p: [0, 0, 10], g: [0, 0, 0] }];
+      const OV = (id, a, b) => ({ id, a, b, set: ovSet, bg: null, sun: [-3, 4, 8], tg: [0, 0, 0], si: 2.2, hi: 0.9, rim: [5, 2, -3], ri: 1.4, r: 5, ov: true, cam: OVCAM });
+      const SHOTS = [
+        { id: "store", a: 0, b: 3.76, set: storeSet, bg: "red", sun: [-3, 6, 6], tg: [0, 1, 0], si: 1.8, hi: 0.5, rim: [5, 3, -4], ri: 2.2, r: 5, cam: [
+          { t: 0, p: [0.75, 1.5, 9.8], g: [0.42, 1.3, 0] },
+          { t: 3.76, p: [0.6, 1.45, 8.9], g: [0.4, 1.25, 0] } ] },
+        { id: "grow", a: 3.76, b: 11.1, set: growSet, bg: "red", sun: [-4, 7, 5], tg: [0, 0.5, 0], si: 1.9, hi: 0.5, rim: [6, 3, -5], ri: 2.0, r: 5, cam: [
+          { t: 3.76, p: [-0.75, 0.95, 4.3], g: [-1.05, 0.5, 0.3] },
+          { t: 6.6, p: [-0.4, 1.4, 5.0], g: [-0.35, 0.8, 0] },
+          { t: 11.1, p: [0.5, 3.1, 7.6], g: [0.15, 1.35, -0.3] } ] },
+        OV("f1", 11.1, 15.5),
+        { id: "deal", a: 15.5, b: 26.9, set: dealSet, bg: "deep", sun: [-2.5, 6, 3], tg: [0, 0, 0], si: 2.0, hi: 0.45, rim: [4, 2, -4], ri: 2.0, r: 3, cam: [
+          { t: 15.5, p: [0.55, 2.8, 2.9], g: [0.3, 0, 0.25] },
+          { t: 19.6, p: [0.45, 2.2, 2.35], g: [0.32, 0, 0.35] },
+          { t: 22.4, p: [0.1, 2.5, 2.9], g: [-0.15, 0.2, -0.2] },
+          { t: 26.9, p: [-0.05, 2.9, 3.6], g: [-0.3, 0.5, -0.4] } ] },
+        OV("f2", 26.9, 37.9),
+        { id: "whole", a: 37.9, b: 49.9, set: wholeSet, bg: "red", sun: [-3, 7, 5], tg: [0, 0.5, -0.5], si: 1.8, hi: 0.45, rim: [5, 3, -4], ri: 2.0, r: 5, cam: [
+          { t: 37.9, p: [0.3, 3.4, 9.6], g: [-0.45, 0.7, -0.5] },
+          { t: 43.0, p: [0.1, 3.0, 8.6], g: [-0.5, 0.7, -0.7] },
+          { t: 49.9, p: [-0.4, 3.6, 9.2], g: [-0.55, 0.6, -0.4] } ] },
+        { id: "org", a: 49.9, b: 58.9, set: orgSet, bg: "red", sun: [-3, 7, 6], tg: [0, 1.4, 0], si: 1.9, hi: 0.5, rim: [5, 3, -4], ri: 2.2, r: 4, cam: [
+          { t: 49.9, p: [-0.9, 1.8, 9.8], g: [-0.45, 1.5, 0] },
+          { t: 54.5, p: [-0.2, 1.9, 9.2], g: [-0.4, 1.55, 0] },
+          { t: 58.9, p: [0.5, 2.2, 10.0], g: [-0.35, 1.45, 0] } ] },
+        OV("f3", 58.9, 69.2),
+        { id: "team", a: 69.2, b: 84.4, set: teamSet, bg: "red", sun: [-3, 7, 5], tg: [0.3, 0.6, 0], si: 1.9, hi: 0.5, rim: [5, 3, -4], ri: 2.0, r: 4, cam: [
+          { t: 69.2, p: [-0.4, 1.6, 5.6], g: [0.0, 0.95, 0] },
+          { t: 75.5, p: [-0.2, 1.4, 4.7], g: [0.1, 0.9, 0] },
+          { t: 80.5, p: [0.0, 1.5, 4.6], g: [0.1, 0.85, 0] },
+          { t: 84.4, p: [0.3, 2.3, 5.6], g: [0.1, 0.5, 0] } ] },
+        OV("f4", 84.4, 100.9),
+        { id: "liq", a: 100.9, b: 106.9, set: storeSet, bg: "red", sun: [-3, 6, 6], tg: [0, 1, 0], si: 1.6, hi: 0.4, rim: [5, 3, -4], ri: 2.4, r: 5, cam: [
+          { t: 100.9, p: [-0.6, 0.6, 5.4], g: [0.4, 1.4, 0] },
+          { t: 106.9, p: [-0.3, 0.7, 4.8], g: [0.45, 1.45, 0] } ] },
+        OV("f5", 106.9, 112.8),
+        { id: "stage", a: 112.8, b: 117.7, set: stageSet, bg: "deep", sun: [-3, 6, 5], tg: [0, 0.5, 0], si: 1.6, hi: 0.4, rim: [5, 3, -4], ri: 2.4, r: 4, cam: [
+          { t: 112.8, p: [-0.2, 1.3, 4.6], g: [0.3, 0.75, -0.6] },
+          { t: 117.7, p: [0.3, 1.2, 4.0], g: [0.35, 0.8, -0.6] } ] },
+        OV("f6", 117.7, DUR + 1),
+      ];
+      const allSets = SHOTS.map((s) => s.set).filter((s, i, a) => a.indexOf(s) === i);
+      const BLUR_CUTS = [3.76, 49.9];
+      const FLASH_CUTS = [101.3, 113.56, 115.82, 116.4];
+
+      function floatIn(o, t, at, end, base = 1) {
+        const k = pop(t, at, 0.6);
+        const e = io(prog(t, end, end + 0.32));
+        o.visible = t >= at && e < 1;
+        o.scale.setScalar(Math.max(0.001, base * k * (1 - e)));
+        return { k, e };
+      }
+
+      function updateScene(t, shot) {
+        allSets.forEach((s) => (s.visible = s === shot.set));
+        scene.background = shot.bg ? BG[shot.bg] : null;
+        const c = path(shot.cam, t);
+        const drift = shot.ov ? 0 : 1;
+        camera.position.set(c.p[0] + drift * Math.sin(t * 0.63) * 0.03, c.p[1] + drift * Math.sin(t * 0.81 + 1.3) * 0.025, c.p[2]);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(c.g[0], c.g[1], c.g[2]);
+        camera.updateMatrixWorld(true);
+        sunLight.position.set(...shot.sun);
+        sunLight.target.position.set(...shot.tg);
+        sunLight.intensity = shot.si;
+        const sc = sunLight.shadow.camera;
+        sc.left = -shot.r; sc.right = shot.r; sc.top = shot.r; sc.bottom = -shot.r; sc.near = 0.5; sc.far = 60;
+        sc.updateProjectionMatrix();
+        hemi.intensity = shot.hi;
+        rimLight.position.set(...shot.rim);
+        rimLight.target.position.set(...shot.tg);
+        rimLight.intensity = shot.ri;
+        spot.intensity = 0;
+
+        if (shot.id === "store" || shot.id === "liq") {
+          // La cortina baja con "cerró la cortina"; la tienda online se apaga con "online".
+          const h = shot.id === "store" ? 1.68 * eOut(prog(t, 0.12, 1.0)) : 1.68;
+          storeShutter.set(Math.max(0.002, h));
+          const off = shot.id === "liq" || t >= 2.6;
+          const flick = shot.id === "store" && t >= 2.6 && t < 2.75 && Math.floor((t - 2.6) * 40) % 2 === 0;
+          screen.material.map = off && !flick ? offTex : webTex;
+          lapGlow.material.opacity = off ? 0.15 : 0.3;
+          lapGlow.material.color.set(off ? "#ff2a3a" : "#ffffff");
+          storeGlow.material.opacity = 0.35 * (1 - 0.7 * clamp(h / 1.68));
+          lap.visible = shot.id === "store";
+        }
+        if (shot.id === "grow") {
+          const kk = pop(t, 3.9, 0.6);
+          kiosk.scale.setScalar(Math.max(0.001, kk));
+          stacks.forEach((s) => {
+            s.items.forEach((b, k) => {
+              const at = 5.84 + s.at * 2.0 + k * 0.28;
+              const p = pop(t, at, 0.45);
+              b.visible = p > 0.001;
+              const [w, h, d] = b.userData.size;
+              b.scale.set(w * Math.max(0.001, p), h * Math.max(0.001, p), d * Math.max(0.001, p));
+            });
+          });
+          growGlow.material.opacity = 0.5 * clamp(prog(t, 6.5, 9.5));
+        }
+        if (shot.id === "deal") {
+          // Firma del contrato
+          const ps = io(prog(t, 17.6, 19.45));
+          drawSig(ps);
+          const tip = docWorld(...sigPt(ps));
+          const rest = V3(1.0, 0.0, 0.9);
+          const inK = io(prog(t, 16.9, 17.6)), outK = io(prog(t, 19.5, 20.2));
+          const lift = t < 17.6 ? (1 - inK) * 0.25 : t > 19.45 ? outK * 0.25 : 0;
+          const p = t < 17.6 ? rest.clone().lerp(tip, inK) : t > 19.45 ? tip.clone().lerp(rest, outK) : tip;
+          pen.position.set(p.x, p.y + lift, p.z);
+          pen.rotation.set(-0.35, 0.6, -0.5);
+          penIn.position.y = 0.025 + (t > 17.6 && t < 19.45 ? Math.abs(Math.sin(t * 22)) * 0.006 : 0);
+          // La carpeta se abre y salen las facturas impagas
+          cover.rotation.z = 2.7 * io(prog(t, 22.4, 23.1));
+          invoices.forEach((m, i) => {
+            const at = 22.8 + i * 0.2;
+            const k = eOut(prog(t, at, at + 0.9));
+            const ang = -0.95 + (i / 7) * 1.9;
+            const fl = Math.sin(t * 3 + i) * 0.03 * k;
+            m.visible = t >= at - 0.05;
+            m.position.set(FOL.x + Math.sin(ang) * 0.55 * k, 0.03 + i * 0.002 + k * (0.42 + 0.12 * Math.cos(ang * 2)) + fl, FOL.z - 0.05 + Math.cos(ang) * 0.12 * k);
+            m.rotation.set(mix(-Math.PI / 2, -0.55, k), -ang * 0.6 * k, ang * 0.25 * k + fl);
+          });
+        }
+        if (shot.id === "whole") {
+          const T = beltT(t);
+          const L = BELT.z1 - BELT.z0;
+          beltTex.forEach((tx) => (tx.offset.y = -(T * BELT.v) / L * 10));
+          doors.forEach((d, i) => {
+            const k = settle(prog(t, CLOSE[i], CLOSE[i] + 0.6));
+            d.sh.set(Math.max(0.002, 1.14 * clamp(k, 0, 1.02)));
+            const red = clamp(prog(t, CLOSE[i] + 0.2, CLOSE[i] + 0.4));
+            d.lampM.color.set("#ffffff").lerp(C("#ff2a3a"), red);
+            d.lg.material.color.copy(d.lampM.color);
+            d.lg.material.opacity = 0.4 + 0.3 * red * (0.6 + 0.4 * Math.sin(t * 8));
+          });
+          crates.forEach((cr) => {
+            const spawnOk = cr.s < CLOSE[cr.b] - 0.15;
+            const z = BELT.z0 + 0.15 + BELT.v * (T - beltT(cr.s));
+            const vis = spawnOk && t >= cr.s && z < BELT.z1 + 0.25;
+            cr.g.visible = vis;
+            if (!vis) return;
+            const drop = clamp((z - BELT.z1) / 0.25);
+            cr.g.position.set(DOORS[cr.b], BELT.y + 0.11 - drop * 0.35, Math.min(z, BELT.z1 + 0.25));
+            cr.g.rotation.x = drop * 0.6;
+          });
+        }
+        if (shot.id === "org") {
+          const dis = io(prog(t, 56.14, 57.9));
+          nodes.forEach((n, i) => {
+            const wob = Math.sin(t * 1.3 + n.ph) * 0.03;
+            n.g.position.copy(n.p0).lerp(n.p1, dis);
+            n.g.position.y += wob + dis * Math.sin(t * 0.8 + n.ph) * 0.06;
+            n.g.rotation.set(n.rot.x * dis + Math.sin(t * 0.5 + n.ph) * 0.05, n.rot.y * dis, n.rot.z * dis);
+          });
+          leader.position.y = 2.6 + Math.sin(t * 1.6) * 0.04;
+          ghostM.opacity = 0.14 + 0.08 * Math.sin(t * 4);
+          leaderGlow.material.opacity = 0.35 + 0.15 * Math.sin(t * 4);
+          leader.rotation.y = t * 0.4;
+          LINKS.forEach(([a, b], i) => {
+            const pa = a < 0 ? leader.position.clone() : nodes[a].g.position.clone();
+            const pb = nodes[b].g.position.clone();
+            setLink(links[i], pa, pb);
+            links[i].material.opacity = (a < 0 ? 0.35 : 0.85) * (1 - dis);
+            links[i].visible = dis < 0.98;
+          });
+        }
+        if (shot.id === "team") {
+          people.forEach((p) => {
+            const u = Math.max(0, t - p.at);
+            const walk = u * 0.85;
+            p.g.position.copy(p.p0).addScaledVector(p.out, walk);
+            p.g.position.y = u > 0 ? Math.abs(Math.sin(u * 9)) * 0.025 : 0;
+            p.g.rotation.y = Math.atan2(p.out.x, p.out.z) * clamp(u * 4);
+            const fade = 1 - io(prog(u, 1.8, 2.4));
+            p.g.visible = fade > 0.001;
+            p.g.scale.setScalar(Math.max(0.001, fade));
+          });
+          blocks.forEach((b) => {
+            const u = t - b.ts;
+            if (u <= 0) { b.m.position.copy(b.p0); b.m.rotation.set(0, b.ry, 0); return; }
+            if (b.inner) {
+              // Sale hacia la cámara por su largo y luego cae.
+              const slide = io(clamp(u / 0.4)) * 0.62;
+              const ax = b.even ? V3(1, 0, 0) : V3(0, 0, 1);
+              const uf = Math.max(0, u - 0.4);
+              const y = Math.max(0.07, b.p0.y - 4.9 * uf * uf);
+              b.m.position.copy(b.p0).addScaledVector(ax, slide + Math.min(uf, 0.6) * 0.3);
+              b.m.position.y = y;
+              const landed = y <= 0.0701;
+              b.m.rotation.set(landed ? 0 : -uf * 1.5, b.ry, 0);
+            } else {
+              const y = Math.max(0.07, b.p0.y - 4.9 * u * u);
+              b.m.position.copy(b.p0).addScaledVector(b.dir, Math.min(u, 0.55) * (0.6 + b.L * 0.1));
+              b.m.position.y = y;
+              const tf = Math.sqrt(Math.max(0, b.p0.y - 0.07) / 4.9);
+              const rk = clamp(u / Math.max(0.05, tf));
+              b.m.rotation.set(b.spin * 0.4 * rk, b.ry + b.spin * rk, b.spin * 0.3 * rk);
+              if (rk >= 1) b.m.rotation.set(0, b.ry + b.spin, 0);
+            }
+          });
+        }
+        if (shot.id === "stage") {
+          trophy.rotation.y = t * 0.5;
+          const k = pop(t, 115.82, 0.6);
+          trophy.scale.setScalar(Math.max(0.001, 0.7 + 0.3 * k));
+          stageGlow.material.opacity = 0.35 + 0.25 * k;
+        }
+        if (shot.ov) updateOverlay(t);
+      }
+
+      const hide = (...os) => os.forEach((o) => (o.visible = false));
+      function updateOverlay(t) {
+        hide(clamp3, cal, chair, lbChair, ctr, compass, qm, gavel, cost, hg, ...STEPS.map((s) => s.g), ...bubbles.map((b) => b.g));
+        const bob = (o, i) => { o.position.y += Math.sin(t * 1.4 + i) * 0.03; o.rotation.y += Math.sin(t * 0.7 + i) * 0.2; };
+        if (t < 15.5) {
+          // Desde 2022: la prensa aprieta las monedas; calendario a la izquierda.
+          floatIn(cal, t, 12.04, 15.2);
+          cal.position.copy(scr(185, 690)); cal.rotation.set(0, 0.3, 0); bob(cal, 0);
+          floatIn(clamp3, t, 12.3, 15.2, 1.3);
+          clamp3.position.copy(scr(895, 700)); clamp3.rotation.set(0.1, -0.45 + Math.sin(t * 0.6) * 0.08, 0);
+          const sq = io(prog(t, 13.2, 14.3));
+          coins.scale.set(1 + sq * 0.12, 1 - sq * 0.32, 1 + sq * 0.12);
+          screw.position.y = -0.37 + 0.27 * (1 - sq * 0.32) + 0.03 + (1 - io(prog(t, 12.6, 13.2))) * 0.12;
+          screw.rotation.y = t * 2.5 * (t < 14.3 ? 1 : 0.1);
+        } else if (t < 37.9) {
+          // Sin líder: silla vacía que gira; un contrato de compra se rompe al retractarse.
+          floatIn(chair, t, 27.94, 37.6, 1.15);
+          chair.position.copy(scr(190, 700));
+          const spin = t < 37.28 ? t * 0.6 : t * 0.6 + (t - 37.28) * (t - 37.28) * 6;
+          chair.rotation.set(0.12, spin, 0); chair.position.y += Math.sin(t * 1.2) * 0.03;
+          const kl = pop(t, 28.56, 0.5) * (1 - io(prog(t, 37.3, 37.6)));
+          lbChair.visible = t > 28.56 && kl > 0.01; lbChair.position.copy(scr(190, 935)); sizePx(lbChair, 64 * kl);
+          const kc = floatIn(ctr, t, 33.44, 37.0, 1.1);
+          ctr.position.copy(scr(890, 690)); ctr.rotation.set(0, -0.3 + Math.sin(t * 0.7) * 0.1, Math.sin(t * 1.1) * 0.03);
+          const tear = prog(t, 35.78, 36.9);
+          halves.forEach((h, i) => {
+            const s = i ? 1 : -1;
+            h.position.set(s * eOut(tear) * 0.18, -tear * tear * 0.5, 0);
+            h.rotation.set(tear * 0.4, s * tear * 0.5, s * eOut(tear) * 0.45);
+          });
+          if (tear > 0) ctr.scale.setScalar(Math.max(0.001, 1.1 * (1 - io(prog(t, 36.5, 37.0)))));
+        } else if (t < 69.2) {
+          // Sin dirección: brújula que no encuentra el norte y un signo de pregunta.
+          floatIn(compass, t, 62.6, 69.0, 1.15);
+          compass.position.copy(scr(895, 700)); compass.rotation.set(0.95, 0, Math.sin(t * 0.8) * 0.06);
+          const wild = clamp(prog(t, 62.78, 63.3)) * (1 - 0.6 * clamp(prog(t, 64.0, 65.2))) + clamp(prog(t, 65.52, 65.9)) * 0.8;
+          needle.rotation.y = Math.sin(t * 2.1) * 0.4 + wild * (t * 9 + Math.sin(t * 5.3) * 2.5);
+          floatIn(qm, t, 67.1, 69.0, 1.2);
+          qm.position.copy(scr(185, 690)); qm.rotation.set(0, Math.sin(t * 1.4) * 0.5, Math.sin(t * 2) * 0.08); qm.position.y += Math.sin(t * 1.5) * 0.03;
+        } else if (t < 106.9) {
+          // Juicio caro y largo: martillo, monedas que se van y reloj de arena.
+          floatIn(gavel, t, 86.28, 92.4, 1.6);
+          gavel.position.copy(scr(185, 760)); gavel.rotation.set(0.25, 0.5, 0);
+          const up = io(prog(t, 86.4, 86.95)), hit = eIn(prog(t, 86.95, 87.18));
+          const rebound = t > 87.18 ? Math.exp(-(t - 87.18) * 7) * Math.sin((t - 87.18) * 18) * 0.12 : 0;
+          gArm.rotation.z = mix(0, 0.9, up) - hit * 0.9 + Math.abs(rebound);
+          const sp = prog(t, 87.18, 87.7);
+          shock.scale.setScalar(1 + sp * 1.4);
+          shock.material.opacity = t > 87.18 ? 0.8 * (1 - sp) : 0;
+          floatIn(cost, t, 90.9, 92.5, 1.1);
+          cost.position.copy(scr(895, 760)); cost.rotation.set(0.3, t * 0.6, 0);
+          costCoins.forEach((c, i) => {
+            const at = 91.25 + (7 - i) * 0.12;
+            const f = prog(t, at, at + 0.5);
+            c.position.set(f * 0.3 * Math.sin(i * 2), i * 0.038 + f * 0.9, f * 0.2);
+            c.rotation.set(f * 3, 0, f * 2);
+            c.visible = f < 1;
+          });
+          floatIn(hg, t, 92.6, 100.6, 1.3);
+          hg.position.copy(scr(940, 730)); hg.rotation.set(0.12, Math.sin(t * 0.5) * 0.2, 0);
+          const sand = clamp(prog(t, 92.9, 99.6));
+          const top = Math.max(0.001, Math.cbrt(1 - sand));
+          sandTop.scale.set(top, top, top); sandTop.position.y = 0.06 + 0.12 * top;
+          const bot = Math.max(0.05, Math.cbrt(sand));
+          sandBot.scale.set(bot, bot, bot); sandBot.position.y = -0.37 + 0.1 * bot;
+          stream.visible = sand > 0.01 && sand < 0.995;
+        } else if (t < 112.8) {
+          // Peldaños de su carrera en SP Digital
+          STEPS.forEach((s) => {
+            const k = floatIn(s.g, t, s.at, 112.6, 1.0);
+            s.g.position.copy(scr(150 + s.i * 12, 920 - s.i * 120));
+            s.g.rotation.set(0, 0.32 + Math.sin(t * 0.7 + s.i) * 0.06, 0);
+          });
+        } else {
+          // Conversaciones con sus excompañeros
+          bubbles.forEach((b) => {
+            const at = 118.26 + b.i * 0.55;
+            floatIn(b.g, t, at, 122.6, 1);
+            b.g.position.copy(scr(b.i === 1 ? 190 : 880, [600, 700, 830][b.i]));
+            b.g.rotation.set(0, (b.i === 1 ? 0.3 : -0.3) + Math.sin(t * 0.8 + b.i) * 0.08, 0);
+            b.g.position.y += Math.sin(t * 1.3 + b.i) * 0.025;
+            b.dots.forEach((d, j) => { d.position.y = Math.max(0, Math.sin(t * 7 - j * 0.9)) * 0.05; });
+          });
+        }
+      }
+
+      /* ---------- CUADRO FINAL ---------- */
+      const SUBS = 6, SHUTTER = 1 / 120;
+      const grainEl = el("w-grain");
+      const grctx = grainEl.getContext("2d");
+      const grImg = grctx.createImageData(540, 960);
+      function drawGrain(t) {
+        const r = rng(Math.round(t * 60) + 7);
+        const d = grImg.data;
+        for (let i = 0; i < d.length; i += 4) { const g = r() * 255; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; }
+        grctx.putImageData(grImg, 0, 0);
+      }
+      const fmt = (v) => v.toLocaleString("es-CL");
+      const n27 = el("n-27"), n4376 = el("n-4376"), nProv = el("n-prov");
+      function updateHtml(t) {
+        n27.textContent = fmt(Math.round(27 * eOut(prog(t, 7.5, 8.75))));
+        n4376.textContent = fmt(Math.round(4376 * eOut(prog(t, 23.98, 25.2))));
+        nProv.textContent = fmt(Math.round(3454 * eOut(prog(t, 41.1, 42.35))));
+        let f = 0;
+        FLASH_CUTS.forEach((c) => { if (t >= c && t < c + 0.3) f = Math.max(f, 0.75 * (1 - eOut(prog(t, c, c + 0.3)))); });
+        flashEl.style.opacity = f.toFixed(3);
+      }
+      function renderAt(t) {
+        imgTexs.forEach((tx) => { if (!tx.userData.ok && tx.image && tx.image.complete && tx.image.naturalWidth) { tx.needsUpdate = true; tx.userData.ok = true; } });
+        t = clamp(t, 0, DUR - 1 / 120);
+        let si = SHOTS.findIndex((s) => t >= s.a && t < s.b);
+        if (si < 0) si = SHOTS.length - 1;
+        const shot = SHOTS[si];
+        outCtx.globalCompositeOperation = "source-over";
+        outCtx.globalAlpha = 1;
+        outCtx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let k = SUBS - 1; k >= 0; k--) {
+          const tk = Math.max(shot.a, t - (k / (SUBS - 1)) * SHUTTER);
+          updateScene(tk, shot);
+          renderer.render(scene, camera);
+          outCtx.globalAlpha = 1 / (SUBS - k);
+          outCtx.drawImage(glCanvas, 0, 0);
+        }
+        outCtx.globalAlpha = 1;
+        drawGrain(t);
+        updateHtml(t);
+        scrimEl.style.opacity = shot.ov ? "0" : "1";
+        let blur = 0;
+        for (const cut of BLUR_CUTS) {
+          if (t >= cut - 0.26 && t < cut) blur = Math.max(blur, 26 * eIn(prog(t, cut - 0.26, cut)));
+          if (t >= cut && t < cut + 0.42) blur = Math.max(blur, 26 * (1 - eOut(prog(t, cut, cut + 0.42))));
+        }
+        canvas.style.filter = blur > 0.05 ? "blur(" + blur.toFixed(2) + "px)" : "none";
+        canvas.style.transform = blur > 0.05 ? "scale(" + (1 + blur * 0.004).toFixed(4) + ")" : "none";
+        bctx.clearRect(0, 0, 270, 480);
+        bctx.globalCompositeOperation = "source-over";
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bctx.globalCompositeOperation = "multiply";
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bloomEl.style.filter = "blur(" + (16 + blur).toFixed(1) + "px)";
+        bloomEl.style.opacity = shot.ov ? "0.22" : "0.45";
+      }
+
+      // Todo texto entra y sale con Fade In y Fade Out; las fotos entran con un leve acercamiento.
+      const tl = gsap.timeline({ paused: true });
+      [["#c-2006", 3.95, 6.7], ["#c-27", 7.5, 10.5], ["#t-srca", 0.3, 10.5], ["#c-2022", 12.04, 15.39], ["#t-srcb", 12.04, 15.39],
+       ["#c-dueno", 16.4, 22.6], ["#c-4376", 23.98, 26.73], ["#t-srcc", 16.4, 26.7], ["#c-prov", 41.1, 48.9], ["#t-srcd", 41.1, 48.9],
+       ["#c-ent", 51.4, 57.95], ["#c-10", 71.88, 75.18], ["#c-liq", 102.66, 106.62], ["#t-srch", 101.3, 106.6], ["#t-srci", 113.56, 117.56]].forEach(([sel, at, end]) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.inOut" }, at);
+        tl.to(sel, { opacity: 0, duration: 0.28, ease: "sine.inOut" }, end - 0.29);
+      });
+      [["#p-lt", 101.3, 106.6], ["#p-rostro", 113.56, 115.76], ["#p-spg", 115.82, 117.57], ["#p-team", 116.4, 117.6]].forEach(([sel, at, end]) => {
+        tl.fromTo(sel, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, at);
+        tl.to(sel, { opacity: 0, duration: 0.28, ease: "sine.inOut" }, end - 0.29);
+      });
+      tl.fromTo("#s-liq", { opacity: 0, scale: 1.45 }, { opacity: 0.96, scale: 1, duration: 0.2, ease: "power3.in" }, 103.56 - 0.2);
+      tl.to("#s-liq", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 106.27);
+      tl.fromTo("#w-end", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.inOut" }, 128.75);
+      tl.set({}, {}, 130);
+      window.__timelines["world"] = tl;
+
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { painters.forEach((p) => p()); });
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    })();
+  </script>
+</template>

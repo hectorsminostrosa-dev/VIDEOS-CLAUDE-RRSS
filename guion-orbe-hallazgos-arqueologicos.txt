@@ -1,0 +1,57 @@
+GUION · ORBE Ambiental & Legal · "¿Sabías que…?" · Hallazgos arqueológicos
+Duración: unos 40 s de voz más 3 s de cierre. Unas 108 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: El globo de alambre de ORBE gira y baja hasta una obra: suelo excavado y una retroexcavadora. Entra la franja verde "¿SABÍAS QUE" (800) "…NO TE PERTENECEN?" (300).
+LOCUCIÓN: ¿Sabías que si encuentras restos arqueológicos en tu obra… no te pertenecen?
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: La pala de la máquina se detiene. En la tierra asoma una vasija. Foco: el resto de la escena se oscurece. Tarjeta: LEY 17.288.
+LOCUCIÓN: En Chile, la Ley 17.288 establece que los sitios y objetos arqueológicos son propiedad del Estado, aunque estén en un terreno privado.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Se levanta un cerco alrededor del hallazgo y la máquina retrocede. Aparece el sello de verificación "AVISO INMEDIATO" y luego "CONSEJO DE MONUMENTOS NACIONALES" como rótulo simple, sin logo.
+LOCUCIÓN: Si aparece un hallazgo durante una excavación, hay que detener los trabajos en ese sector y avisar de inmediato al Consejo de Monumentos Nacionales.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: Una mano 3D intenta sacar la vasija, se congela y se atenúa. Franja grafito: "REMOVER O DAÑAR SIN AUTORIZACIÓN = DELITO".
+LOCUCIÓN: Moverlos, sacarlos o dañarlos sin autorización es un delito, y la responsabilidad también alcanza a la empresa y a los contratistas.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Vista aérea del terreno antes de la obra: un dron recorre la zona y se marcan cuadrículas de prospección. Caja destacada: "ANTICIPARSE (800) CUESTA MENOS QUE DETENERSE".
+LOCUCIÓN: Por eso, lo mejor es anticiparse: estudiar el componente arqueológico antes de empezar a construir.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: El globo vuelve y se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE te acompañamos con especialistas en arqueología y gestión ante el Consejo. Conoce más en orbeconsultores.com.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: Ley 17.288 de Monumentos Nacionales, arts. 21, 26 y 38"
+
+ENLACES DE FUENTE:
+- Ley 17.288 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=28892
+- Guía de procedimiento arqueológico del CMN: https://www.monumentos.gob.cl/sites/default/files/guia_de_procedimiento_arqueologico.pdf
+- Protocolo del CMN ante hallazgos no previstos: https://www.monumentos.gob.cl/sites/default/files/formularios/2022-12/protocolo_ante_hallazgos_paleontologicos_no_previstos_2023.pdf
+
+PENDIENTE ANTES DE GRABAR:
+- Confirmar en BCN el art. 21 ("propiedad del Estado"), porque es la frase gancho.
+- Revisar el texto vigente tras la Ley 21.850 (Reconstrucción, publicada el 17-10-2026), que modificó la Ley 17.288 en lo referido a los hallazgos. El guion evita plazos y trámites, pero conviene confirmarlo.
+- Confirmar el dominio del cierre (.com o .cl).
+
+NOTAS:
+- La vasija y la mano son ilustrativas, no un hallazgo real. Hay que avisarlo al entregar el video.
+- Si la voz queda larga, se puede recortar la frase sobre los contratistas.

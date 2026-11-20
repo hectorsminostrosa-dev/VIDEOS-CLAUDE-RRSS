@@ -17,3 +17,9 @@ _frames/
 # Respaldos y módulos instalados
 *.zip
 node_modules/
+
+# Video del usuario en sp-digital: pesa 113 MB. Va a Drive.
+/sp-digital/assets/video/hector.mp4
+
+# Capturas de revisión (no son parte del proyecto)
+_snap*/
