@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "BahnC"; src: local("Bahnschrift SemiBold Condensed"), local("Bahnschrift"); font-weight: 600; font-stretch: condensed; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; top: 1150px; overflow: visible; z-index: 20; }
+    .capt { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .band { background: #00927a; padding: 6px 22px 8px; box-shadow: 0 6px 22px rgba(15, 61, 46, 0.28); }
+    .bt { font-family: "BahnC", sans-serif; font-weight: 600; font-stretch: condensed; font-size: 62px; line-height: 1.1; color: #ffffff; white-space: nowrap; }
+    .w { display: inline-block; }
+    .k { color: #edef8e; }
+  </style>
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="42" data-width="1080" data-height="1920">
+    <div id="cap-0" class="clip cap" data-start="3.520" data-duration="2.480" data-track-index="1"><div id="capt-0" class="capt"><div id="b-0-0" class="band"><span class="bt"><span id="w-0-0-0" class="w">a</span> <span id="w-0-0-1" class="w">buscar</span> <span id="w-0-0-2" class="w k">lagartijas</span></span></div></div></div>
+    <div id="cap-1" class="clip cap" data-start="6.140" data-duration="2.000" data-track-index="1"><div id="capt-1" class="capt"><div id="b-1-0" class="band"><span class="bt"><span id="w-1-0-0" class="w">el</span> <span id="w-1-0-1" class="w k">rescate</span> <span id="w-1-0-2" class="w">de</span> <span id="w-1-0-3" class="w">fauna</span></span></div></div></div>
+    <div id="cap-2" class="clip cap" data-start="8.800" data-duration="2.280" data-track-index="1"><div id="capt-2" class="capt"><div id="b-2-0" class="band"><span class="bt"><span id="w-2-0-0" class="w">animales</span> <span id="w-2-0-1" class="w">de</span></span></div><div id="b-2-1" class="band"><span class="bt"><span id="w-2-1-0" class="w k">baja</span> <span id="w-2-1-1" class="w k">movilidad</span></span></div></div></div>
+    <div id="cap-3" class="clip cap" data-start="14.380" data-duration="1.760" data-track-index="1"><div id="capt-3" class="capt"><div id="b-3-0" class="band"><span class="bt"><span id="w-3-0-0" class="w">no</span> <span id="w-3-0-1" class="w">alcanzan</span> <span id="w-3-0-2" class="w">a</span> <span id="w-3-0-3" class="w k">escapar</span></span></div></div></div>
+    <div id="cap-4" class="clip cap" data-start="22.980" data-duration="1.840" data-track-index="1"><div id="capt-4" class="capt"><div id="b-4-0" class="band"><span class="bt"><span id="w-4-0-0" class="w">condiciones</span> <span id="w-4-0-1" class="w k">parecidas</span></span></div></div></div>
+    <div id="cap-5" class="clip cap" data-start="26.360" data-duration="2.040" data-track-index="1"><div id="capt-5" class="capt"><div id="b-5-0" class="band"><span class="bt"><span id="w-5-0-0" class="w">no</span> <span id="w-5-0-1" class="w">se</span> <span id="w-5-0-2" class="w">hace</span></span></div><div id="b-5-1" class="band"><span class="bt"><span id="w-5-1-0" class="w">a</span> <span id="w-5-1-1" class="w">la</span> <span id="w-5-1-2" class="w k">pasada</span></span></div></div></div>
+    <div id="cap-6" class="clip cap" data-start="36.700" data-duration="2.200" data-track-index="1"><div id="capt-6" class="capt"><div id="b-6-0" class="band"><span class="bt"><span id="w-6-0-0" class="w k">cuidando</span> <span id="w-6-0-1" class="w">a</span> <span id="w-6-0-2" class="w">quienes</span></span></div><div id="b-6-1" class="band"><span class="bt"><span id="w-6-1-0" class="w">ya</span> <span id="w-6-1-1" class="w">vivían</span> <span id="w-6-1-2" class="w">ahí</span></span></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#w-0-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 3.590);
+    tl.fromTo("#w-0-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 3.930);
+    tl.fromTo("#w-0-0-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 4.210);
+    tl.fromTo("#b-0-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 3.540);
+    tl.to("#capt-0", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 5.860);
+    tl.fromTo("#w-1-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 6.210);
+    tl.fromTo("#w-1-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 6.370);
+    tl.fromTo("#w-1-0-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 6.670);
+    tl.fromTo("#w-1-0-3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 6.870);
+    tl.fromTo("#b-1-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 6.160);
+    tl.to("#capt-1", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 8.000);
+    tl.fromTo("#w-2-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 8.870);
+    tl.fromTo("#w-2-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 9.270);
+    tl.fromTo("#b-2-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 8.820);
+    tl.fromTo("#w-2-1-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 9.510);
+    tl.fromTo("#w-2-1-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 9.730);
+    tl.fromTo("#b-2-1", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 9.460);
+    tl.to("#capt-2", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 10.940);
+    tl.fromTo("#w-3-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 14.450);
+    tl.fromTo("#w-3-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 14.630);
+    tl.fromTo("#w-3-0-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 15.010);
+    tl.fromTo("#w-3-0-3", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 15.130);
+    tl.fromTo("#b-3-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 14.400);
+    tl.to("#capt-3", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 16.000);
+    tl.fromTo("#w-4-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 23.050);
+    tl.fromTo("#w-4-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 23.370);
+    tl.fromTo("#b-4-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 23.000);
+    tl.to("#capt-4", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 24.680);
+    tl.fromTo("#w-5-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 26.430);
+    tl.fromTo("#w-5-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 26.690);
+    tl.fromTo("#w-5-0-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 26.870);
+    tl.fromTo("#b-5-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 26.380);
+    tl.fromTo("#w-5-1-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 27.030);
+    tl.fromTo("#w-5-1-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 27.110);
+    tl.fromTo("#w-5-1-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 27.250);
+    tl.fromTo("#b-5-1", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 26.980);
+    tl.to("#capt-5", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 28.260);
+    tl.fromTo("#w-6-0-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 36.770);
+    tl.fromTo("#w-6-0-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 37.310);
+    tl.fromTo("#w-6-0-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 37.470);
+    tl.fromTo("#b-6-0", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 36.720);
+    tl.fromTo("#w-6-1-0", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 37.830);
+    tl.fromTo("#w-6-1-1", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 38.250);
+    tl.fromTo("#w-6-1-2", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "sine.out" }, 38.590);
+    tl.fromTo("#b-6-1", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "sine.out" }, 37.780);
+    tl.to("#capt-6", { opacity: 0, duration: 0.13, ease: "sine.inOut" }, 38.760);
+    tl.set({}, {}, 42);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

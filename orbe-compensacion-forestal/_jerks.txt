@@ -1,0 +1,5 @@
+﻿cuadros medidos: 2700 | cambio medio por cuadro: 0.83
+posibles tirones:
+  27.000 s  cambio 185.29 (vecinos 0.27)
+  35.900 s  cambio 22.31 (vecinos 0.53)
+  39.633 s  cambio 29.33 (vecinos 2.21)

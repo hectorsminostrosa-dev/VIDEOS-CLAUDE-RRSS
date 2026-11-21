@@ -1,0 +1,532 @@
+[
+ {
+  "text": "Hay",
+  "start": 0,
+  "end": 0.58
+ },
+ {
+  "text": "tres",
+  "start": 0.58,
+  "end": 0.8
+ },
+ {
+  "text": "letras",
+  "start": 0.8,
+  "end": 1.14
+ },
+ {
+  "text": "que",
+  "start": 1.14,
+  "end": 1.4
+ },
+ {
+  "text": "deciden",
+  "start": 1.4,
+  "end": 1.74
+ },
+ {
+  "text": "si",
+  "start": 1.74,
+  "end": 1.96
+ },
+ {
+  "text": "un",
+  "start": 1.96,
+  "end": 2.16
+ },
+ {
+  "text": "gran",
+  "start": 2.16,
+  "end": 2.36
+ },
+ {
+  "text": "proyecto",
+  "start": 2.36,
+  "end": 2.66
+ },
+ {
+  "text": "se",
+  "start": 2.66,
+  "end": 2.94
+ },
+ {
+  "text": "construye",
+  "start": 2.94,
+  "end": 3.4
+ },
+ {
+  "text": "en",
+  "start": 3.4,
+  "end": 3.6
+ },
+ {
+  "text": "Chile:",
+  "start": 3.6,
+  "end": 3.84
+ },
+ {
+  "text": "R,",
+  "start": 4.23,
+  "end": 4.5
+ },
+ {
+  "text": "C,",
+  "start": 4.81,
+  "end": 5.02
+ },
+ {
+  "text": "A.",
+  "start": 5.4,
+  "end": 5.52
+ },
+ {
+  "text": "Es",
+  "start": 6.38,
+  "end": 6.5
+ },
+ {
+  "text": "la",
+  "start": 6.5,
+  "end": 6.68
+ },
+ {
+  "text": "Resolución",
+  "start": 6.68,
+  "end": 7.14
+ },
+ {
+  "text": "de",
+  "start": 7.14,
+  "end": 7.26
+ },
+ {
+  "text": "Calificación",
+  "start": 7.26,
+  "end": 7.76
+ },
+ {
+  "text": "Ambiental,",
+  "start": 7.76,
+  "end": 8.34
+ },
+ {
+  "text": "el",
+  "start": 8.66,
+  "end": 8.78
+ },
+ {
+  "text": "documento",
+  "start": 8.78,
+  "end": 9.22
+ },
+ {
+  "text": "con",
+  "start": 9.22,
+  "end": 9.42
+ },
+ {
+  "text": "el",
+  "start": 9.42,
+  "end": 9.56
+ },
+ {
+  "text": "que",
+  "start": 9.56,
+  "end": 9.8
+ },
+ {
+  "text": "termina",
+  "start": 9.8,
+  "end": 10.02
+ },
+ {
+  "text": "la",
+  "start": 10.02,
+  "end": 10.2
+ },
+ {
+  "text": "evaluación",
+  "start": 10.2,
+  "end": 10.52
+ },
+ {
+  "text": "ambiental",
+  "start": 10.52,
+  "end": 10.9
+ },
+ {
+  "text": "de",
+  "start": 10.9,
+  "end": 11.06
+ },
+ {
+  "text": "un",
+  "start": 11.06,
+  "end": 11.2
+ },
+ {
+  "text": "proyecto.",
+  "start": 11.2,
+  "end": 11.5
+ },
+ {
+  "text": "Una",
+  "start": 11.92,
+  "end": 12.16
+ },
+ {
+  "text": "comisión",
+  "start": 12.16,
+  "end": 12.56
+ },
+ {
+  "text": "de",
+  "start": 12.56,
+  "end": 12.8
+ },
+ {
+  "text": "evaluación",
+  "start": 12.8,
+  "end": 13.26
+ },
+ {
+  "text": "o",
+  "start": 13.26,
+  "end": 13.52
+ },
+ {
+  "text": "el",
+  "start": 13.52,
+  "end": 13.72
+ },
+ {
+  "text": "propio",
+  "start": 13.72,
+  "end": 14
+ },
+ {
+  "text": "Servicio",
+  "start": 14,
+  "end": 14.54
+ },
+ {
+  "text": "de",
+  "start": 14.54,
+  "end": 14.7
+ },
+ {
+  "text": "Evaluación",
+  "start": 14.7,
+  "end": 15.08
+ },
+ {
+  "text": "Ambiental",
+  "start": 15.08,
+  "end": 15.86
+ },
+ {
+  "text": "decide",
+  "start": 15.86,
+  "end": 16.22
+ },
+ {
+  "text": "aprobado,",
+  "start": 16.22,
+  "end": 17.48
+ },
+ {
+  "text": "aprobado",
+  "start": 17.66,
+  "end": 18
+ },
+ {
+  "text": "con",
+  "start": 18,
+  "end": 18.24
+ },
+ {
+  "text": "condiciones",
+  "start": 18.24,
+  "end": 18.64
+ },
+ {
+  "text": "o",
+  "start": 18.64,
+  "end": 19.14
+ },
+ {
+  "text": "rechazado.",
+  "start": 19.14,
+  "end": 19.56
+ },
+ {
+  "text": "Si",
+  "start": 20.6,
+  "end": 20.72
+ },
+ {
+  "text": "se",
+  "start": 20.72,
+  "end": 20.86
+ },
+ {
+  "text": "aprueba,",
+  "start": 20.86,
+  "end": 21.16
+ },
+ {
+  "text": "la",
+  "start": 21.3,
+  "end": 21.44
+ },
+ {
+  "text": "RCA",
+  "start": 21.44,
+  "end": 21.82
+ },
+ {
+  "text": "fija",
+  "start": 21.82,
+  "end": 22.24
+ },
+ {
+  "text": "qué",
+  "start": 22.24,
+  "end": 22.62
+ },
+ {
+  "text": "obras",
+  "start": 22.62,
+  "end": 22.94
+ },
+ {
+  "text": "se",
+  "start": 22.94,
+  "end": 23.18
+ },
+ {
+  "text": "pueden",
+  "start": 23.18,
+  "end": 23.36
+ },
+ {
+  "text": "hacer",
+  "start": 23.36,
+  "end": 23.64
+ },
+ {
+  "text": "y",
+  "start": 23.64,
+  "end": 23.94
+ },
+ {
+  "text": "qué",
+  "start": 23.94,
+  "end": 24.1
+ },
+ {
+  "text": "medidas",
+  "start": 24.1,
+  "end": 24.52
+ },
+ {
+  "text": "debe",
+  "start": 24.52,
+  "end": 24.88
+ },
+ {
+  "text": "cumplir",
+  "start": 24.88,
+  "end": 25.24
+ },
+ {
+  "text": "la",
+  "start": 25.24,
+  "end": 25.44
+ },
+ {
+  "text": "empresa",
+  "start": 25.44,
+  "end": 25.68
+ },
+ {
+  "text": "para",
+  "start": 25.68,
+  "end": 25.98
+ },
+ {
+  "text": "cuidar",
+  "start": 25.98,
+  "end": 26.3
+ },
+ {
+  "text": "el",
+  "start": 26.3,
+  "end": 26.44
+ },
+ {
+  "text": "entorno.",
+  "start": 26.44,
+  "end": 27.08
+ },
+ {
+  "text": "Por",
+  "start": 27.48,
+  "end": 27.5
+ },
+ {
+  "text": "eso,",
+  "start": 27.5,
+  "end": 27.88
+ },
+ {
+  "text": "una",
+  "start": 28.18,
+  "end": 28.3
+ },
+ {
+  "text": "RCA",
+  "start": 28.3,
+  "end": 28.66
+ },
+ {
+  "text": "no",
+  "start": 28.66,
+  "end": 28.98
+ },
+ {
+  "text": "es",
+  "start": 28.98,
+  "end": 29.22
+ },
+ {
+  "text": "un",
+  "start": 29.22,
+  "end": 29.36
+ },
+ {
+  "text": "simple",
+  "start": 29.36,
+  "end": 29.64
+ },
+ {
+  "text": "trámite,",
+  "start": 29.64,
+  "end": 30.1
+ },
+ {
+  "text": "es",
+  "start": 30.54,
+  "end": 30.68
+ },
+ {
+  "text": "la",
+  "start": 30.68,
+  "end": 30.8
+ },
+ {
+  "text": "hoja",
+  "start": 30.8,
+  "end": 31.06
+ },
+ {
+  "text": "de",
+  "start": 31.06,
+  "end": 31.14
+ },
+ {
+  "text": "ruta",
+  "start": 31.14,
+  "end": 31.28
+ },
+ {
+  "text": "ambiental",
+  "start": 31.28,
+  "end": 31.84
+ },
+ {
+  "text": "del",
+  "start": 31.84,
+  "end": 32.02
+ },
+ {
+  "text": "proyecto.",
+  "start": 32.02,
+  "end": 32.36
+ },
+ {
+  "text": "En",
+  "start": 32.16,
+  "end": 32.86
+ },
+ {
+  "text": "ORBE",
+  "start": 32.86,
+  "end": 33.56
+ },
+ {
+  "text": "acompañamos",
+  "start": 33.56,
+  "end": 34.22
+ },
+ {
+  "text": "tu",
+  "start": 34.22,
+  "end": 34.36
+ },
+ {
+  "text": "proyecto",
+  "start": 34.36,
+  "end": 34.66
+ },
+ {
+  "text": "desde",
+  "start": 34.66,
+  "end": 35.02
+ },
+ {
+  "text": "la",
+  "start": 35.02,
+  "end": 35.16
+ },
+ {
+  "text": "evaluación",
+  "start": 35.16,
+  "end": 35.5
+ },
+ {
+  "text": "ambiental",
+  "start": 35.5,
+  "end": 36.38
+ },
+ {
+  "text": "hasta",
+  "start": 36.38,
+  "end": 36.78
+ },
+ {
+  "text": "el",
+  "start": 36.78,
+  "end": 37.12
+ },
+ {
+  "text": "cumplimiento",
+  "start": 37.12,
+  "end": 37.78
+ },
+ {
+  "text": "de",
+  "start": 37.78,
+  "end": 38.04
+ },
+ {
+  "text": "su",
+  "start": 38.04,
+  "end": 38.18
+ },
+ {
+  "text": "RCA.",
+  "start": 38.18,
+  "end": 38.64
+ }
+]

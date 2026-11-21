@@ -1,0 +1,72 @@
+GUION · ORBE Ambiental & Legal · Compensación forestal: los fundos de ORBE
+Duración: unos 40 s de voz más 3 s de cierre. Unas 108 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: afirmación introductoria (sin pregunta y sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: Un árbol nativo 3D (copa redondeada, colores apagados) en un terreno. Se apaga y desaparece. En el mismo instante, al otro lado del cuadro, brota un plantín que crece hasta ser un árbol. Entra la franja verde "UNA HECTÁREA SE CORTA" (300) "…OTRA DEBE CRECER" (800).
+LOCUCIÓN: Por cada hectárea de bosque nativo que se corta en Chile, otra tiene que volver a crecer.
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: Aparece un documento 3D con el sello de verificación "PLAN DE MANEJO · CONAF". Sobre el terreno se dibujan dos cuadrados iguales: "SUPERFICIE CORTADA" (grafito) = "SUPERFICIE A REFORESTAR" (verde ORBE). Entre ambos, el signo "≥".
+LOCUCIÓN: Antes de cortar, el proyecto necesita un plan de manejo aprobado por CONAF, que lo obliga a reforestar al menos la misma superficie.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Uno de los cuadrados se desprende y viaja por una línea punteada verde agua hasta otro terreno. Caja destacada: "COMPENSACIÓN (800) FORESTAL".
+LOCUCIÓN: Y muchas veces esa reforestación se hace en otro lugar: eso es la compensación forestal.
+
+----------------------------------------------------------------------
+19–27 s
+VISUAL: Mapa 3D de la Región Metropolitana (geometría real de Natural Earth, como en la plantilla). Se encienden dos marcadores: "FUNDO LONQUÉN · Calera de Tango" y "FUNDO CHACABUCO · Colina". Tarjetas: "60 ha" + "60 ha", y luego el contador "120 ha". Después aparecen tres rótulos con hojas 3D: "QUILLAY", "ESPINO", "HUINGÁN".
+LOCUCIÓN: En sus fundos de Lonquén y Chacabuco, en la Región Metropolitana, ORBE suma ciento veinte hectáreas para compensación, con especies nativas como quillay, espino y huingán.
+
+----------------------------------------------------------------------
+27–33 s
+VISUAL: Primer plano de una hilera de plantines con protección individual y tutor. Se dibuja una línea de riego por goteo en verde agua y caen gotas. Rótulo HUD: "SEGUIMIENTO · AÑOS".
+LOCUCIÓN: No basta con plantar: hay riego, protección de cada planta y años de seguimiento.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: La cámara sube sobre el fundo ya verde, el terreno se curva y forma el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE ejecutamos la compensación forestal de tu proyecto, en fundos propios o de terceros.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: Ley 20.283 y DL 701 · CONAF · orbeconsultores.com/fundos-forestacion"
+
+ENLACES DE FUENTE:
+- Fundos de ORBE: https://www.orbeconsultores.com/fundos-forestacion
+- CONAF, planes de manejo de bosque nativo (ChileAtiende): https://www.chileatiende.gob.cl/fichas/83637-solicitar-planes-de-manejo-de-bosque-nativo
+- Ley 20.283 (BCN): https://www.bcn.cl/leychile/navegar?idLey=20283
+
+DATOS VERIFICADOS:
+- Antes de cortar bosque nativo se presenta a CONAF un plan de manejo. Para obras civiles existe el plan de manejo de corta y reforestación (ChileAtiende y CONAF).
+- La corta de bosque nativo (salvo las cortas intermedias) obliga a reforestar o regenerar una superficie igual, a lo menos, a la cortada (norma forestal, texto en FAOLEX). Confirmar en BCN el artículo exacto (DL 701 o Ley 20.283) antes de citarlo en pantalla.
+- La reforestación de una superficie equivalente puede hacerse en otro lugar, según el plan de manejo (oficio de CONAF de 2025).
+- Fundo Lonquén (Calera de Tango): 60 ha; quillay, espino, huingán y litre; riego tecnificado, protecciones individuales y tutores; mantención habitualmente de 5 años (sitio de ORBE).
+- Fundo Chacabuco (Colina): 60 ha; algarrobo, guayacán, quillay, huingán y espino; proyecto en desarrollo (sitio de ORBE).
+- ORBE ejecuta compensación forestal en fundos propios o de terceros (sitio de ORBE).
+
+CUIDADOS EDITORIALES:
+- Chacabuco figura en el sitio como "proyecto forestal en desarrollo". La locución dice "suma 120 hectáreas para compensación" (superficie destinada), no "120 hectáreas plantadas". No cambiar a "plantadas" ni "reforestadas".
+- "Años de seguimiento": el sitio dice "habitualmente cinco años" para Lonquén y "seguimiento permanente" para Chacabuco. Por eso no se da una cifra.
+
+ILUSTRATIVO (avisar al entregar):
+- El árbol, los plantines y los cuadrados de superficie son esquemáticos.
+- Los marcadores del mapa usan las coordenadas publicadas por ORBE (Lonquén -33.640083, -70.807361; Chacabuco -33.024666, -70.679748), pero el terreno de los fundos no está modelado.
+
+OPCIONAL:
+- Si ORBE tiene fotos o video real de los fundos (plantaciones, riego), podrían ir como un inserto breve en el tramo de 27–33 s, con capa verde profundo al 55–70 % según el manual. Pedírselas a Marketing.
+
+PENDIENTE:
+- Confirmar el dominio del cierre (.com o .cl).
+- Confirmar con ORBE que se puede publicar la superficie total (120 ha) y las especies.

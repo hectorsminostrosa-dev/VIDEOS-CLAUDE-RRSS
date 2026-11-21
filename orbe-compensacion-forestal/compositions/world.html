@@ -1,0 +1,564 @@
+<template>
+  <style>
+    @font-face { font-family: "GothamX"; src: local("Gotham Light"), local("Gotham-Light"); font-weight: 300; }
+    @font-face { font-family: "GothamX"; src: local("Gotham Medium"), local("Gotham-Medium"); font-weight: 500; }
+    @font-face { font-family: "GothamX"; src: local("Gotham Bold"), local("Gotham-Bold"), local("Gotham Black"); font-weight: 800; }
+    @font-face { font-family: "BahnC"; src: local("Bahnschrift SemiBold Condensed"), local("Bahnschrift"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f4f5f0; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .vw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; visibility: hidden; }
+    .vw video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }
+    .vg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15, 61, 46, 0.78) 0%, rgba(15, 61, 46, 0.25) 26%, rgba(15, 61, 46, 0.08) 45%, rgba(15, 61, 46, 0.2) 62%, rgba(15, 61, 46, 0.6) 100%); }
+    #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    .ov { position: absolute; opacity: 0; font-family: "GothamX", "Montserrat", sans-serif; }
+    .banda { left: 0; width: 1010px; top: 336px; background: #00927a; color: #ffffff; border-radius: 0 64px 64px 0; padding: 30px 70px 34px 56px; font-size: 60px; line-height: 70px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .banda b { font-weight: 800; }
+    .banda span { font-weight: 300; }
+    #gancho b { font-size: 76px; line-height: 84px; }
+    #gancho span { opacity: 0; }
+    #rot { left: 48px; right: 48px; top: 196px; font-family: "BahnC", sans-serif; font-weight: 600; font-size: 30px; line-height: 38px; color: #58595b; text-shadow: 0 0 6px rgba(244, 245, 240, 0.95), 0 0 14px rgba(244, 245, 240, 0.8); }
+    #rot div { opacity: 0; }
+    #caja { left: 60px; right: 60px; top: 336px; background: #00927a; color: #ffffff; border-radius: 40px; padding: 30px 40px 34px; text-align: center; font-size: 50px; line-height: 62px; text-transform: uppercase; letter-spacing: 0.02em; }
+    #caja span { font-weight: 300; display: block; }
+    #caja b { font-weight: 800; color: #edef8e; display: block; font-size: 70px; line-height: 80px; opacity: 0; }
+    .tag { left: 48px; top: 318px; background: rgba(15, 61, 46, 0.82); border: 2px solid #7fcdb2; border-radius: 999px; padding: 12px 30px 10px; color: #ffffff; font-family: "BahnC", sans-serif; font-weight: 600; font-size: 34px; line-height: 40px; letter-spacing: 0.04em; }
+    .tag b { font-family: "GothamX", sans-serif; font-weight: 800; color: #edef8e; font-size: 30px; }
+    .esp { left: 48px; width: 520px; height: 128px; background: #ffffff; border-radius: 28px; box-shadow: 0 12px 30px rgba(15, 61, 46, 0.35); display: flex; align-items: center; gap: 26px; padding: 0 30px; }
+    .esp svg { width: 92px; height: 92px; flex: none; }
+    .esp div { color: #0f3d2e; font-weight: 800; font-size: 50px; letter-spacing: 0.03em; }
+    #e1 { top: 440px; }
+    #e2 { top: 590px; }
+    #e3 { top: 740px; }
+    #hud { left: 0; right: 0; top: 520px; text-align: center; }
+    #hud div { display: inline-block; border: 3px solid #00927a; border-radius: 12px; padding: 12px 30px 8px; background: rgba(244, 245, 240, 0.92); color: #00927a; font-weight: 800; font-size: 44px; line-height: 52px; letter-spacing: 0.08em; }
+    #marca-c { right: 44px; top: 56px; width: 200px; }
+    #marca-b { right: 40px; top: 44px; width: 212px; }
+    #logo-fin { left: 240px; top: 690px; width: 600px; }
+    #pildora { left: 0; right: 0; top: 1040px; text-align: center; }
+    #pil-in { display: inline-block; background: #edef8e; color: #0f3d2e; border-radius: 999px; padding: 22px 56px; font-weight: 800; font-size: 44px; line-height: 50px; letter-spacing: 0.04em; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    #cursor { left: 880px; top: 1100px; width: 60px; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="45" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="vw1" class="vw" data-layout-ignore><video id="v1" class="clip" src="assets/video/lonquen.mp4" data-start="27" data-duration="5" data-track-index="8" muted playsinline></video><div class="vg"></div></div>
+    <div id="vw2" class="vw" data-layout-ignore><video id="v2" class="clip" src="assets/video/chacabuco.mp4" data-start="35.9" data-duration="4.2" data-track-index="9" muted playsinline></video><div class="vg"></div></div>
+    <div id="flash" data-layout-ignore></div>
+    <img id="marca-c" class="ov" src="assets/img/logo-orbe-color.png" alt="ORBE" data-layout-ignore />
+    <img id="marca-b" class="ov" src="assets/img/logo-orbe-blanco.png" alt="ORBE" data-layout-ignore />
+    <div id="gancho" class="ov banda" data-layout-ignore><b>Una hectárea<br />se corta</b><br /><span id="gancho-2">…otra debe crecer</span></div>
+    <div id="rot" class="ov" data-layout-ignore><div id="fuente">Fuente: CONAF · Ley 20.283 y DL 701<br />orbeconsultores.com/fundos-forestacion</div><div id="nota">Árboles, plantines y superficies esquemáticos</div></div>
+    <div id="caja" class="ov" data-layout-ignore><span>Compensación</span><b id="caja-2">forestal</b></div>
+    <div id="tag1" class="ov tag" data-layout-ignore><b>FUNDO LONQUÉN</b> · Calera de Tango</div>
+    <div id="tag2" class="ov tag" data-layout-ignore><b>FUNDO CHACABUCO</b> · Colina</div>
+    <div id="e1" class="ov esp" data-layout-ignore>
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e3f2ea" /><path d="M24 74 C22 48 40 26 74 22 C80 46 66 72 30 78 Z" fill="#00927a" /><path d="M28 74 Q50 50 72 26" stroke="#7fcdb2" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M36 60 l6 4 M44 50 l7 4 M52 41 l7 3 M60 33 l6 3" stroke="#7fcdb2" stroke-width="2.4" stroke-linecap="round" /></svg>
+      <div>QUILLAY</div>
+    </div>
+    <div id="e2" class="ov esp" data-layout-ignore>
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e3f2ea" /><path d="M20 78 Q48 52 80 24" stroke="#58595b" stroke-width="3.4" fill="none" stroke-linecap="round" /><path d="M36 64 l-8 -4 M58 44 l10 2" stroke="#58595b" stroke-width="2.6" stroke-linecap="round" /><g fill="#00927a"><ellipse cx="34" cy="56" rx="4.2" ry="2.6" transform="rotate(-40 34 56)" /><ellipse cx="42" cy="68" rx="4.2" ry="2.6" transform="rotate(-40 42 68)" /><ellipse cx="44" cy="46" rx="4.2" ry="2.6" transform="rotate(-40 44 46)" /><ellipse cx="52" cy="58" rx="4.2" ry="2.6" transform="rotate(-40 52 58)" /><ellipse cx="54" cy="37" rx="4.2" ry="2.6" transform="rotate(-40 54 37)" /><ellipse cx="62" cy="49" rx="4.2" ry="2.6" transform="rotate(-40 62 49)" /><ellipse cx="64" cy="29" rx="4.2" ry="2.6" transform="rotate(-40 64 29)" /><ellipse cx="72" cy="40" rx="4.2" ry="2.6" transform="rotate(-40 72 40)" /></g><circle cx="76" cy="62" r="7" fill="#edef8e" /></svg>
+      <div>ESPINO</div>
+    </div>
+    <div id="e3" class="ov esp" data-layout-ignore>
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e3f2ea" /><path d="M30 80 C30 56 46 32 74 18 C70 46 56 70 30 80 Z" fill="#2ec4a5" /><path d="M32 78 Q52 52 72 22" stroke="#e3f2ea" stroke-width="2.6" fill="none" stroke-linecap="round" /><path d="M24 70 C26 58 32 50 42 46 C40 58 34 66 24 70 Z" fill="#00927a" /></svg>
+      <div>HUINGÁN</div>
+    </div>
+    <div id="hud" class="ov" data-layout-ignore><div>SEGUIMIENTO · AÑOS</div></div>
+    <img id="logo-fin" class="ov" src="assets/img/logo-orbe-blanco.png" alt="ORBE Ambiental &amp; Legal" data-layout-ignore />
+    <div id="pildora" class="ov" data-layout-ignore><div id="pil-in">ORBECONSULTORES.COM</div></div>
+    <svg id="cursor" class="ov" viewBox="0 0 24 32" data-layout-ignore><path d="M2 2 L2 26 L8 20 L12 30 L16 28 L12 18 L20 18 Z" fill="#ffffff" stroke="#0f3d2e" stroke-width="1.6" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    (function () {
+      const TOTAL = 45;
+      // Paleta del sistema de diseño de ORBE
+      const VERDE = "#00927a", PROF = "#0f3d2e", GLOBO = "#00a190", AGUA = "#2ec4a5", MENTA = "#7fcdb2", LIMA = "#edef8e", GRAF = "#58595b", CREMA = "#f4f5f0";
+      const FRONT = "#e6fff4";
+      const W = 1080, H = 1920, C30 = Math.cos(Math.PI / 6);
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const io = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+      const eOut = (x) => 1 - Math.pow(1 - x, 3);
+      const mix = (a, b, x) => a + (b - a) * x;
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+      const el = (id) => document.getElementById(id);
+      const mk = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+      const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+      const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+      const mixc = (a, b, x) => [mix(a[0], b[0], x), mix(a[1], b[1], x), mix(a[2], b[2], x)];
+      const WARM = hex("#fffaf0"), COOL = hex("#1c2a2a");
+      const tones = (h) => { const c = hex(h); return { top: rgb(mixc(c, WARM, 0.22)), left: rgb(c), right: rgb(mixc(c, COOL, 0.24)) }; };
+
+      const out = el("w-canvas"), o = out.getContext("2d");
+      const S = mk(W, H), s = S.getContext("2d");   // escenas sobre crema (maqueta)
+      const P = mk(W, H), p = P.getContext("2d");   // escenas oscuras (mapa, globo)
+
+      /* ---------- cámara isométrica: cada escena tiene su propio recorrido ---------- */
+      // [t, tx, ty, tz, k (px por unidad), cy]
+      const CAMS = {
+        c1: [[0, 8, 4.5, 0, 74, 1080], [5.0, 8, 4.5, 0, 78, 1080], [6.3, 8, 4.5, 0.9, 80, 1000], [9.9, 8, 4.5, 0.9, 82, 1000], [11.0, 8, 4.5, 0, 54, 1000], [13.6, 8, 4.5, 0, 56, 1000],
+          [15.3, 16.25, -3.75, 0, 29, 960], [17.4, 16.25, -3.75, 0, 30, 960], [19.0, 23, -7.5, 0, 56, 1000], [20.8, 23, -7.5, 0, 60, 1000]],
+        c2: [[31.3, 5, 2.2, 0.3, 90, 1010], [36.0, 5, 2.2, 0.3, 100, 990]],
+      };
+      function camAt(L, t) {
+        let i = 0; while (i < L.length - 2 && t > L[i + 1][0]) i++;
+        const a = L[i], b = L[i + 1], pa = L[Math.max(0, i - 1)], nb = L[Math.min(L.length - 1, i + 2)];
+        const u = clamp((t - a[0]) / (b[0] - a[0])), h = b[0] - a[0];
+        const r = [];
+        for (let j = 1; j < 6; j++) {
+          const m0 = 0.5 * ((b[j] - a[j]) / h + (a[j] - pa[j]) / Math.max(1e-3, a[0] - pa[0] || h)) * h * 0.6;
+          const m1 = 0.5 * ((nb[j] - b[j]) / Math.max(1e-3, nb[0] - b[0] || h) + (b[j] - a[j]) / h) * h * 0.6;
+          const u2 = u * u, u3 = u2 * u;
+          r.push((2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * m1);
+        }
+        return { tx: r[0], ty: r[1], tz: r[2], k: r[3], cy: r[4] };
+      }
+      let cam = camAt(CAMS.c1, 0);
+      const pr = (x, y, z) => [W / 2 + ((x - y) - (cam.tx - cam.ty)) * C30 * cam.k, cam.cy + (((x + y) - (cam.tx + cam.ty)) * 0.5 - (z - cam.tz)) * cam.k];
+
+      function poly(c, pts, fill) { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fillStyle = fill; c.fill(); }
+      function box(c, x, y, z, w, d, h, col, tn) {
+        const T = tn || tones(col);
+        poly(c, [pr(x, y + d, z), pr(x + w, y + d, z), pr(x + w, y + d, z + h), pr(x, y + d, z + h)], T.left);
+        poly(c, [pr(x + w, y, z), pr(x + w, y + d, z), pr(x + w, y + d, z + h), pr(x + w, y, z + h)], T.right);
+        poly(c, [pr(x, y, z + h), pr(x + w, y, z + h), pr(x + w, y + d, z + h), pr(x, y + d, z + h)], T.top);
+      }
+      const rect = (x0, y0, x1, y1, z) => [pr(x0, y0, z), pr(x1, y0, z), pr(x1, y1, z), pr(x0, y1, z)];
+      function onPlane(c, x, y, z, fn) {
+        const a = pr(x, y, z), b = pr(x + 1, y, z), d = pr(x, y + 1, z);
+        c.save(); c.transform(b[0] - a[0], b[1] - a[1], d[0] - a[0], d[1] - a[1], a[0], a[1]); fn(c); c.restore();
+      }
+      const isoEllipse = (c, x, y, z, r, a0 = 0, a1 = Math.PI * 2) => { const q = pr(x, y, z); c.beginPath(); c.ellipse(q[0], q[1], r * cam.k * 1.2247, r * cam.k * 0.7071, 0, a0, a1); };
+      function shadowUnder(c, cx, cy, z, R, a = 0.2) {
+        const sh = pr(cx, cy, z), g = c.createRadialGradient(sh[0], sh[1], 2, sh[0], sh[1], R * cam.k);
+        g.addColorStop(0, `rgba(15,61,46,${a})`); g.addColorStop(1, "rgba(15,61,46,0)");
+        c.save(); c.translate(sh[0], sh[1]); c.scale(1, 0.5); c.translate(-sh[0], -sh[1]); c.fillStyle = g; c.fillRect(sh[0] - R * cam.k, sh[1] - R * cam.k, 2 * R * cam.k, 2 * R * cam.k); c.restore();
+      }
+      function creamBg(c) {
+        c.fillStyle = CREMA; c.fillRect(0, 0, W, H);
+        c.fillStyle = "rgba(15,61,46,0.10)";
+        for (let i = -30; i < 50; i++) for (let j = -30; j < 30; j++) { const q = pr(i, j, -2); if (q[0] > -10 && q[0] < W + 10 && q[1] > -10 && q[1] < H + 10) c.fillRect(q[0] - 1.5, q[1] - 1.5, 3, 3); }
+      }
+
+      /* ---------- terreno (maqueta, ilustrativo) ---------- */
+      const SOIL = tones("#8c6a4a"), DEEP = tones("#6f5a48"), GROUND = tones("#cfc39a");
+      function board(c, x0, y0, bx, by, base = -1.6) {
+        shadowUnder(c, x0 + bx / 2 + 1, y0 + by / 2 + 1, base - 0.5, Math.max(bx, by) * 0.95);
+        poly(c, [pr(x0, y0 + by, 0), pr(x0 + bx, y0 + by, 0), pr(x0 + bx, y0 + by, base), pr(x0, y0 + by, base)], SOIL.left);
+        poly(c, [pr(x0, y0 + by, base * 0.55), pr(x0 + bx, y0 + by, base * 0.55), pr(x0 + bx, y0 + by, base), pr(x0, y0 + by, base)], DEEP.left);
+        poly(c, [pr(x0 + bx, y0, 0), pr(x0 + bx, y0 + by, 0), pr(x0 + bx, y0 + by, base), pr(x0 + bx, y0, base)], SOIL.right);
+        poly(c, [pr(x0 + bx, y0, base * 0.55), pr(x0 + bx, y0 + by, base * 0.55), pr(x0 + bx, y0 + by, base), pr(x0 + bx, y0, base)], DEEP.right);
+        poly(c, rect(x0, y0, x0 + bx, y0 + by, 0), GROUND.top);
+        c.strokeStyle = "rgba(140,106,74,0.12)"; c.lineWidth = 1;
+        for (let i = 1; i < bx; i++) { const a = pr(x0 + i, y0, 0), b = pr(x0 + i, y0 + by, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      }
+      // árbol nativo esquemático: copa redondeada de colores apagados; g = cuánto se apaga (0 a 1)
+      const LEAF = [hex("#5e8f6e"), hex("#3f6b51"), hex("#8bb79a")], ASH = [hex("#a6a49c"), hex("#86847d"), hex("#c4c2ba")];
+      function tree(c, x, y, sc, g = 0) {
+        if (sc <= 0.005) return;
+        const k = cam.k;
+        shadowUnder(c, x + 0.25 * sc, y + 0.25 * sc, 0, 1.5 * sc, 0.2);
+        box(c, x - 0.08 * sc, y - 0.08 * sc, 0, 0.16 * sc, 0.16 * sc, 1.35 * sc, "#8a6d52");
+        const cols = LEAF.map((cl, i) => rgb(mixc(cl, ASH[i], g)));
+        [[-0.5, 0.35, 1.7, 0.66], [0.5, 0.4, 1.65, 0.68], [0.05, -0.35, 2.35, 0.62], [0, 0.05, 2.05, 0.9]].forEach(([dx, dy, dz, rr]) => {
+          const q = pr(x + dx * sc, y + dy * sc, dz * sc), R = rr * sc * k;
+          c.save(); c.beginPath(); c.arc(q[0], q[1], R, 0, Math.PI * 2); c.fillStyle = cols[0]; c.fill(); c.clip();
+          c.fillStyle = cols[1]; c.beginPath(); c.arc(q[0] + R * 0.55, q[1] + R * 0.35, R * 0.95, 0, Math.PI * 2); c.fill();
+          c.fillStyle = cols[2]; c.beginPath(); c.arc(q[0] - R * 0.32, q[1] - R * 0.36, R * 0.5, 0, Math.PI * 2); c.fill(); c.restore();
+        });
+      }
+      function stump(c, x, y, a) {
+        if (a <= 0) return;
+        c.save(); c.globalAlpha *= a;
+        box(c, x - 0.15, y - 0.15, 0, 0.3, 0.3, 0.22, "#8a6d52");
+        c.fillStyle = "#d9c3a0"; isoEllipse(c, x, y, 0.225, 0.11); c.fill();
+        c.restore();
+      }
+      // plantín: tallo con hojas; u = crecimiento (0 a 1)
+      function sapling(c, x, y, u) {
+        if (u <= 0) return;
+        const h = 0.85 * u, b = pr(x, y, 0), tp = pr(x, y, h), k = cam.k;
+        shadowUnder(c, x + 0.08, y + 0.08, 0, 0.3 * u + 0.05, 0.16);
+        c.strokeStyle = "#7a6248"; c.lineWidth = Math.max(1.5, 0.05 * k); c.lineCap = "round"; c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(tp[0], tp[1]); c.stroke();
+        [[-0.14, -0.05, 0.75], [0.15, -0.12, 0.85], [0, -0.22, 1.0], [-0.08, -0.33, 0.9]].forEach(([dx, dz, f], i) => {
+          const q = pr(x + dx * u, y, h + dz * u + 0.1 * u), R = 0.13 * u * f * k;
+          c.fillStyle = i % 2 ? "#3f8a6c" : "#5fa98a"; c.beginPath(); c.ellipse(q[0], q[1], R * 1.25, R * 0.8, dx > 0 ? -0.5 : 0.5, 0, Math.PI * 2); c.fill();
+        });
+      }
+
+      /* ---------- escena 1: corta, plan de manejo, superficies y compensación ---------- */
+      const T1 = [5, 6.5], T2 = [11, 2.5];              // árbol cortado y árbol que crece
+      const SQ = 2;                                       // medio lado de cada superficie
+      const DEST = [23, -7.5];                            // centro de la superficie en el otro predio
+      const B2 = [19, -11.5, 8, 8];                       // otro predio
+      const growAt = (t) => io(prog(t, 2.25, 5.0));
+      function plan(c, t) {
+        const a = prog(t, 5.5, 6.0) * (1 - prog(t, 9.95, 10.4));
+        if (a <= 0) return;
+        const z = 0.9 + 1.6 * (1 - eOut(prog(t, 5.5, 6.3))) + 1.2 * io(prog(t, 9.95, 10.4)) + 0.05 * Math.sin(t * 1.6);
+        const x0 = 6.7, y0 = 2.8, w = 2.6, d = 3.4;
+        c.save(); c.globalAlpha = a;
+        shadowUnder(c, x0 + w / 2 + 0.3, y0 + d / 2 + 0.3, 0, 2.6, 0.22 * a);
+        box(c, x0 + 0.06, y0 + 0.06, z - 0.12, w, d, 0.12, "#fbfbf7");
+        box(c, x0, y0, z, w, d, 0.05, "#ffffff");
+        onPlane(c, x0, y0, z + 0.055, (q) => {
+          q.fillStyle = VERDE; q.fillRect(0, 0, w, 0.55);
+          q.save(); q.translate(w / 2, 0.29); q.scale(0.01, 0.01); q.fillStyle = "#ffffff"; q.font = "800 25px GothamX"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("PLAN DE MANEJO", 0, 2); q.restore();
+          q.fillStyle = "rgba(88,89,91,0.35)";
+          [0.9, 1.15, 1.4, 1.65].forEach((v, i) => q.fillRect(0.3, v, i % 2 ? 1.5 : 2.0, 0.08));
+          // mapa del predio en la portada
+          q.strokeStyle = "rgba(0,146,122,0.6)"; q.lineWidth = 0.04; q.strokeRect(0.3, 2.0, 0.9, 0.9); q.fillStyle = "rgba(0,146,122,0.25)"; q.fillRect(1.4, 2.0, 0.9, 0.9);
+          // timbre de aprobación
+          const ts = 8.85;
+          if (t >= ts) {
+            const sq = 1 + 0.25 * (1 - eOut(prog(t, ts, ts + 0.22)));
+            q.save(); q.translate(w / 2, 2.55); q.rotate(-0.12); q.scale(sq, sq);
+            q.fillStyle = "rgba(237,239,142,0.92)"; q.beginPath(); q.roundRect(-1.12, -0.42, 2.24, 0.84, 0.1); q.fill();
+            q.strokeStyle = PROF; q.lineWidth = 0.06; q.stroke();
+            q.scale(0.01, 0.01); q.fillStyle = PROF; q.textAlign = "center"; q.textBaseline = "middle";
+            q.font = "800 30px GothamX"; q.fillText("APROBADO", 0, -12); q.font = "800 26px GothamX"; q.fillText("· CONAF ·", 0, 20);
+            q.restore();
+          }
+        });
+        c.restore();
+      }
+      function square(c, cx, cy, z, sc, fill, stroke, a) {
+        if (a <= 0 || sc <= 0) return;
+        const h = SQ * sc;
+        c.save(); c.globalAlpha *= a;
+        if (z > 0.02) { c.globalAlpha *= 0.6; poly(c, rect(cx - h, cy - h, cx + h, cy + h, 0.01), "rgba(15,61,46,0.18)"); c.globalAlpha /= 0.6; }
+        const pts = rect(cx - h, cy - h, cx + h, cy + h, z + 0.012);
+        poly(c, pts, fill);
+        c.strokeStyle = stroke; c.lineWidth = Math.max(2.5, cam.k * 0.06); c.lineJoin = "round";
+        c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.stroke();
+        c.restore();
+      }
+      function planeLabel(c, x, y, lines, col, a, size = 40) {
+        if (a <= 0) return;
+        onPlane(c, x, y, 0.015, (q) => {
+          q.globalAlpha *= a; q.scale(0.01, 0.01); q.fillStyle = col; q.textBaseline = "top";
+          lines.forEach((l, i) => { q.font = `800 ${size}px GothamX`; q.fillText(l, 0, i * size * 1.12); });
+        });
+      }
+      function arcRoute(c, a, b, u, a2) {
+        if (u <= 0 || a2 <= 0) return;
+        c.save(); c.globalAlpha = a2; c.strokeStyle = AGUA; c.lineWidth = Math.max(4, cam.k * 0.1); c.lineCap = "round"; c.setLineDash([Math.max(10, cam.k * 0.3), Math.max(9, cam.k * 0.26)]);
+        c.beginPath();
+        for (let i = 0; i <= 60; i++) { const v = (i / 60) * u, q = pr(mix(a[0], b[0], v), mix(a[1], b[1], v), 0.02 + 2.2 * Math.sin(Math.PI * v)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
+        c.stroke(); c.setLineDash([]);
+        c.restore();
+      }
+      function scene1(c, t) {
+        creamBg(c);
+        // luz suave de mañana
+        const g0 = c.createRadialGradient(880, 140, 40, 880, 140, 1150); g0.addColorStop(0, "rgba(255,214,150,0.32)"); g0.addColorStop(1, "rgba(255,214,150,0)"); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+        board(c, 0, 0, 16, 9);
+        const b2a = io(prog(t, 13.8, 14.7));
+        if (b2a > 0) { c.save(); c.globalAlpha = b2a; const lift = (1 - b2a) * -1.2; c.translate(0, -lift * cam.k); board(c, B2[0], B2[1], B2[2], B2[3]); c.restore();
+          planeLabel(c, B2[0] + 0.4, B2[1] + B2[3] - 1.3, ["OTRO PREDIO"], GRAF, b2a * (1 - prog(t, 17.6, 18.2)), 46); }
+        // superficies (desde "reforestar")
+        const sA = io(prog(t, 10.5, 11.1)), sB = io(prog(t, 10.7, 11.3));
+        square(c, T1[0], T1[1], 0, mix(0.6, 1, sA), "rgba(88,89,91,0.22)", GRAF, sA);
+        planeLabel(c, T1[0] - SQ + 0.3, T1[1] + SQ - 1.25, ["SUPERFICIE", "CORTADA"], GRAF, prog(t, 10.9, 11.3) * (1 - prog(t, 13.4, 13.9)));
+        // la superficie a reforestar se eleva y viaja al otro predio
+        const tv = io(prog(t, 15.85, 17.35)), cx = mix(T2[0], DEST[0], tv), cy = mix(T2[1], DEST[1], tv), zz = 2.2 * Math.sin(Math.PI * tv) * (t < 17.35 ? 1 : 0);
+        if (t < 15.85) planeLabel(c, T2[0] - SQ + 0.3, T2[1] + SQ - 1.25, ["SUPERFICIE", "A REFORESTAR"], VERDE, prog(t, 11.1, 11.5) * (1 - prog(t, 13.4, 13.9)));
+        arcRoute(c, T2, DEST, io(prog(t, 15.3, 16.4)), 1 - prog(t, 17.6, 18.3));
+        // árboles
+        const g = io(prog(t, 1.2, 2.1)), gone = io(prog(t, 2.0, 2.9));
+        stump(c, T1[0], T1[1], prog(t, 1.9, 2.5));
+        if (gone < 1) { c.save(); c.globalAlpha = 1 - gone; tree(c, T1[0], T1[1], 1.3 * (1 - 0.08 * gone), g); c.restore(); }
+        square(c, cx, cy, zz, mix(0.6, 1, sB), "rgba(0,146,122,0.26)", VERDE, sB);
+        const ga = 1 - prog(t, 9.9, 10.4);
+        if (ga > 0) { c.save(); c.globalAlpha = ga; const u = growAt(t); if (u < 0.3) sapling(c, T2[0], T2[1], u / 0.3); else tree(c, T2[0], T2[1], mix(0.35, 1.3, (u - 0.3) / 0.7)); c.restore(); }
+        // plantines en el otro predio
+        const PL = [[-1.2, -1.2], [0, -1.2], [1.2, -1.2], [-1.2, 0], [0, 0], [1.2, 0], [-1.2, 1.2], [0, 1.2], [1.2, 1.2]];
+        if (t > 17.4) PL.slice().sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([dx, dy], i) => sapling(c, DEST[0] + dx, DEST[1] + dy, eOut(prog(t, 17.5 + i * 0.12, 18.3 + i * 0.12)) * 1.15));
+        plan(c, t);
+        // signo ≤ entre las superficies (al menos igual)
+        const ls = prog(t, 11.9, 12.1) * (1 - prog(t, 13.4, 13.9));
+        if (ls > 0) {
+          const q = pr((T1[0] + T2[0]) / 2, (T1[1] + T2[1]) / 2, 0.6), sc = 1 + 0.3 * (1 - eOut(prog(t, 11.9, 12.2)));
+          c.save(); c.globalAlpha = ls; c.translate(q[0], q[1]); c.scale(sc, sc);
+          c.shadowColor = "rgba(15,61,46,0.3)"; c.shadowBlur = 18; c.shadowOffsetY = 6;
+          c.fillStyle = LIMA; c.beginPath(); c.arc(0, 0, 56, 0, Math.PI * 2); c.fill(); c.shadowColor = "transparent";
+          c.strokeStyle = PROF; c.lineWidth = 4; c.stroke();
+          c.fillStyle = PROF; c.font = "800 70px GothamX"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("≤", 0, 4);
+          c.restore();
+        }
+      }
+
+      /* ---------- escena 2: mapa real de la Región Metropolitana ---------- */
+      const LONQ = [-13.69, -21.02], CHAC = [-1.83, 47.03], STGO = [0.87, 1.35]; // km desde Santiago (coordenadas publicadas por ORBE)
+      function mapScene(c, t) {
+        darkBg(c);
+        const ms = 4.6 * (1 + 0.05 * io(prog(t, 20.2, 27.2))), mp = (q) => [540 + (q[0] + 8) * ms, 770 - (q[1] + 19) * ms];
+        const shape = (rings) => { c.beginPath(); rings.forEach((r) => r.forEach((q, i) => { const s2 = mp(q); i ? c.lineTo(s2[0], s2[1]) : c.moveTo(s2[0], s2[1]); })); };
+        // grilla tenue
+        c.strokeStyle = "rgba(127,205,178,0.07)"; c.lineWidth = 1;
+        for (let x = 0; x <= W; x += 60) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+        for (let y = 0; y <= H; y += 60) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+        for (const k in window.RM) { if (k.startsWith("Región Metro")) continue; shape(window.RM[k]); c.fillStyle = "#0a2a20"; c.fill(); c.strokeStyle = "rgba(127,205,178,0.28)"; c.lineWidth = 1.5; c.stroke(); }
+        const rmR = window.RM["Región Metropolitana de Santiago"];
+        c.save(); c.translate(0, 14); shape(rmR); c.fillStyle = "#06231a"; c.fill(); c.restore();
+        shape(rmR); const gr = c.createLinearGradient(0, 400, 0, 1140); gr.addColorStop(0, "#11604b"); gr.addColorStop(1, "#0c4a3a"); c.fillStyle = gr; c.fill();
+        c.save(); shape(rmR); c.clip(); c.fillStyle = "rgba(127,205,178,0.22)"; for (let x = 0; x < W; x += 14) for (let y = 380; y < 1180; y += 14) c.fillRect(x, y, 2, 2); c.restore();
+        shape(rmR); c.strokeStyle = MENTA; c.lineWidth = 2.6; c.lineJoin = "round"; c.stroke();
+        // nombre de la región
+        const ra = prog(t, 22.9, 23.25);
+        if (ra > 0) { c.save(); c.globalAlpha = ra * 0.85; c.fillStyle = "#cfeee0"; c.font = "800 26px GothamX"; c.textAlign = "center"; c.fillText("REGIÓN METROPOLITANA", 540 - 60, 1180); c.restore(); }
+        // Santiago, como referencia
+        const sp = mp(STGO); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(sp[0], sp[1], 6, 0, Math.PI * 2); c.fill();
+        c.font = "600 28px BahnC"; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("Santiago", sp[0] + 14, sp[1] + 2);
+        // fundos
+        [[LONQ, 21.2, "FUNDO LONQUÉN", "Calera de Tango", -1, 22.35], [CHAC, 21.72, "FUNDO CHACABUCO", "Colina", 1, 22.75]].forEach(([q, at, name, sub, side, hat]) => {
+          const a = prog(t, at, at + 0.3); if (a <= 0) return;
+          const m = mp(q), pop = 1 + 0.5 * (1 - eOut(prog(t, at, at + 0.35)));
+          for (let k = 0; k < 2; k++) { const ph = ((t - at) * 0.6 + k * 0.5) % 1; c.save(); c.globalAlpha = a * (1 - ph) * 0.8; c.strokeStyle = LIMA; c.lineWidth = 3; c.beginPath(); c.arc(m[0], m[1], 16 + ph * 46, 0, Math.PI * 2); c.stroke(); c.restore(); }
+          c.save(); c.globalAlpha = a; c.shadowColor = LIMA; c.shadowBlur = 16;
+          c.fillStyle = LIMA; c.beginPath(); c.arc(m[0], m[1], 14 * pop, 0, Math.PI * 2); c.fill(); c.shadowColor = "transparent";
+          c.strokeStyle = PROF; c.lineWidth = 4; c.stroke();
+          const lx = m[0] + side * 40;
+          c.textAlign = side > 0 ? "left" : "right"; c.textBaseline = "alphabetic";
+          c.shadowColor = "rgba(0,0,0,0.6)"; c.shadowBlur = 10;
+          c.fillStyle = "#ffffff"; c.font = "800 34px GothamX"; c.fillText(name, lx, m[1] - 4);
+          c.fillStyle = MENTA; c.font = "600 30px BahnC"; c.fillText(sub, lx, m[1] + 32);
+          c.shadowColor = "transparent";
+          // 60 ha
+          const h2 = prog(t, hat, hat + 0.3);
+          if (h2 > 0) {
+            c.globalAlpha = a * h2; const bw = 118, bx = side > 0 ? lx : lx - bw, by = m[1] + 50;
+            c.fillStyle = LIMA; c.beginPath(); c.roundRect(bx, by, bw, 50, 25); c.fill();
+            c.fillStyle = PROF; c.textAlign = "center"; c.font = "800 30px GothamX"; c.fillText("60 ha", bx + bw / 2, by + 36);
+          }
+          c.restore();
+        });
+        // total: 120 ha
+        const ca = prog(t, 24.55, 24.9);
+        if (ca > 0) {
+          const n = Math.round(120 * io(prog(t, 24.85, 25.9))), x0 = 330, y0 = 930 + (1 - eOut(ca)) * 16, w = 420, h = 170;
+          c.save(); c.globalAlpha = ca;
+          c.shadowColor = "rgba(0,0,0,0.4)"; c.shadowBlur = 30; c.shadowOffsetY = 10;
+          c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(x0, y0, w, h, 30); c.fill(); c.shadowColor = "transparent";
+          c.fillStyle = PROF; c.font = "800 104px GothamX"; c.textAlign = "right"; c.textBaseline = "alphabetic"; c.fillText(String(n), x0 + 270, y0 + 112);
+          c.fillStyle = VERDE; c.font = "600 54px BahnC"; c.textAlign = "left"; c.fillText("ha", x0 + 286, y0 + 112);
+          c.fillStyle = GRAF; c.font = "800 24px GothamX"; c.textAlign = "center"; c.fillText("PARA COMPENSACIÓN", x0 + w / 2, y0 + 150);
+          c.restore();
+        }
+      }
+
+      /* ---------- escena 3: hilera de plantines con riego, protección y tutor ---------- */
+      const ROW = [1, 3, 5, 7, 9], RY = 2.2;
+      function tube(c, x, y, h, a) {
+        if (h <= 0.01) return;
+        const r = 0.24, k = cam.k, b = pr(x, y, 0), tp = pr(x, y, h), rx = r * k * 1.2247, ry = r * k * 0.7071;
+        c.save(); c.globalAlpha = a;
+        const g = c.createLinearGradient(b[0] - rx, 0, b[0] + rx, 0); g.addColorStop(0, "rgba(255,255,255,0.75)"); g.addColorStop(0.45, "rgba(226,243,234,0.55)"); g.addColorStop(1, "rgba(160,196,182,0.7)");
+        c.fillStyle = g; c.beginPath(); c.moveTo(b[0] - rx, b[1]); c.lineTo(tp[0] - rx, tp[1]); c.ellipse(tp[0], tp[1], rx, ry, 0, Math.PI, 0, true); c.lineTo(b[0] + rx, b[1]); c.ellipse(b[0], b[1], rx, ry, 0, 0, Math.PI); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(255,255,255,0.95)"; c.lineWidth = 2; c.beginPath(); c.ellipse(tp[0], tp[1], rx, ry, 0, 0, Math.PI * 2); c.stroke();
+        c.restore();
+      }
+      function scene3(c, t) {
+        creamBg(c);
+        board(c, 0, 0, 10, 4.4, -1.2);
+        // surco
+        poly(c, rect(0.3, RY - 0.45, 9.7, RY + 0.45, 0.004), "rgba(140,106,74,0.22)");
+        // línea de riego por goteo
+        const hu = io(prog(t, 32.85, 33.55)), hx = mix(0.3, 9.7, hu), hy = RY + 0.36;
+        if (hu > 0) {
+          const a0 = pr(0.3, hy, 0.03), a1 = pr(hx, hy, 0.03);
+          c.save(); c.lineCap = "round"; c.strokeStyle = PROF; c.lineWidth = cam.k * 0.09; c.beginPath(); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.stroke();
+          c.strokeStyle = AGUA; c.lineWidth = cam.k * 0.05; c.shadowColor = AGUA; c.shadowBlur = 10; c.beginPath(); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.stroke(); c.restore();
+        }
+        ROW.forEach((x, i) => {
+          const pu = eOut(prog(t, 31.5 + i * 0.12, 32.2 + i * 0.12)) * (1 + 0.25 * io(prog(t, 35.0, 36.0)));
+          // gotas y suelo húmedo
+          if (hx > x + 0.1) {
+            const w = prog(t, 33.0 + i * 0.1, 33.6 + i * 0.1);
+            c.fillStyle = `rgba(111,90,72,${0.35 * w})`; isoEllipse(c, x, hy - 0.05, 0.006, 0.32 * w); c.fill();
+            for (let d = 0; d < 2; d++) {
+              const ph = ((t - 33.0 - i * 0.1) * 1.3 + d * 0.5) % 1; if (t < 33.0 + i * 0.1) continue;
+              const q = pr(x, hy, 0.4 * (1 - ph)); c.fillStyle = `rgba(46,196,165,${0.9 * (1 - ph * 0.6)})`;
+              c.beginPath(); c.ellipse(q[0], q[1], cam.k * 0.045, cam.k * 0.07, 0, 0, Math.PI * 2); c.fill();
+            }
+          }
+          // tutor
+          const tu = io(prog(t, 33.75 + i * 0.1, 34.2 + i * 0.1));
+          if (tu > 0) box(c, x + 0.3, RY - 0.04, 0, 0.07, 0.07, 1.4 * tu, "#b98b5e");
+          sapling(c, x, RY, pu);
+          tube(c, x, RY, 0.75 * io(prog(t, 33.6 + i * 0.1, 34.1 + i * 0.1)), 1);
+        });
+        // marcas HUD del seguimiento
+        const ha = prog(t, 34.95, 35.3);
+        if (ha > 0) {
+          c.save(); c.globalAlpha = ha; c.strokeStyle = VERDE; c.lineWidth = 4;
+          const L = 46, x0 = 70, x1 = W - 70, yA = 640, yB = 1120;
+          [[x0, yA, 1, 1], [x1, yA, -1, 1], [x0, yB, 1, -1], [x1, yB, -1, -1]].forEach(([x, y, sx, sy]) => { c.beginPath(); c.moveTo(x, y + sy * L); c.lineTo(x, y); c.lineTo(x + sx * L, y); c.stroke(); });
+          c.restore();
+        }
+      }
+
+      /* ---------- fondo oscuro ---------- */
+      function darkBg(c) {
+        const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d3326"); g.addColorStop(1, "#071d16");
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        const v = c.createRadialGradient(W / 2, H * 0.45, 200, W / 2, H * 0.45, 1250); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.35)");
+        c.fillStyle = v; c.fillRect(0, 0, W, H);
+      }
+
+      /* ---------- globo de alambre (eco del logo) ---------- */
+      const GLB = [];
+      { for (let m = 0; m < 8; m++) for (let i = 0; i <= 64; i++) { const la = -Math.PI / 2 + Math.PI * i / 64; GLB.push([la, (m / 8) * Math.PI]); }
+        [-60, -30, 0, 30, 60].forEach((d) => { const la = d * Math.PI / 180, n = Math.round(110 * Math.cos(la)); for (let i = 0; i < n; i++) GLB.push([la, (i / n) * Math.PI * 2]); }); }
+      const GSTART = []; { const r = rng(31); GLB.forEach(() => GSTART.push([r() * W, 300 + r() * 1300, r()])); }
+      function globePts(t, cx, cy, R) {
+        const rot = t * 0.55, tilt = 0.32, res = [];
+        for (const [la, lo] of GLB) {
+          const x = Math.cos(la) * Math.sin(lo + rot), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo + rot);
+          const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+          res.push([cx + x * R, cy - y2 * R, z2]);
+        }
+        return res;
+      }
+      function finale(c, t) {
+        darkBg(c);
+        const sh = io(prog(t, 41.85, 42.55));
+        const R = mix(270, 300, io(prog(t, 40.6, 41.85))) * (1 - sh * 0.76), cy = mix(820, 846, sh), cx = mix(540, 369, sh);
+        const g = globePts(t, cx, cy, R), gs = clamp(R * 0.018, 2, 5.5), fadeG = 1 - io(prog(t, 42.25, 42.75));
+        if (fadeG <= 0) return;
+        for (let i = 0; i < g.length; i++) {
+          const st = GSTART[i], d = io(clamp((t - 39.65 - st[2] * 0.5) / 0.9));
+          const x = mix(st[0], g[i][0], d), y = mix(st[1], g[i][1], d);
+          c.globalAlpha = fadeG * (g[i][2] > 0 || d < 1 ? 1 : 0.28) * (0.4 + 0.6 * d);
+          c.fillStyle = g[i][2] > 0 ? rgb(mixc(hex(GLOBO), hex("#e2f3dc"), g[i][2] * 0.6)) : d < 1 ? MENTA : GLOBO;
+          c.fillRect(x - gs / 2, y - gs / 2, gs, gs);
+        }
+        c.globalAlpha = 1;
+      }
+
+      /* ---------- mapa topográfico del cierre ---------- */
+      const NG = 256, NV = new Float32Array(NG * NG);
+      { const r = rng(77); for (let i = 0; i < NV.length; i++) NV[i] = r(); }
+      function vnoise(x, y) {
+        const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+        const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+        const g = (a, b) => NV[((a & 255) + (b & 255) * NG)];
+        return mix(mix(g(xi, yi), g(xi + 1, yi), sx), mix(g(xi, yi + 1), g(xi + 1, yi + 1), sx), sy);
+      }
+      const TCELL = 9, TCX = Math.ceil(W / TCELL) + 1, TCY = Math.ceil(H / TCELL) + 1, TF = new Float32Array(TCX * TCY);
+      function topo(c, t, alpha) {
+        for (let j = 0; j < TCY; j++) for (let i = 0; i < TCX; i++) {
+          const x = i * TCELL / 260, y = j * TCELL / 260;
+          const wx = x + 0.18 * Math.sin(y * 1.7 + t * 0.55), wy = y + 0.18 * Math.cos(x * 1.5 + t * 0.45);
+          TF[i + j * TCX] = vnoise(wx + t * 0.035, wy) * 0.65 + vnoise(wx * 2.1 - t * 0.03, wy * 2.1 + t * 0.025) * 0.35;
+        }
+        c.save(); c.globalAlpha = alpha; c.lineJoin = "round";
+        for (let L = 0; L < 22; L++) {
+          const lv = 0.16 + L * 0.033, major = L % 5 === 0;
+          c.strokeStyle = major ? "#cfeee0" : "#a6dcc6"; c.lineWidth = major ? 2.4 : 1.3;
+          c.beginPath();
+          for (let j = 0; j < TCY - 1; j++) for (let i = 0; i < TCX - 1; i++) {
+            const a = TF[i + j * TCX], b = TF[i + 1 + j * TCX], d = TF[i + (j + 1) * TCX], e = TF[i + 1 + (j + 1) * TCX];
+            const idx = (a > lv ? 8 : 0) | (b > lv ? 4 : 0) | (e > lv ? 2 : 0) | (d > lv ? 1 : 0);
+            if (idx === 0 || idx === 15) continue;
+            const x0 = i * TCELL, y0 = j * TCELL;
+            const T = [x0 + TCELL * (lv - a) / (b - a), y0], R = [x0 + TCELL, y0 + TCELL * (lv - b) / (e - b)];
+            const B = [x0 + TCELL * (lv - d) / (e - d), y0 + TCELL], Lf = [x0, y0 + TCELL * (lv - a) / (d - a)];
+            const seg = (p1, p2) => { c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); };
+            switch (idx) { case 1: case 14: seg(Lf, B); break; case 2: case 13: seg(B, R); break; case 3: case 12: seg(Lf, R); break; case 4: case 11: seg(T, R); break; case 6: case 9: seg(T, B); break; case 7: case 8: seg(Lf, T); break; case 5: seg(Lf, T); seg(B, R); break; case 10: seg(T, R); seg(Lf, B); break; }
+          }
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      /* ---------- render por cuadro ---------- */
+      // tramos: [inicio, escena]; cada cambio es una línea de escaneo de 0,6 s. Los videos reales van encima (27–31,9 s y 35,9–40,1 s).
+      const SEG = [[0, "c1"], [20.2, "d1"], [31.3, "c2"], [39.5, "d2"]], SW = 0.6;
+      function draw(kind, t) {
+        if (kind === "c1") { cam = camAt(CAMS.c1, t); scene1(s, t); return S; }
+        if (kind === "c2") { cam = camAt(CAMS.c2, t); scene3(s, t); return S; }
+        if (kind === "d1") mapScene(p, t); else finale(p, t);
+        return P;
+      }
+      const scanY = (t, T0) => mix(-80, H + 80, io(prog(t, T0, T0 + SW)));
+      function seam(y) {
+        const g = o.createLinearGradient(0, y - 60, 0, y + 60); g.addColorStop(0, "rgba(230,255,244,0)"); g.addColorStop(0.5, "rgba(230,255,244,0.35)"); g.addColorStop(1, "rgba(230,255,244,0)");
+        o.fillStyle = g; o.fillRect(0, y - 60, W, 120); o.fillStyle = FRONT; o.fillRect(0, y - 1.5, W, 3);
+      }
+      // videos reales: entran con un destello (cámara) y salen con la línea de escaneo
+      const VIDS = [[el("vw1"), el("v1"), 27.0, 31.3], [el("vw2"), el("v2"), 35.9, 39.5]];
+      function videos(t) {
+        let fl = 0;
+        VIDS.forEach(([wrap, v, a, b]) => {
+          const on = t >= a && t < b + SW;
+          wrap.style.visibility = on ? "visible" : "hidden";
+          if (!on) return;
+          const yf = t > b ? Math.max(0, scanY(t, b)) : 0;
+          wrap.style.clipPath = yf > 0 ? `inset(${yf.toFixed(1)}px 0px 0px 0px)` : "none";
+          v.style.transform = `scale(${(1.02 + 0.06 * prog(t, a, b + SW)).toFixed(4)})`;
+          fl = Math.max(fl, 0.85 * (1 - io(prog(t, a, a + 0.28))));
+        });
+        el("flash").style.opacity = fl.toFixed(3);
+      }
+      let lastT = 0;
+      function renderAt(t) {
+        lastT = t;
+        t = clamp(t, 0, TOTAL - 1 / 120);
+        o.globalCompositeOperation = "source-over"; o.globalAlpha = 1; o.filter = "none";
+        let i = 0; while (i < SEG.length - 1 && t >= SEG[i + 1][0]) i++;
+        const T0 = SEG[i][0];
+        if (i > 0 && t < T0 + SW) {
+          o.drawImage(draw(SEG[i - 1][1], t), 0, 0);
+          const yf = scanY(t, T0);
+          const img = draw(SEG[i][1], t);
+          o.save(); o.beginPath(); o.rect(0, 0, W, Math.max(0, yf)); o.clip(); o.drawImage(img, 0, 0); o.restore();
+          seam(yf);
+        } else o.drawImage(draw(SEG[i][1], t), 0, 0);
+        const tp = io(prog(t, 41.9, 42.9));
+        if (tp > 0) topo(o, t, 0.4 * tp);
+        videos(t);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const fin = (id, a, b, fi = 0.35, fo = 0.28) => { tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: fi, ease: "sine.out" }, a); tl.to(id, { opacity: 0, duration: fo, ease: "sine.inOut" }, b - fo); };
+      // marca de agua: a color sobre crema, blanca sobre fondo oscuro o video
+      tl.set("#marca-c", { opacity: 1 }, 0);
+      [[20.37, "b"], [31.47, "c"], [35.9, "b"]].forEach(([at, k]) => { tl.set("#marca-" + (k === "c" ? "b" : "c"), { opacity: 0 }, at); tl.set("#marca-" + k, { opacity: 1 }, at); });
+      tl.to("#marca-b", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 41.7);
+      // titular del inicio: visible desde el primer cuadro
+      tl.set("#gancho", { opacity: 1 }, 0);
+      tl.fromTo("#gancho-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 3.3);
+      tl.to("#gancho", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 5.6);
+      // fuente y aviso de esquemático (gris sobre crema, menta sobre oscuro)
+      tl.set("#rot", { opacity: 1 }, 0);
+      fin("#fuente", 0.5, 39.3);
+      tl.fromTo("#nota", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 0.7);
+      tl.to("#nota", { opacity: 0, duration: 0.2, ease: "sine.inOut" }, 20.25);
+      tl.to("#nota", { opacity: 1, duration: 0.3, ease: "sine.out" }, 31.6);
+      tl.to("#nota", { opacity: 0, duration: 0.2, ease: "sine.inOut" }, 35.7);
+      const SH_C = "0 0 6px rgba(244,245,240,0.95), 0 0 14px rgba(244,245,240,0.8)", SH_D = "0 0 8px rgba(7,29,22,0.9)";
+      [[20.37, 1], [31.47, 0], [35.9, 1]].forEach(([at, d]) => tl.set("#rot", d ? { color: "#cfeee0", textShadow: SH_D } : { color: "#58595b", textShadow: SH_C }, at));
+      // compensación forestal
+      fin("#caja", 18.45, 20.15);
+      tl.fromTo("#caja-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 19.35);
+      // videos: rótulo del fundo y especies
+      fin("#tag1", 27.15, 31.25);
+      fin("#e1", 28.6, 31.25); fin("#e2", 29.48, 31.25); fin("#e3", 30.16, 31.25);
+      fin("#tag2", 36.05, 39.45);
+      fin("#hud", 35.0, 35.85, 0.3, 0.2);
+      // cierre
+      tl.fromTo("#logo-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 42.35);
+      tl.fromTo("#pildora", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 42.8);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.55, ease: "power2.out" }, 43.15);
+      tl.to("#pil-in", { scale: 0.95, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 1 }, 43.75);
+      tl.to("#cursor", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 44.5);
+      tl.set({}, {}, TOTAL);
+      window.__timelines["world"] = tl;
+
+      const fontsReady = Promise.all(["800 60px GothamX", "300 60px GothamX", "600 30px BahnC"].map((f) => document.fonts.load(f).catch(() => null)));
+      fontsReady.then(() => renderAt(lastT));
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    })();
+  </script>
+</template>

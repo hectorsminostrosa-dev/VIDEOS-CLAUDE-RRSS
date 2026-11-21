@@ -1,0 +1,66 @@
+GUION · ORBE Ambiental & Legal · Rescate y relocalización de fauna
+Duración: unos 40 s de voz más 3 s de cierre. Unas 107 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: afirmación que presenta la escena (sin pregunta y sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: Amanecer sobre un terreno con matorral. A lo lejos, una retroexcavadora detenida. En primer plano entra un especialista 3D (figura simple y estilizada, con casco y chaleco, sin rostro detallado) y se agacha junto a una piedra. Entra la franja verde "ANTES DE LA MÁQUINA" (800) "…EL RESCATE" (300).
+LOCUCIÓN: Antes de que entre la primera máquina a una obra, entra un equipo a buscar lagartijas.
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: La cámara baja al nivel del suelo. Bajo la piedra aparece una lagartija 3D (formas suaves, colores apagados, sin facetas). Se encienden tres tarjetas pequeñas, una tras otra: "REPTILES", "ANFIBIOS" y "MICROMAMÍFEROS", cada una con su animal 3D.
+LOCUCIÓN: Es el rescate de fauna: especialistas que capturan animales de baja movilidad, como reptiles, anfibios y pequeños mamíferos.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Vista aérea: la máquina avanza y el matorral se apaga por franjas. Foco: los animales quedan iluminados en verde agua dentro de la zona de obra. Antes de que la franja los alcance, se marcan con un círculo lima y desaparecen (rescatados). Rótulo: "ANTES DE CORTAR LA VEGETACIÓN".
+LOCUCIÓN: Son los que no alcanzan a escapar cuando se despeja el terreno. Por eso el rescate se hace antes de cortar la vegetación.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: Una caja de traslado 3D recorre una línea punteada verde agua sobre el mapa, desde la obra hasta otro sector con matorral parecido. Se abre la caja y la lagartija sale hacia una piedra nueva.
+LOCUCIÓN: Después se liberan en un lugar con condiciones parecidas, donde puedan seguir viviendo.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Aparece un documento 3D con el sello de verificación "PERMISO SAG" (verde ORBE) y, debajo, la RCA. Caja destacada: "PLANIFICADO, AUTORIZADO Y (800) REGISTRADO".
+LOCUCIÓN: Y no se hace a la pasada: requiere un permiso del Servicio Agrícola y Ganadero y queda definido en la evaluación ambiental.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: Plano general: la obra avanza a un lado y el nuevo hábitat queda tranquilo al otro. La cámara sube, el terreno se curva y forma el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE planificamos el rescate de fauna para que tu proyecto avance cuidando a quienes ya vivían ahí.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: SAG y SEA · Guía de rescate y relocalización de fauna / PAS 146"
+
+ENLACES DE FUENTE:
+- SAG, Guía técnica de rescate/relocalización y perturbación controlada: https://sag.cl/sites/default/files/guia_tecnica_medidas_de_mitigacion.pdf
+- SAG, Pauta para proyectos de embalses (rescate antes de la corta de vegetación): https://www.sag.gob.cl:443/sites/default/files/pauta_proyectos_de_embalses_02.08.pdf
+- SEA, criterios para el rescate y relocalización y el PAS 146: https://www.sea.gob.cl/noticias/sea-entrega-criterios-tecnicos-para-la-aplicacion-de-la-medida-de-rescate-y-relocalizacion
+- SAG, normativa de fauna (permisos de captura para rescate de proyectos con RCA): https://www.sag.gob.cl/ambitos-de-accion/fauna-0/normativas
+
+DATOS VERIFICADOS:
+- El rescate y la relocalización son medidas de mitigación del SEIA para fauna de baja movilidad (SAG).
+- El rescate de fauna de baja movilidad se hace antes de cortar la vegetación (SAG).
+- La captura para rescate requiere el PAS 146, que otorga el SAG en proyectos con RCA (SEA y SAG).
+
+OPCIONAL (dato de impacto, no está en la locución):
+- En el rescate de la central hidroeléctrica Los Cóndores se rescataron 1.119 reptiles (informe de 2014 en SNIFA-SMA). Si se usa, conviene ponerlo como tarjeta sin nombrar el proyecto ("Más de 1.000 reptiles rescatados en un solo proyecto"), porque no es un proyecto de ORBE.
+
+ILUSTRATIVO (avisar al entregar):
+- Los animales 3D son genéricos, no especies identificadas.
+- La ruta de traslado y el nuevo hábitat son esquemáticos.
+- El especialista es una figura simple, no una persona real.
+
+PENDIENTE:
+- Confirmar el dominio del cierre (.com o .cl).

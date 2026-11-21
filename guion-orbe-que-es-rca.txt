@@ -1,0 +1,64 @@
+GUION · ORBE Ambiental & Legal · ¿Qué es una RCA? (video introductorio de la serie)
+Duración: unos 40 s de voz más 3 s de cierre. Unas 108 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: afirmación intrigante (sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: El globo de alambre de ORBE gira y se desarma en tres bloques 3D que caen y forman las letras R · C · A, con luz lateral verde agua. Entra la franja verde "3 LETRAS" (800) "QUE DECIDEN UN PROYECTO" (300).
+LOCUCIÓN: Hay tres letras que deciden si un gran proyecto se construye en Chile: R, C, A.
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: Las letras se abren y muestran su nombre completo: "RESOLUCIÓN DE CALIFICACIÓN AMBIENTAL". Detrás aparece un territorio en miniatura con tres maquetas: una faena minera, un parque solar y un edificio. Cada una lleva encima un documento 3D.
+LOCUCIÓN: Es la Resolución de Calificación Ambiental: el documento con que termina la evaluación ambiental de un proyecto.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Un expediente 3D avanza por una mesa y aparecen tres sellos de verificación, uno tras otro: "APROBADO" (verde ORBE), "APROBADO CON CONDICIONES" (lima) y "RECHAZADO" (grafito, sin rojo). Rótulo pequeño: "Comisión de Evaluación / SEA".
+LOCUCIÓN: Una Comisión de Evaluación, o el propio Servicio de Evaluación Ambiental, decide: aprobado, aprobado con condiciones o rechazado.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: El documento se abre como un plano sobre el territorio. Se marcan las obras autorizadas (contornos verde agua) y aparece una lista de compromisos con checks: "MONITOREO", "MITIGACIÓN", "COMPENSACIÓN". Foco: el resto se oscurece.
+LOCUCIÓN: Si se aprueba, la RCA fija qué obras se pueden hacer y qué medidas debe cumplir la empresa para cuidar el entorno.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Vista amplia: el proyecto se construye sobre el plano y la RCA queda flotando encima, como una capa transparente que lo acompaña. Caja destacada: "NO ES UN TRÁMITE: ES LA HOJA DE RUTA (800)".
+LOCUCIÓN: Por eso, una RCA no es un simple trámite: es la hoja de ruta ambiental del proyecto.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: El documento se pliega y vuelve a formar el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE acompañamos tu proyecto desde la evaluación ambiental hasta el cumplimiento de su RCA.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: Servicio de Evaluación Ambiental (sea.gob.cl) · Ley 19.300"
+
+ENLACES DE FUENTE:
+- SEA, "¿Qué es el SEIA?": https://www.sea.gob.cl/que-es-el-seia-0
+
+DATOS VERIFICADOS:
+- La evaluación ambiental termina con una RCA.
+- La calificación puede ser aprobado, aprobado con condiciones o rechazado. La deciden las Comisiones de Evaluación en los proyectos regionales y la Dirección Ejecutiva del SEA en los interregionales.
+- La RCA autoriza o rechaza el proyecto y define lo autorizado. El titular debe atenerse a ella (obras, medidas, plazos).
+
+CONTEXTO NORMATIVO:
+- La Ley 21.850 (17-10-2026) cambió la forma de impugnar las RCA y algunos trámites del SEIA, pero no cambia lo que es una RCA. El guion se queda en lo básico y sigue siendo válido.
+
+ILUSTRATIVO (avisar al entregar):
+- La mina, el parque solar y el edificio son ejemplos genéricos, no proyectos reales.
+- "Monitoreo, mitigación, compensación" son ejemplos de compromisos, no de una RCA específica.
+- "Tres letras que deciden" es una licencia del gancho: no todos los proyectos ingresan al SEIA, solo los que la ley indica. Por eso la locución dice "un gran proyecto".
+
+PENDIENTE:
+- Confirmar el dominio del cierre (.com o .cl).
+- Este video sirve para abrir la serie y para publicarlo antes del seminario de ORBE "Permisos y RCA 2026-27" (26-11-2026).
