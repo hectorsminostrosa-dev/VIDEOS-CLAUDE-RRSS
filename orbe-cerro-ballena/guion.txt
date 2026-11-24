@@ -1,0 +1,71 @@
+GUION · ORBE Ambiental & Legal · Paleontología: Cerro Ballena
+Duración: unos 40 s de voz más 3 s de cierre. Unas 105 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: afirmación que arranca la historia (sin pregunta y sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: Desierto de Atacama en 3D al amanecer, en tonos arena apagados con luz lateral verde agua. Una carretera recta y una máquina abriendo un corte en un cerro. Del talud asoma una costilla enorme. Entra la franja verde "EN PLENO DESIERTO…" (300) "BALLENAS" (800).
+LOCUCIÓN: Al ampliar la Ruta 5 en pleno desierto de Atacama, apareció algo inesperado: ballenas.
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: Mapa 3D de Chile (geometría real de Natural Earth) con un marcador en "CERRO BALLENA · Caldera, Atacama". La cámara vuelve al cerro y los esqueletos aparecen uno a uno en el suelo, como siluetas de hueso claro. Contador: "40+ BALLENAS". Tarjeta: "6 a 9 MILLONES DE AÑOS".
+LOCUCIÓN: Era Cerro Ballena, cerca de Caldera: más de cuarenta esqueletos de grandes ballenas fósiles, de entre seis y nueve millones de años.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: Vista aérea: los esqueletos cubren el terreno junto a la carretera. Foco y cifra gigante tenue de fondo "40+". Sello de verificación: "MAYOR CONCENTRACIÓN DEL MUNDO".
+LOCUCIÓN: Es la mayor concentración de ballenas fósiles conocida en el mundo.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: Líneas láser verde agua barren un esqueleto y lo convierten en una nube de puntos (guiño al video de LiDAR). Luego el esqueleto real se eleva y entra en una caja de traslado. Rótulos: "CALDERA" y "SANTIAGO", con el ícono de museo.
+LOCUCIÓN: Científicos escanearon el sitio en 3D antes de trasladar los fósiles a museos de Caldera y Santiago.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Aparece un documento 3D con el sello "LEY 17.288 · PATRIMONIO PALEONTOLÓGICO". Junto a una obra genérica se levanta un cerco alrededor de un fósil y aparece el rótulo "INFORMAR Y RESGUARDAR". Caja destacada: "LOS FÓSILES TAMBIÉN SON (300) PATRIMONIO (800)".
+LOCUCIÓN: En Chile, los fósiles también son patrimonio protegido por la Ley 17.288: un hallazgo en obra se informa y se resguarda.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: La nube de puntos de la ballena se reordena y forma el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE evaluamos el componente paleontológico antes de que tu proyecto mueva la primera tierra.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: Smithsonian Institution (2014) · Pyenson et al. · Ley 17.288"
+
+ENLACES DE FUENTE:
+- Smithsonian, ficha de Cerro Ballena: https://newsdesk.si.edu/factsheets/cerro-ballena-fact-sheet
+- Smithsonian Ocean, "The Whale Graveyard Whodunit": https://www.ocean.si.edu/ocean-life/marine-mammals/whale-graveyard-whodunit
+- Smithsonian, digitalización 3D del sitio: https://global.si.edu/success-stories/learn-how-smithsonian-paleontologists-are-studying-marine-fossils-project-effects
+- CMN, protocolo ante hallazgos paleontológicos no previstos: https://www.monumentos.gob.cl/sites/default/files/formularios/2022-12/protocolo_ante_hallazgos_paleontologicos_no_previstos_2023.pdf
+
+DATOS VERIFICADOS:
+- Descubierto en 2010 durante la ampliación de la Panamericana, al norte de Caldera (Smithsonian).
+- Más de 40 esqueletos de grandes ballenas barbadas, de entre 6 y 9 millones de años (Smithsonian y National Geographic).
+- Es el sitio con mayor densidad de ballenas fósiles individuales del mundo (Smithsonian). La locución lo dice como "mayor concentración conocida en el mundo".
+- El sitio se digitalizó en 3D con escáneres láser (Smithsonian).
+- Los fósiles hallados entre 2010 y 2013 se trasladaron a museos de Caldera y Santiago (Smithsonian).
+- Los hallazgos paleontológicos en obra se rigen por los arts. 26 y 27 de la Ley 17.288 (CMN). Ojo: la Ley 21.850 (oct. 2026) modificó el procedimiento de hallazgos; la locución evita plazos y solo dice "se informa y se resguarda".
+
+CUIDADOS EDITORIALES:
+- No decir que "la carretera se detuvo": las fuentes hablan de excavar contra el tiempo durante la ampliación, no de una paralización.
+- Cerro Ballena no es un proyecto de ORBE. El video lo usa como caso público y el CTA habla del servicio, sin atribuirse el hallazgo.
+- "Ballenas" de forma general: el sitio también tiene focas, cachalotes extintos, ballenas con cara de morsa y perezosos acuáticos. Si se quiere, se puede sumar un rótulo "Y MÁS ESPECIES MARINAS".
+
+ILUSTRATIVO (avisar al entregar):
+- Los esqueletos son siluetas genéricas, no reconstrucciones de las especies reales.
+- La obra del tramo 26–33 s es genérica.
+- No usar fotos ni modelos 3D del Smithsonian sin permiso: todo se modela de cero.
+
+PENDIENTE:
+- Confirmar el dominio del cierre (.com o .cl).
