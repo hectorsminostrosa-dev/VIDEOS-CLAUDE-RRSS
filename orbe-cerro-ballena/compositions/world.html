@@ -16,7 +16,7 @@
     .sello { left: 0; right: 0; text-align: center; }
     .sello div { display: inline-block; border: 6px solid #00927a; border-radius: 14px; padding: 14px 34px 10px; color: #00927a; font-weight: 800; font-size: 50px; line-height: 58px; letter-spacing: 0.04em; background: rgba(244, 245, 240, 0.94); }
     .sello small { display: block; font-size: 30px; line-height: 36px; letter-spacing: 0.06em; }
-    #s-mundo { top: 1010px; }
+    #s-mundo { top: 1150px; }
     #s-mundo div { background: #edef8e; border-color: #0f3d2e; color: #0f3d2e; }
     #s-ley { top: 560px; }
     #caja { left: 60px; right: 60px; top: 300px; background: #00927a; color: #ffffff; border-radius: 40px; padding: 30px 40px 34px; text-align: center; font-size: 46px; line-height: 58px; text-transform: uppercase; letter-spacing: 0.02em; }
@@ -24,7 +24,7 @@
     #caja b { font-weight: 800; color: #edef8e; display: block; font-size: 70px; line-height: 80px; opacity: 0; }
     .tag { left: 0; right: 0; top: 330px; text-align: center; }
     .tag div { display: inline-block; background: rgba(15, 61, 46, 0.9); border: 2px solid #7fcdb2; border-radius: 999px; padding: 18px 44px 14px; color: #ffffff; font-weight: 800; font-size: 46px; line-height: 54px; letter-spacing: 0.04em; }
-    .tag b { color: #edef8e; opacity: 0; }
+    .tag b { color: #edef8e; opacity: 0.25; }
     #marca-c { right: 44px; top: 56px; width: 200px; }
     #marca-b { right: 40px; top: 44px; width: 212px; }
     #logo-fin { left: 240px; top: 690px; width: 600px; }
@@ -78,14 +78,14 @@
       const P = mk(W, H), p = P.getContext("2d");   // escenas oscuras (mapa, fotos, nube de puntos)
 
       /* ---------- tiempos (segundos del video, medidos en la voz) ---------- */
-      const T_BALLENAS = 7.03, T_MAP = 8.2, T_SITE = 11.1, T_PH1 = 17.36, T_PH2 = 21.62, T_C3 = 24.45, T_FIN = 37.05;
+      const T_BALLENAS = 6.82, T_MAP = 8.0, T_SITE = 10.75, T_PH1 = 17.12, T_PH2 = 21.8, T_C3 = 24.45, T_FIN = 37.15;
 
       /* ---------- cámara isométrica ---------- */
       // [t, tx, ty, tz, k (px por unidad), cy]
       const CAMS = {
         c1: [[0, 10.5, 6.5, 0.6, 44, 1040], [3.0, 11.0, 7.0, 0.7, 52, 1030], [5.6, 12.2, 8.0, 1.0, 104, 1010], [8.8, 12.3, 8.05, 1.0, 118, 1010]],
-        c2: [[10.8, 11.5, 5.8, 0, 76, 980], [13.0, 11, 5.6, 0, 60, 990], [16.0, 10.5, 5.5, 0, 44, 1000], [17.9, 10.5, 5.5, 0, 40, 1000]],
-        c3: [[24.0, 7.2, 5.6, 0.4, 92, 1000], [27.2, 7.4, 5.4, 0.4, 70, 980], [28.4, 26.5, 3.6, 1.4, 70, 1080], [33.4, 26.6, 3.6, 1.4, 76, 1080], [34.4, 38.5, 6.0, 0.4, 92, 1020], [37.6, 38.5, 6.0, 0.4, 100, 1010]],
+        c2: [[10.5, 11.5, 5.8, 0, 76, 980], [12.8, 11, 5.6, 0, 60, 990], [16.0, 10.5, 5.5, 0, 44, 1000], [17.9, 10.5, 5.5, 0, 40, 1000]],
+        c3: [[24.0, 7.2, 5.6, 0.4, 92, 1000], [27.6, 7.4, 5.4, 0.4, 70, 980], [28.1, 7.5, 5.4, 0.4, 70, 980], [29.0, 26.5, 3.6, 1.4, 70, 1080], [33.8, 26.6, 3.6, 1.4, 76, 1080], [34.8, 38.5, 6.0, 0.4, 92, 1020], [37.8, 38.5, 6.0, 0.4, 100, 1010]],
       };
       function camAt(L, t) {
         let i = 0; while (i < L.length - 2 && t > L[i + 1][0]) i++;
@@ -138,7 +138,7 @@
       function skeleton(q, a, col, colD) {
         q.save(); q.globalAlpha *= a; q.lineCap = "round"; q.lineJoin = "round";
         // costillas
-        q.strokeStyle = colD; q.lineWidth = 0.016;
+        q.strokeStyle = colD; q.lineWidth = 0.028;
         for (let i = 0; i < 9; i++) {
           const x = 0.5 + i * 0.026, L = 0.13 + 0.035 * Math.sin(Math.PI * (i + 1) / 10);
           [1, -1].forEach((sg) => { q.beginPath(); q.moveTo(x, 0.012 * sg); q.quadraticCurveTo(x - 0.02, (L * 0.75) * sg, x - 0.07, L * sg); q.stroke(); });
@@ -148,7 +148,7 @@
         [1, -1].forEach((sg) => { q.beginPath(); q.ellipse(0.69, 0.2 * sg, 0.1, 0.022, 0.55 * sg, 0, Math.PI * 2); q.fill(); });
         // columna: vértebras que se achican hacia la cola
         for (let i = 0; i < 30; i++) {
-          const x = 0.04 + i * 0.024, r = 0.008 + 0.02 * Math.pow(i / 29, 0.7);
+          const x = 0.04 + i * 0.024, r = 0.011 + 0.024 * Math.pow(i / 29, 0.7);
           q.fillStyle = i % 2 ? col : colD; q.beginPath(); q.ellipse(x, 0, r * 0.75, r * 1.25, 0, 0, Math.PI * 2); q.fill();
         }
         // cráneo y rostro
@@ -156,7 +156,7 @@
         q.beginPath(); q.moveTo(0.76, -0.07); q.quadraticCurveTo(0.8, -0.1, 0.84, -0.075); q.lineTo(1.0, -0.012); q.quadraticCurveTo(1.01, 0, 1.0, 0.012); q.lineTo(0.84, 0.075); q.quadraticCurveTo(0.8, 0.1, 0.76, 0.07); q.closePath(); q.fill();
         q.fillStyle = colD; q.beginPath(); q.ellipse(0.79, 0, 0.03, 0.05, 0, 0, Math.PI * 2); q.fill();
         // mandíbulas arqueadas
-        q.strokeStyle = col; q.lineWidth = 0.02;
+        q.strokeStyle = col; q.lineWidth = 0.03;
         [1, -1].forEach((sg) => { q.beginPath(); q.moveTo(0.78, 0.07 * sg); q.quadraticCurveTo(0.9, 0.16 * sg, 1.01, 0.03 * sg); q.stroke(); });
         q.restore();
       }
@@ -215,11 +215,13 @@
       // costilla que asoma del talud (arco de hueso en el plano del corte)
       function ribOut(c, a) {
         if (a <= 0) return;
-        const pts = [];
-        for (let i = 0; i <= 24; i++) { const u = i / 24, ang = Math.PI * (0.08 + 0.84 * u); pts.push(pr(RIB[0] + 1.35 * Math.cos(ang) * (0.9 + 0.1 * u), CUT_Y + 0.12 + 0.55 * a * Math.sin(Math.PI * u), RIB[1] + 0.75 * Math.sin(ang))); }
         c.save(); c.lineCap = "round"; c.lineJoin = "round";
-        c.strokeStyle = BONE_D; c.lineWidth = cam.k * 0.2; path(c, pts, false); c.stroke();
-        c.strokeStyle = BONE; c.lineWidth = cam.k * 0.13; path(c, pts, false); c.stroke();
+        [-1.1, -0.2, 0.7].forEach((dx, k) => {
+          const pts = [];
+          for (let i = 0; i <= 24; i++) { const u = i / 24, ang = Math.PI * (0.1 + 0.8 * u); pts.push(pr(RIB[0] + dx + 0.6 * Math.cos(ang), CUT_Y + 0.05 + (0.45 - 0.08 * k) * a * Math.sin(Math.PI * u), RIB[1] - 0.45 + 1.15 * Math.sin(ang) * (1 - 0.1 * k))); }
+          c.strokeStyle = "#8f7650"; c.lineWidth = cam.k * 0.2; path(c, pts, false); c.stroke();
+          c.strokeStyle = BONE; c.lineWidth = cam.k * 0.13; path(c, pts, false); c.stroke();
+        });
         c.restore();
         // vértebras que se adivinan en el talud
         onWall(c, RIB[0] - 2.2, CUT_Y + 0.006, RIB[1] + 0.1, (q) => {
@@ -272,12 +274,12 @@
       const SK = [];
       { const r = rng(5); let n = 0;
         while (SK.length < 16 && n < 5000) {
-          n++; const x = 1.4 + r() * (BX - 2.8), y = 2.0 + r() * 5.4, len = 2.4 + r() * 1.3, ang = -0.25 + (r() - 0.5) * 1.1 + (r() < 0.3 ? Math.PI : 0);
+          n++; const x = 1.4 + r() * (BX - 2.8), y = 2.0 + r() * 5.4, len = 3.4 + r() * 1.6, ang = -0.25 + (r() - 0.5) * 1.1 + (r() < 0.3 ? Math.PI : 0);
           if (SK.some((q) => Math.hypot((x - q[0]) * 0.75, y - q[1]) < (len + q[2]) * 0.42)) continue;
           SK.push([x, y, len, ang]);
         }
         SK.sort((a, b) => Math.abs(a[0] - 11) - Math.abs(b[0] - 11)); }
-      const skAt = (i) => 11.3 + i * 0.33;
+      const skAt = (i) => 11.0 + i * 0.33;
       function scene2(c, t) {
         creamBg(c);
         desertBoard(c, 0);
@@ -296,7 +298,7 @@
       }
       // tarjetas del sitio: contador 40+ y 6 a 9 millones de años
       function siteCards(c, t) {
-        const outA = 1 - prog(t, 17.05, 17.35);
+        const outA = 1 - prog(t, 16.8, 17.1);
         const card = (x0, y0, w, h, a, fn) => {
           if (a <= 0) return;
           c.save(); c.globalAlpha = a * outA;
@@ -304,15 +306,15 @@
           c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(x0, y0 + (1 - eOut(a)) * 16, w, h, 30); c.fill(); c.shadowColor = "transparent";
           c.translate(x0, y0 + (1 - eOut(a)) * 16); fn(c); c.restore();
         };
-        const a1 = prog(t, 11.3, 11.65);
+        const a1 = prog(t, 10.95, 11.3);
         card(50, 330, 470, 250, a1, (q) => {
-          const n = Math.round(40 * io(prog(t, 11.45, 12.7)));
+          const n = Math.round(40 * io(prog(t, 11.15, 12.4)));
           q.textBaseline = "alphabetic"; q.fillStyle = PROF; q.font = "800 132px GothamX"; q.textAlign = "right"; q.fillText(String(n), 300, 160);
-          q.fillStyle = VERDE; q.globalAlpha *= prog(t, 12.6, 12.9); q.textAlign = "left"; q.fillText("+", 306, 160); q.globalAlpha = a1 * outA;
+          q.fillStyle = VERDE; q.globalAlpha *= prog(t, 12.3, 12.6); q.textAlign = "left"; q.fillText("+", 306, 160); q.globalAlpha = a1 * outA;
           q.fillStyle = VERDE; q.fillRect(205, 186, 60, 5);
           q.fillStyle = GRAF; q.font = "800 34px GothamX"; q.textAlign = "center"; q.fillText("BALLENAS", 235, 228);
         });
-        const a2 = prog(t, 15.0, 15.35);
+        const a2 = prog(t, 14.75, 15.1);
         card(560, 330, 470, 250, a2, (q) => {
           q.textBaseline = "alphabetic"; q.textAlign = "center";
           q.fillStyle = PROF; q.font = "800 112px GothamX"; q.fillText("6 a 9", 235, 150);
@@ -369,7 +371,6 @@
           c.restore();
         }
         // océano Pacífico
-        const oa = prog(t, 9.4, 9.9); if (oa > 0) { c.save(); c.globalAlpha = oa * 0.5; c.fillStyle = MENTA; c.font = "600 30px BahnC"; c.textAlign = "center"; c.fillText("OCÉANO PACÍFICO", 250, 1060); c.restore(); }
       }
 
       /* ---------- fotos reales ---------- */
@@ -408,7 +409,7 @@
         darkBg(c); grid(c, 0.7);
         // cifra gigante tenue de fondo
         c.save(); c.globalAlpha = 0.09 * prog(t, T_PH1, T_PH1 + 0.6); c.fillStyle = MENTA; c.font = "800 560px GothamX"; c.textAlign = "center"; c.textBaseline = "alphabetic";
-        c.fillText("40+", 540 - 30 * prog(t, T_PH1, T_PH2), 1500); c.restore();
+        c.fillText("40+", 540 - 30 * prog(t, T_PH1, T_PH2), 1760); c.restore();
         const h = photoCard(c, IMG.carretera, 60, 500, 960, t, T_PH1, T_PH2 + 0.6);
         credit(c, "Foto: Adam Metallo / Smithsonian Institution", 1020, 500 + h + 52, prog(t, T_PH1 + 0.3, T_PH1 + 0.6));
       }
@@ -426,16 +427,17 @@
           const k = (i + j * gw) * 4, L = (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 255;
           CEN.pts.push([i + (r() - 0.5) * 0.6, j + (r() - 0.5) * 0.6, L, r()]);
         }
+        const Ls = CEN.pts.map((q2) => q2[2]).sort((a2, b2) => a2 - b2); CEN.lo = Ls[Math.floor(Ls.length * 0.45)]; CEN.hi = Ls[Math.floor(Ls.length * 0.985)];
       }
       const CRAMP = [hex("#1d5a47"), hex(GLOBO), hex(MENTA), hex("#e2f3dc")];
       const cramp = (u) => { u = clamp(u) * 3; const i = Math.min(2, Math.floor(u)); return mixc(CRAMP[i], CRAMP[i + 1], u - i); };
-      const SCAN = [22.25, 23.75];
+      const SCAN = [22.4, 23.9];
       function photo2(c, t) {
         darkBg(c); grid(c, 0.7);
         buildCloud();
         const x = 60, y = 440, w = 960;
         const yl = mix(y - 10, y + w * 621 / 999 + 10, io(prog(t, SCAN[0], SCAN[1])));
-        const tilt = io(prog(t, 23.6, 24.6));
+        const tilt = io(prog(t, 23.75, 24.6));
         // foto debajo de la línea láser
         c.save(); c.beginPath(); c.rect(0, yl, W, H); c.clip();
         const h = photoCard(c, IMG.cenital, x, y, w, t, T_PH2, 24.6, 1 - prog(t, SCAN[1] - 0.1, SCAN[1] + 0.2));
@@ -447,9 +449,11 @@
           for (const [i, j, L, rr] of CEN.pts) {
             const px = x + i * sx, py0 = y + j * sx;
             // con el escaneo terminado, la nube se inclina un poco y los huesos se levantan
-            const cx = 540 + (px - 540) * (1 - 0.06 * tilt), cy = 780 + (py0 - 780) * (1 - 0.32 * tilt) - L * L * 70 * tilt;
-            if (L < 0.35 && rr > 0.55) continue;
-            c.fillStyle = rgb(cramp(0.1 + L * 0.95), 0.55 + 0.45 * L); c.fillRect(cx - sz / 2, cy - sz / 2, sz, sz);
+            const Bz = clamp((L - CEN.lo) / (CEN.hi - CEN.lo)), cx = 540 + (px - 540) * (1 - 0.06 * tilt), cy = 780 + (py0 - 780) * (1 - 0.32 * tilt) - Bz * Bz * 60 * tilt;
+            const B = clamp((L - CEN.lo) / (CEN.hi - CEN.lo));
+            if (B < 0.45 && rr > 0.22) continue;
+            const sz2 = B < 0.45 ? 2.2 : sz;
+            c.fillStyle = rgb(cramp(0.05 + B * 0.95), B < 0.45 ? 0.35 : 0.6 + 0.4 * B); c.fillRect(cx - sz2 / 2, cy - sz2 / 2, sz2, sz2);
           }
           c.restore();
         }
@@ -466,7 +470,7 @@
       /* ---------- escena 5: traslado a los museos, ley y obra (maqueta sobre crema) ---------- */
       const SK1 = [6.6, 5.6, 3.0, -0.35];               // esqueleto que se traslada
       const CRATE = [8.6, 6.6];
-      const MUS = [[3.6, 9.4, "CALDERA", 26.55], [11.8, 2.6, "SANTIAGO", 27.25]];
+      const MUS = [[7.0, 8.4, "CALDERA", 27.1], [10.6, 3.2, "SANTIAGO", 27.55]];
       function crateBox(c, x, y, z, lid) {
         shadowUnder(c, x + 0.1, y + 0.1, 0, 1.6, 0.24);
         box(c, x - 1.1, y - 0.6, z, 2.2, 1.2, 0.7, "#c9a777");
@@ -508,7 +512,7 @@
         c.stroke(); c.restore();
       }
       // mesa con el documento y el timbre
-      const DESK = { x: 24, y: 1.4, w: 5.4, d: 4.4, z: 1.35 }, HIT = 32.95;
+      const DESK = { x: 24, y: 1.4, w: 5.4, d: 4.4, z: 1.35 }, HIT = 33.2;
       function desk(c, t) {
         const { x, y, w, d, z } = DESK;
         shadowUnder(c, x + w / 2 + 0.5, y + d / 2 + 0.5, 0, 4.8);
@@ -530,7 +534,7 @@
           }
         });
         // timbre de goma
-        const ta = prog(t, 31.9, 32.2) * (1 - prog(t, 33.6, 34.0));
+        const ta = prog(t, 32.2, 32.5) * (1 - prog(t, 33.85, 34.25));
         if (ta > 0) {
           const dip = Math.min(Math.pow(prog(t, HIT - 0.2, HIT), 2), 1 - io(prog(t, HIT + 0.08, HIT + 0.45)));
           const top = zt + 0.19, zz = top + 0.02 + 1.9 * (1 - dip), sx = fx + 1.3, sy = fy + 1.85;
@@ -548,18 +552,18 @@
       // obra genérica: hallazgo cercado
       const FIND = [38.3, 5.6];
       function fence(c, t) {
-        const N = 10, R = 1.9, posts = [];
+        const N = 12, R = 2.9, posts = [];
         for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; posts.push([FIND[0] + R * Math.cos(a), FIND[1] + R * 0.8 * Math.sin(a), i]); }
-        const up = (i) => io(prog(t, 34.55 + i * 0.07, 35.0 + i * 0.07));
-        const tape = io(prog(t, 35.45, 36.1));
-        const draw = (list) => list.forEach(([x, y, i]) => { const h = 1.0 * up(i); if (h > 0.01) box(c, x - 0.07, y - 0.07, 0, 0.14, 0.14, h, "#b98b5e"); });
+        const up = (i) => io(prog(t, 34.85 + i * 0.07, 35.3 + i * 0.07));
+        const tape = io(prog(t, 35.75, 36.4));
+        const draw = (list) => list.forEach(([x, y, i]) => { const h = 1.25 * up(i); if (h > 0.01) box(c, x - 0.1, y - 0.1, 0, 0.2, 0.2, h, "#b98b5e"); });
         const back = posts.filter((q) => q[0] + q[1] < FIND[0] + FIND[1]), front = posts.filter((q) => q[0] + q[1] >= FIND[0] + FIND[1]);
         draw(back);
         return () => {
           draw(front);
           if (tape > 0) {
             c.save(); c.strokeStyle = LIMA; c.lineWidth = Math.max(3, cam.k * 0.07); c.shadowColor = "rgba(15,61,46,0.25)"; c.shadowBlur = 6;
-            [0.55, 0.9].forEach((zz) => { c.beginPath(); for (let i = 0; i <= 60 * tape; i++) { const a = (i / 60) * Math.PI * 2, q = pr(FIND[0] + R * Math.cos(a), FIND[1] + R * 0.8 * Math.sin(a), zz); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); });
+            [0.7, 1.1].forEach((zz) => { c.beginPath(); for (let i = 0; i <= 60 * tape; i++) { const a = (i / 60) * Math.PI * 2, q = pr(FIND[0] + R * Math.cos(a), FIND[1] + R * 0.8 * Math.sin(a), zz); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); });
             c.restore();
           }
         };
@@ -578,7 +582,7 @@
         c.strokeStyle = "rgba(111,90,72,0.2)"; c.lineWidth = Math.max(1.5, cam.k * 0.04);
         for (let y = 1.6; y < 11; y += 1.3) { const a = pr(32.3, y, 0.006), b = pr(43.1, y, 0.006); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
         // traslado: el esqueleto se eleva y entra en la caja
-        const lift = io(prog(t, 24.75, 25.55)), move = io(prog(t, 25.45, 26.1)), lid = prog(t, 26.05, 26.4);
+        const lift = io(prog(t, 25.1, 25.9)), move = io(prog(t, 25.8, 26.4)), lid = prog(t, 26.35, 26.7);
         const sx = mix(SK1[0], CRATE[0], move), sy = mix(SK1[1], CRATE[1], move), sz = 0.005 + 1.6 * Math.sin(Math.PI * Math.min(1, lift * 0.5 + move * 0.5)) * (move < 1 ? 1 : 0) + 0.7 * move;
         const items = [];
         const add = (k, f) => items.push([k, f]);
@@ -586,22 +590,22 @@
         MUS.forEach(([x, y, , at]) => add(x + y, () => museum(c, x, y, prog(t, at - 0.35, at + 0.15))));
         add(CRATE[0] + CRATE[1] - 0.5, () => { crateBox(c, CRATE[0], CRATE[1], 0, lid); });
         if (move < 0.98) add(CRATE[0] + CRATE[1] - 0.6, () => { if (lift > 0) shadowUnder(c, sx, sy, 0, 1.6, 0.25 * lift); skelOnGround(c, sx, sy, SK1[2] * mix(1, 0.62, move), SK1[3] + 0.35 * move, 1 - prog(move, 0.85, 1), sz); });
-        add(1, () => { arcTo(c, CRATE, [MUS[0][0], MUS[0][1]], io(prog(t, 26.3, 26.9)), 1 - prog(t, 27.9, 28.3)); arcTo(c, CRATE, [MUS[1][0], MUS[1][1]], io(prog(t, 26.95, 27.55)), 1 - prog(t, 27.9, 28.3)); });
+        add(1, () => { arcTo(c, CRATE, [MUS[0][0], MUS[0][1]], io(prog(t, 26.6, 27.15)), 1 - prog(t, 28.2, 28.6)); arcTo(c, CRATE, [MUS[1][0], MUS[1][1]], io(prog(t, 27.1, 27.65)), 1 - prog(t, 28.2, 28.6)); });
         // mesa del documento
         add(DESK.x + DESK.y + 2, () => desk(c, t));
         // obra: máquina detenida, hueso en el suelo y cerco
         add(FIND[0] + FIND[1] - 0.3, () => {
-          const q = pr(FIND[0], FIND[1], 0.01), R = cam.k * 1.6, g = c.createRadialGradient(q[0], q[1], 2, q[0], q[1], R);
-          g.addColorStop(0, `rgba(237,239,142,${0.5 * prog(t, 34.2, 34.8)})`); g.addColorStop(1, "rgba(237,239,142,0)"); c.fillStyle = g; c.fillRect(q[0] - R, q[1] - R, 2 * R, 2 * R);
-          skelOnGround(c, FIND[0], FIND[1], 2.6, -0.3, 1);
+          const q = pr(FIND[0], FIND[1], 0.01), R = cam.k * 2.8, g = c.createRadialGradient(q[0], q[1], 2, q[0], q[1], R);
+          g.addColorStop(0, `rgba(237,239,142,${0.5 * prog(t, 34.5, 35.1)})`); g.addColorStop(1, "rgba(237,239,142,0)"); c.fillStyle = g; c.fillRect(q[0] - R, q[1] - R, 2 * R, 2 * R);
+          skelOnGround(c, FIND[0], FIND[1], 4.4, -0.3, 1);
         });
         let frontFence = null;
         add(FIND[0] + FIND[1] - 0.2, () => { frontFence = fence(c, t); });
-        add(FIND[0] + FIND[1] + 3.2, () => { if (frontFence) frontFence(); });
-        add(34.2 + 7.6, () => excavator(c, 34.2, 7.9, -0.9));
+        add(FIND[0] + FIND[1] + 4.5, () => { if (frontFence) frontFence(); });
+        add(33.0 + 8.8, () => excavator(c, 33.0, 8.8, -0.9));
         items.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
         // rótulos de los museos
-        MUS.forEach(([x, y, name, at]) => { const q = pr(x, y, 2.4); pillLabel(c, q[0], q[1] - 20, name, prog(t, at, at + 0.3) * (1 - prog(t, 27.9, 28.3)), "building-bank"); });
+        MUS.forEach(([x, y, name, at]) => { const q = pr(x, y, 2.4); pillLabel(c, q[0], q[1] - 20, name, prog(t, at, at + 0.3) * (1 - prog(t, 27.95, 28.3)), "building-bank"); });
       }
 
       /* ---------- globo de alambre (eco del logo) ---------- */
@@ -625,15 +629,15 @@
       function finale(c, t) {
         darkBg(c);
         const T0 = T_FIN;
-        const m = io(prog(t, 39.0, 40.6));
-        const sh = io(prog(t, 43.35, 44.05));
-        const R = mix(270, 300, io(prog(t, 40.6, 43.3))) * (1 - sh * 0.76), cy = mix(820, 846, sh), cx = mix(540, 369, sh);
-        const g = globePts(t, cx, cy, R), gs = clamp(R * 0.018, 2, 5.5), fadeG = 1 - io(prog(t, 43.85, 44.35));
+        const m = io(prog(t, 39.2, 40.8));
+        const sh = io(prog(t, 43.55, 44.25));
+        const R = mix(270, 300, io(prog(t, 40.8, 43.5))) * (1 - sh * 0.76), cy = mix(820, 846, sh), cx = mix(540, 369, sh);
+        const g = globePts(t, cx, cy, R), gs = clamp(R * 0.018, 2, 5.5), fadeG = 1 - io(prog(t, 44.05, 44.55));
         if (fadeG <= 0) return;
         // esqueleto en nube de puntos, que respira y gira levemente
-        const L = 980, sway = 0.06 * Math.sin((t - T0) * 0.8);
+        const L = 820, sway = 0.06 * Math.sin((t - T0) * 0.8);
         for (let i = 0; i < g.length; i++) {
-          const q = SKP[i % SKP.length];
+          const q = SKP[Math.floor(i * SKP.length / g.length)];
           const ex = 540 + (q[0] * Math.cos(sway) - q[1] * Math.sin(sway)) * L, ey = 820 + (q[0] * Math.sin(sway) + q[1] * Math.cos(sway)) * L * 0.9;
           const d = clamp((m - q[2] * 0.3) / 0.7), x = mix(ex, g[i][0], io(d)), y = mix(ey, g[i][1], io(d));
           const ap = io(prog(t, T0 + 0.1 + q[2] * 0.6, T0 + 0.6 + q[2] * 0.6));
@@ -718,8 +722,8 @@
           o.save(); o.beginPath(); o.rect(0, 0, W, Math.max(0, yf)); o.clip(); o.drawImage(img, 0, 0); o.restore();
           seam(yf);
         } else o.drawImage(draw(SEG[i][1], t), 0, 0);
-        if (t > 11.2 && t < 17.4) siteCards(o, t);
-        const tp = io(prog(t, 43.6, 44.6));
+        if (t > 10.9 && t < 17.2) siteCards(o, t);
+        const tp = io(prog(t, 43.8, 44.8));
         if (tp > 0) topo(o, t, 0.4 * tp);
         // destello de cámara al aparecer cada foto
         let fl = 0; FLASHES.forEach((a) => { if (t >= a) fl = Math.max(fl, 0.85 * (1 - io(prog(t, a, a + 0.28)))); });
@@ -731,40 +735,40 @@
       // marca de agua: a color sobre crema, blanca sobre fondo oscuro o foto
       tl.set("#marca-c", { opacity: 1 }, 0);
       [[T_BALLENAS, "b"], [T_SITE + 0.17, "c"], [T_PH1, "b"], [T_C3 + 0.17, "c"], [T_FIN + 0.17, "b"]].forEach(([at, k]) => { tl.set("#marca-" + (k === "c" ? "b" : "c"), { opacity: 0 }, at); tl.set("#marca-" + k, { opacity: 1 }, at); });
-      tl.to("#marca-b", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 43.2);
+      tl.to("#marca-b", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 43.4);
       // titular del inicio: visible desde el primer cuadro; "ballenas" al decirlo
       tl.set("#gancho", { opacity: 1 }, 0);
       tl.fromTo("#gancho-2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, T_BALLENAS - 0.05);
       tl.to("#gancho", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, T_MAP + 0.05);
       // fuente y aviso de ilustrativo (gris sobre crema, menta sobre oscuro)
       tl.set("#rot", { opacity: 1 }, 0);
-      fin("#fuente", 0.5, 36.9);
+      fin("#fuente", 0.5, 37.1);
       tl.fromTo("#nota", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 0.7);
       tl.to("#nota", { opacity: 0, duration: 0.2, ease: "sine.inOut" }, T_BALLENAS - 0.2);
       tl.to("#nota", { opacity: 1, duration: 0.3, ease: "sine.out" }, T_SITE + 0.3);
       tl.to("#nota", { opacity: 0, duration: 0.2, ease: "sine.inOut" }, T_PH1 - 0.2);
       tl.to("#nota", { opacity: 1, duration: 0.3, ease: "sine.out" }, T_C3 + 0.3);
-      tl.to("#nota", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 36.6);
+      tl.to("#nota", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 36.9);
       const SH_C = "0 0 6px rgba(244,245,240,0.95), 0 0 14px rgba(244,245,240,0.8)", SH_D = "0 0 8px rgba(7,29,22,0.9)";
       [[T_BALLENAS, 1], [T_SITE + 0.17, 0], [T_PH1, 1], [T_C3 + 0.17, 0]].forEach(([at, d]) => tl.set("#rot", d ? { color: "#cfeee0", textShadow: SH_D } : { color: "#58595b", textShadow: SH_C }, at));
       // sello: mayor concentración
-      tl.fromTo("#s-mundo", { opacity: 0, scale: 1.35, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.18, ease: "power3.in" }, 18.42);
+      tl.fromTo("#s-mundo", { opacity: 0, scale: 1.35, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.18, ease: "power3.in" }, 17.85);
       tl.to("#s-mundo", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, T_PH2 - 0.3);
       // los fósiles también son patrimonio
-      fin("#caja", 28.75, 31.95);
-      tl.fromTo("#caja-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 31.1);
+      fin("#caja", 29.0, 32.25);
+      tl.fromTo("#caja-2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 31.05);
       // sello de la ley, junto al golpe del timbre
       tl.fromTo("#s-ley", { opacity: 0, scale: 1.35, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.18, ease: "power3.in" }, HIT - 0.18);
-      tl.to("#s-ley", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 34.1);
+      tl.to("#s-ley", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 34.4);
       // informar y resguardar
-      fin("#tag-inf", 35.55, 36.95);
-      tl.fromTo("#tag-inf-2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 36.2);
+      fin("#tag-inf", 35.95, 37.25);
+      tl.fromTo("#tag-inf-2", { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 36.95);
       // cierre
-      tl.fromTo("#logo-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 43.75);
-      tl.fromTo("#pildora", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 44.3);
-      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.55, ease: "power2.out" }, 44.65);
-      tl.to("#pil-in", { scale: 0.95, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 1 }, 45.25);
-      tl.to("#cursor", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 46.1);
+      tl.fromTo("#logo-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 43.95);
+      tl.fromTo("#pildora", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 44.45);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.55, ease: "power2.out" }, 44.8);
+      tl.to("#pil-in", { scale: 0.95, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 1 }, 45.4);
+      tl.to("#cursor", { opacity: 0, duration: 0.28, ease: "sine.inOut" }, 46.3);
       tl.set({}, {}, TOTAL);
       window.__timelines["world"] = tl;
 

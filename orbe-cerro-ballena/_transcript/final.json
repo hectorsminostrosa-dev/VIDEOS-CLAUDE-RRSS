@@ -1,0 +1,522 @@
+[
+ {
+  "text": "En",
+  "start": 0.49,
+  "end": 0.78
+ },
+ {
+  "text": "el",
+  "start": 0.78,
+  "end": 1.02
+ },
+ {
+  "text": "2010,",
+  "start": 1.02,
+  "end": 1.54
+ },
+ {
+  "text": "al",
+  "start": 1.66,
+  "end": 1.84
+ },
+ {
+  "text": "ampliar",
+  "start": 1.84,
+  "end": 2.28
+ },
+ {
+  "text": "la",
+  "start": 2.28,
+  "end": 2.44
+ },
+ {
+  "text": "Ruta",
+  "start": 2.44,
+  "end": 2.64
+ },
+ {
+  "text": "5,",
+  "start": 2.64,
+  "end": 3.06
+ },
+ {
+  "text": "en",
+  "start": 3.34,
+  "end": 3.46
+ },
+ {
+  "text": "pleno",
+  "start": 3.46,
+  "end": 3.74
+ },
+ {
+  "text": "desierto",
+  "start": 3.74,
+  "end": 4.1
+ },
+ {
+  "text": "de",
+  "start": 4.1,
+  "end": 4.26
+ },
+ {
+  "text": "Atacama,",
+  "start": 4.26,
+  "end": 4.84
+ },
+ {
+  "text": "apareció",
+  "start": 5.22,
+  "end": 5.58
+ },
+ {
+  "text": "algo",
+  "start": 5.58,
+  "end": 6
+ },
+ {
+  "text": "inesperado.",
+  "start": 6,
+  "end": 6.92
+ },
+ {
+  "text": "Ballenas.",
+  "start": 7.22,
+  "end": 7.84
+ },
+ {
+  "text": "Era",
+  "start": 8.74,
+  "end": 9
+ },
+ {
+  "text": "Cerro",
+  "start": 9,
+  "end": 9.38
+ },
+ {
+  "text": "Ballena,",
+  "start": 9.38,
+  "end": 9.86
+ },
+ {
+  "text": "cerca",
+  "start": 10.1,
+  "end": 10.36
+ },
+ {
+  "text": "de",
+  "start": 10.36,
+  "end": 10.58
+ },
+ {
+  "text": "Caldera,",
+  "start": 10.58,
+  "end": 11.14
+ },
+ {
+  "text": "más",
+  "start": 11.32,
+  "end": 11.6
+ },
+ {
+  "text": "de",
+  "start": 11.6,
+  "end": 11.8
+ },
+ {
+  "text": "40",
+  "start": 11.8,
+  "end": 12.24
+ },
+ {
+  "text": "esqueletos",
+  "start": 12.24,
+  "end": 12.98
+ },
+ {
+  "text": "de",
+  "start": 12.98,
+  "end": 13.26
+ },
+ {
+  "text": "grandes",
+  "start": 13.26,
+  "end": 13.58
+ },
+ {
+  "text": "ballenas",
+  "start": 13.58,
+  "end": 14.06
+ },
+ {
+  "text": "fósiles",
+  "start": 14.06,
+  "end": 14.54
+ },
+ {
+  "text": "de",
+  "start": 14.54,
+  "end": 14.88
+ },
+ {
+  "text": "entre",
+  "start": 14.88,
+  "end": 15.14
+ },
+ {
+  "text": "6",
+  "start": 15.14,
+  "end": 15.54
+ },
+ {
+  "text": "y",
+  "start": 15.54,
+  "end": 15.66
+ },
+ {
+  "text": "9",
+  "start": 15.66,
+  "end": 16.06
+ },
+ {
+  "text": "millones",
+  "start": 16.06,
+  "end": 16.42
+ },
+ {
+  "text": "de",
+  "start": 16.42,
+  "end": 16.74
+ },
+ {
+  "text": "años.",
+  "start": 16.74,
+  "end": 17.02
+ },
+ {
+  "text": "Es",
+  "start": 17.66,
+  "end": 17.72
+ },
+ {
+  "text": "la",
+  "start": 17.72,
+  "end": 17.9
+ },
+ {
+  "text": "mayor",
+  "start": 17.9,
+  "end": 18.24
+ },
+ {
+  "text": "concentración",
+  "start": 18.24,
+  "end": 18.88
+ },
+ {
+  "text": "de",
+  "start": 18.88,
+  "end": 19.04
+ },
+ {
+  "text": "ballenas",
+  "start": 19.04,
+  "end": 19.42
+ },
+ {
+  "text": "fósiles",
+  "start": 19.42,
+  "end": 20.02
+ },
+ {
+  "text": "conocida",
+  "start": 20.02,
+  "end": 20.74
+ },
+ {
+  "text": "en",
+  "start": 20.74,
+  "end": 21.06
+ },
+ {
+  "text": "el",
+  "start": 21.06,
+  "end": 21.24
+ },
+ {
+  "text": "mundo.",
+  "start": 21.24,
+  "end": 21.56
+ },
+ {
+  "text": "Científicos",
+  "start": 22.28,
+  "end": 22.92
+ },
+ {
+  "text": "escanearon",
+  "start": 22.92,
+  "end": 23.44
+ },
+ {
+  "text": "el",
+  "start": 23.44,
+  "end": 23.68
+ },
+ {
+  "text": "sitio",
+  "start": 23.68,
+  "end": 23.96
+ },
+ {
+  "text": "en",
+  "start": 23.96,
+  "end": 24.26
+ },
+ {
+  "text": "3D",
+  "start": 24.26,
+  "end": 24.82
+ },
+ {
+  "text": "antes",
+  "start": 24.82,
+  "end": 25.42
+ },
+ {
+  "text": "de",
+  "start": 25.42,
+  "end": 25.7
+ },
+ {
+  "text": "trasladar",
+  "start": 25.7,
+  "end": 26.16
+ },
+ {
+  "text": "los",
+  "start": 26.16,
+  "end": 26.34
+ },
+ {
+  "text": "fósiles",
+  "start": 26.34,
+  "end": 26.78
+ },
+ {
+  "text": "a",
+  "start": 26.78,
+  "end": 27.04
+ },
+ {
+  "text": "museos",
+  "start": 27.04,
+  "end": 27.36
+ },
+ {
+  "text": "de",
+  "start": 27.36,
+  "end": 27.54
+ },
+ {
+  "text": "Caldera",
+  "start": 27.54,
+  "end": 27.8
+ },
+ {
+  "text": "y",
+  "start": 27.8,
+  "end": 27.92
+ },
+ {
+  "text": "Santiago.",
+  "start": 27.92,
+  "end": 28.28
+ },
+ {
+  "text": "En",
+  "start": 28.78,
+  "end": 29.12
+ },
+ {
+  "text": "Chile,",
+  "start": 29.12,
+  "end": 29.42
+ },
+ {
+  "text": "los",
+  "start": 29.82,
+  "end": 29.96
+ },
+ {
+  "text": "fósiles",
+  "start": 29.96,
+  "end": 30.3
+ },
+ {
+  "text": "también",
+  "start": 30.3,
+  "end": 30.72
+ },
+ {
+  "text": "son",
+  "start": 30.72,
+  "end": 30.94
+ },
+ {
+  "text": "un",
+  "start": 30.94,
+  "end": 31.12
+ },
+ {
+  "text": "patrimonio",
+  "start": 31.12,
+  "end": 31.64
+ },
+ {
+  "text": "protegido",
+  "start": 31.64,
+  "end": 32.1
+ },
+ {
+  "text": "por",
+  "start": 32.1,
+  "end": 32.3
+ },
+ {
+  "text": "la",
+  "start": 32.3,
+  "end": 32.48
+ },
+ {
+  "text": "Ley",
+  "start": 32.48,
+  "end": 32.6
+ },
+ {
+  "text": "17.288.",
+  "start": 32.6,
+  "end": 34.4
+ },
+ {
+  "text": "Un",
+  "start": 34.94,
+  "end": 35.08
+ },
+ {
+  "text": "hallazgo",
+  "start": 35.08,
+  "end": 35.48
+ },
+ {
+  "text": "en",
+  "start": 35.48,
+  "end": 35.64
+ },
+ {
+  "text": "obra",
+  "start": 35.64,
+  "end": 35.8
+ },
+ {
+  "text": "se",
+  "start": 35.8,
+  "end": 36.06
+ },
+ {
+  "text": "informa",
+  "start": 36.06,
+  "end": 36.64
+ },
+ {
+  "text": "y",
+  "start": 36.64,
+  "end": 36.84
+ },
+ {
+  "text": "se",
+  "start": 36.84,
+  "end": 37.06
+ },
+ {
+  "text": "resguarda.",
+  "start": 37.06,
+  "end": 37.5
+ },
+ {
+  "text": "En",
+  "start": 38.18,
+  "end": 38.24
+ },
+ {
+  "text": "ORBE,",
+  "start": 38.24,
+  "end": 38.8
+ },
+ {
+  "text": "evaluamos",
+  "start": 39.14,
+  "end": 39.44
+ },
+ {
+  "text": "el",
+  "start": 39.44,
+  "end": 39.68
+ },
+ {
+  "text": "componente",
+  "start": 39.68,
+  "end": 40.1
+ },
+ {
+  "text": "paleontológico",
+  "start": 40.1,
+  "end": 41.04
+ },
+ {
+  "text": "antes",
+  "start": 41.04,
+  "end": 41.56
+ },
+ {
+  "text": "de",
+  "start": 41.56,
+  "end": 41.78
+ },
+ {
+  "text": "que",
+  "start": 41.78,
+  "end": 41.88
+ },
+ {
+  "text": "tu",
+  "start": 41.88,
+  "end": 42.02
+ },
+ {
+  "text": "proyecto",
+  "start": 42.02,
+  "end": 42.46
+ },
+ {
+  "text": "mueva",
+  "start": 42.46,
+  "end": 43.16
+ },
+ {
+  "text": "la",
+  "start": 43.16,
+  "end": 43.36
+ },
+ {
+  "text": "primera",
+  "start": 43.36,
+  "end": 43.62
+ },
+ {
+  "text": "piedra.",
+  "start": 43.62,
+  "end": 44.04
+ }
+]

@@ -1,42 +1,41 @@
 // Genera compositions/captions.html e index.html (voz y sonidos) desde _transcript/final.json.
 // Uso: node scripts/build-transcript.cjs && node scripts/build-captions.cjs
-// ORBE · Compensación forestal: como en los reels de ORBE, no hay subtítulos completos, solo frases clave
+// ORBE · Cerro Ballena: como en los reels de ORBE, no hay subtítulos completos, solo frases clave
 // en franjas verde-orbe; las palabras entran a medida que se dicen y las claves van en amarillo lima.
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const OFF = 0.4; // la voz parte a los 0,75 s del archivo: queda a los 0,35 s del video
-const DUR = 42.6; // resto del archivo (43,0 s); la última palabra termina a los 42,0 s del video
-const TOTAL = 45.0; // con el cierre (logo y píldora)
-const LAST = 42.5; // ninguna frase sigue en pantalla cuando entra la píldora
+const OFF = 0.4; // la voz parte a los 0,49 s del archivo: queda a los 0,09 s del video
+const DUR = 44.2; // resto del archivo (44,67 s); la última palabra termina a los 43,56 s del video
+const TOTAL = 47.0; // con el cierre (logo y píldora)
+const LAST = 44.2; // ninguna frase sigue en pantalla cuando entra la píldora
 
 // Frases clave: [texto exacto de la voz, con "/" donde corta la línea, palabras clave]
 const PHRASES = [
-  ['plan de manejo / aprobado por CONAF,', ['plan', 'manejo', 'conaf']],
-  ['al menos la / misma superficie.', ['menos', 'misma']],
-  ['en otro lugar.', ['otro', 'lugar']],
-  ['especies nativas', ['nativas']],
-  ['No basta con plantar.', ['plantar']],
-  ['protección de / cada planta', ['protección']],
-  ['ejecutamos la compensación / forestal de tu proyecto,', ['ejecutamos', 'proyecto']],
-  ['fundos propios / o de terceros.', ['propios', 'terceros']],
+  ['apareció algo / inesperado.', ['inesperado']],
+  ['grandes ballenas / fósiles', ['fósiles']],
+  ['escanearon el sitio / en 3D', ['3d']],
+  ['antes de trasladar / los fósiles', ['trasladar']],
+  ['Un hallazgo / en obra', ['hallazgo', 'obra']],
+  ['el componente / paleontológico', ['paleontológico']],
+  ['mueva la / primera piedra.', ['primera', 'piedra']],
 ];
 
 // Sonidos: [archivo, instante visual, inicio dentro del archivo, duración, volumen, fundido de salida]
 const W = (t) => t + 0.3 - 0.37; // whoosh: su pico calza con el centro de la línea de escaneo
 const SFX = [
-  ['pop.wav', 8.85, 0, 0.55, 0.32, 0.15], // timbre APROBADO · CONAF
-  ['click.wav', 11.9 - 0.11, 0, 0.5, 0.3, 0.1], // signo ≤ entre las superficies
-  ['pop.wav', 18.55, 0, 0.55, 0.32, 0.15], // caja COMPENSACIÓN FORESTAL
-  ['whoosh.mp3', W(20.2), 1.25, 1.15, 0.4, 0.2], // de la maqueta al mapa
-  ['click.wav', 21.2 - 0.11, 0, 0.5, 0.3, 0.1], // marcador Lonquén
-  ['click.wav', 21.72 - 0.11, 0, 0.5, 0.3, 0.1], // marcador Chacabuco
-  ['data.wav', 24.85 - 0.05, 0, 1.25, 0.3, 0.2], // contador 120 ha
-  ['shutter.wav', 27.0 - 0.1, 0, 0.6, 0.35, 0.1], // video real de Lonquén
-  ['whoosh.mp3', W(31.3), 1.25, 1.15, 0.4, 0.2], // del video a la maqueta de plantines
-  ['shutter.wav', 35.9 - 0.1, 0, 0.6, 0.35, 0.1], // video real de Chacabuco
-  ['whoosh.mp3', W(39.5), 1.25, 1.15, 0.4, 0.2], // del video al globo
-  ['pop.wav', 42.8, 0, 0.55, 0.32, 0.15], // píldora ORBECONSULTORES.COM
+  ['shutter.wav', 6.82 - 0.1, 0, 0.6, 0.35, 0.1], // foto real del talud ("ballenas")
+  ['whoosh.mp3', W(8.0), 1.25, 1.15, 0.4, 0.2], // de la foto al mapa
+  ['click.wav', 8.55 - 0.11, 0, 0.5, 0.3, 0.1], // marcador Cerro Ballena
+  ['data.wav', 11.15 - 0.05, 0, 1.25, 0.3, 0.2], // contador 40+
+  ['pop.wav', 14.75, 0, 0.55, 0.32, 0.15], // tarjeta 6 a 9 millones de años
+  ['shutter.wav', 17.12 - 0.1, 0, 0.6, 0.35, 0.1], // foto de la carretera
+  ['click.wav', 17.85 - 0.11, 0, 0.5, 0.3, 0.1], // sello mayor concentración
+  ['shutter.wav', 21.8 - 0.1, 0, 0.6, 0.35, 0.1], // foto cenital
+  ['pop.wav', 33.2, 0, 0.55, 0.32, 0.15], // timbre LEY 17.288
+  ['click.wav', 35.95 - 0.11, 0, 0.5, 0.3, 0.1], // INFORMAR
+  ['whoosh.mp3', W(37.15), 1.25, 1.15, 0.4, 0.2], // de la obra a la nube de puntos
+  ['pop.wav', 44.45, 0, 0.55, 0.32, 0.15], // píldora ORBECONSULTORES.COM
 ];
 
 const clean = (t) => t.toLowerCase().replace(/[¡!¿?.:,…]/g, '');
@@ -72,7 +71,7 @@ const rows = groups.map((g, i) => {
 
 fs.writeFileSync(path.join(ROOT, 'compositions', 'captions.html'), `<template>
   <style>
-    @font-face { font-family: "BahnC"; src: local("Bahnschrift SemiBold Condensed"), local("Bahnschrift"); font-weight: 600; font-stretch: condensed; }
+    @font-face { font-family: "BahnC"; src: local("Bahnschrift SemiBold Condensed"), local("Bahnschrift"), url("assets/fonts/BarlowCondensed-SemiBold.ttf"); font-weight: 600; font-stretch: condensed; }
     #root { position: absolute; inset: 0; pointer-events: none; }
     .cap { position: absolute; left: 0; right: 0; top: 1150px; overflow: visible; z-index: 20; }
     .capt { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -108,7 +107,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="lib/gsap.min.js"></script>
-    <script src="lib/rm.js"></script>
+    <script src="lib/geo.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0f3d2e; }

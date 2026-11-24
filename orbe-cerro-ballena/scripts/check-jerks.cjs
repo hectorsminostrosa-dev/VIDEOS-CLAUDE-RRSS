@@ -6,9 +6,9 @@ const { spawn } = require('child_process');
 const file = process.argv[2];
 const K = Number(process.argv[3] || 3);
 const W = 72, H = 128, FS = W * H;
-const CUTS = [3.89, 5.9, 8.44, 15.35, 22.37, 25.52, 29.17, 32.63, 37.75, 42.93, 46.51, 53.03, 59.09, 60.77, 63.99, 68.6];
+const CUTS = [6.82, 8.0, 10.75, 17.12, 21.8, 24.45, 37.15];
 // Momentos con cambios bruscos a propósito (golpes, sellos, aparición de tarjetas grandes), en segundos.
-const EVENTS = [3.98, 22.53, 25.52, 29.73, 36.61, 61.37, 67.81];
+const EVENTS = [17.85, 22.4, 23.9, 33.2, 43.95];
 
 const ff = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${W}:${H},format=gray`, '-f', 'rawvideo', '-']);
 let buf = Buffer.alloc(0), prev = null;
@@ -29,7 +29,7 @@ ff.on('close', () => {
   const flags = [];
   for (let i = 3; i < diffs.length - 3; i++) {
     const t = (i + 1) / fps;
-    if (near(t, CUTS, 0.5) || near(t, EVENTS, 0.25) || t > 68.4) continue;
+    if (near(t, CUTS, 0.5) || near(t, EVENTS, 0.25) || t > 46.9) continue;
     const around = [diffs[i - 3], diffs[i - 2], diffs[i - 1], diffs[i + 1], diffs[i + 2], diffs[i + 3]];
     const m = Math.max(med(around), 0.15);
     if (diffs[i] > K * m && diffs[i] > 1.0) flags.push({ t: t.toFixed(3), cambio: diffs[i].toFixed(2), vecinos: m.toFixed(2) });
