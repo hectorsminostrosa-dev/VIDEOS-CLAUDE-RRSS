@@ -27,7 +27,7 @@ const SFX = [
   ['shutter.wav', 6.82 - 0.1, 0, 0.6, 0.35, 0.1], // foto real del talud ("ballenas")
   ['whoosh.mp3', W(8.0), 1.25, 1.15, 0.4, 0.2], // de la foto al mapa
   ['click.wav', 8.55 - 0.11, 0, 0.5, 0.3, 0.1], // marcador Cerro Ballena
-  ['data.wav', 11.15 - 0.05, 0, 1.25, 0.3, 0.2], // contador 40+
+  ['data.wav', 11.4 - 0.05, 0, 1.25, 0.3, 0.2], // contador 40+
   ['pop.wav', 14.75, 0, 0.55, 0.32, 0.15], // tarjeta 6 a 9 millones de años
   ['shutter.wav', 17.12 - 0.1, 0, 0.6, 0.35, 0.1], // foto de la carretera
   ['click.wav', 17.85 - 0.11, 0, 0.5, 0.3, 0.1], // sello mayor concentración

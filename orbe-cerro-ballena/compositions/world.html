@@ -306,11 +306,11 @@
           c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(x0, y0 + (1 - eOut(a)) * 16, w, h, 30); c.fill(); c.shadowColor = "transparent";
           c.translate(x0, y0 + (1 - eOut(a)) * 16); fn(c); c.restore();
         };
-        const a1 = prog(t, 10.95, 11.3);
+        const a1 = prog(t, 11.25, 11.6);
         card(50, 330, 470, 250, a1, (q) => {
-          const n = Math.round(40 * io(prog(t, 11.15, 12.4)));
+          const n = Math.round(40 * io(prog(t, 11.4, 12.6)));
           q.textBaseline = "alphabetic"; q.fillStyle = PROF; q.font = "800 132px GothamX"; q.textAlign = "right"; q.fillText(String(n), 300, 160);
-          q.fillStyle = VERDE; q.globalAlpha *= prog(t, 12.3, 12.6); q.textAlign = "left"; q.fillText("+", 306, 160); q.globalAlpha = a1 * outA;
+          q.fillStyle = VERDE; q.globalAlpha *= prog(t, 12.5, 12.8); q.textAlign = "left"; q.fillText("+", 306, 160); q.globalAlpha = a1 * outA;
           q.fillStyle = VERDE; q.fillRect(205, 186, 60, 5);
           q.fillStyle = GRAF; q.font = "800 34px GothamX"; q.textAlign = "center"; q.fillText("BALLENAS", 235, 228);
         });
@@ -722,7 +722,7 @@
           o.save(); o.beginPath(); o.rect(0, 0, W, Math.max(0, yf)); o.clip(); o.drawImage(img, 0, 0); o.restore();
           seam(yf);
         } else o.drawImage(draw(SEG[i][1], t), 0, 0);
-        if (t > 10.9 && t < 17.2) siteCards(o, t);
+        if (t > 11.2 && t < 17.2) siteCards(o, t);
         const tp = io(prog(t, 43.8, 44.8));
         if (tp > 0) topo(o, t, 0.4 * tp);
         // destello de cámara al aparecer cada foto
