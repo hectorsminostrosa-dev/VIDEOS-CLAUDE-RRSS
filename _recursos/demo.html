@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Muestra: Magic FX + Tabler Icons</title>
+<!-- Muestra de todos los efectos e íconos en 1080x1920. Abrir con ?t=2.5 para ver un instante exacto,
+     o sin ?t para verlo animado en el navegador. -->
+<style>
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+<script src="tabler-icons/tabler-icons.js"></script>
+<script src="tabler-icons/tabler.js"></script>
+<script src="magic-ui/magic-fx.js"></script>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c = document.getElementById("c"), ctx = c.getContext("2d");
+const MAG = "#CA3390";
+function label(txt, x, y) {
+  ctx.save(); ctx.font = "500 30px Bahnschrift, 'DejaVu Sans', sans-serif"; ctx.fillStyle = "rgba(255,255,255,.7)";
+  ctx.textAlign = "left"; ctx.fillText(txt, x, y); ctx.restore();
+}
+function card(x, y, w, h) {
+  ctx.save(); ctx.fillStyle = "rgba(0,0,0,.82)"; ctx.strokeStyle = "rgba(202,51,144,.35)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#06060a"); bg.addColorStop(1, "#1a0614");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1920);
+
+  MFX.flickeringGrid(ctx, { t, x: 0, y: 0, w: 1080, h: 640, maxOpacity: 0.18 });
+  MFX.lightRays(ctx, { t, x: 0, y: 0, w: 1080, h: 900, intensity: 0.45 });
+  MFX.meteors(ctx, { t, x: 0, y: 0, w: 1080, h: 700, count: 10 });
+  label("lightRays · meteors · flickeringGrid", 60, 230);
+
+  // Tarjeta con borderBeam + íconos que se dibujan
+  card(90, 300, 420, 300);
+  MFX.borderBeam(ctx, { t, x: 90, y: 300, w: 420, h: 300, r: 12, duration: 4 });
+  TABLER.draw(ctx, "truck", 300, 420, { size: 150, color: "#fff", draw: ((t % 3) / 1.5), glow: 0 });
+  label("borderBeam + trazo", 90, 640);
+
+  card(570, 300, 420, 300);
+  MFX.shineBorder(ctx, { t, x: 570, y: 300, w: 420, h: 300, r: 12 });
+  TABLER.draw(ctx, "heart", 780, 420, { size: 150, style: "filled", color: MAG, glow: 18 });
+  label("shineBorder + relleno", 570, 640);
+
+  // animatedBeam entre nodos con íconos
+  const nodes = [[180, 820, "building-bank"], [540, 760, "coin"], [900, 820, "user"]];
+  const k1 = MFX.animatedBeam(ctx, { t, x1: 180, y1: 820, x2: 540, y2: 760, curvature: 90, duration: 1.8 });
+  const k2 = MFX.animatedBeam(ctx, { t, x1: 540, y1: 760, x2: 900, y2: 820, curvature: 90, duration: 1.8, start: 0.9 });
+  nodes.forEach(([x, y, n], i) => {
+    ctx.save(); ctx.fillStyle = "rgba(0,0,0,.85)"; ctx.strokeStyle = MAG; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y, 64, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+    TABLER.draw(ctx, n, x, y, { size: 70, color: "#fff" });
+  });
+  label("animatedBeam", 60, 950);
+
+  // Ripple con ícono al centro
+  MFX.ripple(ctx, { t, x: 540, y: 1150, base: 70, step: 38, rings: 6 });
+  TABLER.draw(ctx, "alert-triangle", 540, 1150, { size: 80, color: "#fff" });
+  label("ripple", 60, 1100);
+
+  // Shiny text + sparkles
+  MFX.shinyText(ctx, "−18%", { t, x: 540, y: 1400, font: "700 150px Montserrat, 'DejaVu Sans', sans-serif" });
+  MFX.sparkles(ctx, { t, x: 340, y: 1310, w: 400, h: 180, count: 8 });
+  label("shinyText + sparkles", 60, 1330);
+
+  // Marquee de íconos
+  const icons = ["chart-bar", "world", "bolt", "building-factory", "car", "plane", "pill", "device-gamepad-2"];
+  MFX.marquee(ctx, { t, x: 0, y: 1560, w: 1080, speed: 140, gap: 50, widths: icons.map(() => 90) },
+    (cx, i, px, y) => TABLER.draw(cx, icons[i], px + 45, y, { size: 90, color: i % 2 ? "#fff" : MAG }));
+  label("marquee", 60, 1500);
+
+  MFX.retroGrid(ctx, { t, x: 0, y: 1620, w: 1080, h: 300, horizon: 0.05, opacity: 0.45 });
+}
+const q = new URLSearchParams(location.search).get("t");
+if (q != null) render(parseFloat(q));
+else { const t0 = performance.now(); (function loop() { render((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>

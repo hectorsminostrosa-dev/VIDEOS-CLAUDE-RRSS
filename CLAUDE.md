@@ -110,6 +110,7 @@ Trabaja en Claude Code, en Windows. Herramientas (portables, en `D:\herramientas
 5. **Generar subtítulos** con `node scripts/build-captions.cjs`, ajustando `OFF` (recorte), `DUR` (duración) y `TOTAL` (duración con el cierre), `KEY` (palabras con recuadro magenta), `POPS`, `CLICKS` y `CUTS` (momentos de cada sonido). El mismo script genera `index.html` con los sonidos.
 6. **Construir la escena 3D** en `world.html`: cada toma con su set, cámara y tiempos tomados de la voz; todo debe depender solo del tiempo `t`.
 7. **Revisar** con `npx hyperframes check --json` y `npx hyperframes snapshot --at <tiempos>`, mirando las hojas de capturas. Corrige y vuelve a mirar lo cambiado.
+   Íconos y efectos listos en `_recursos\` (ver su `README.md`): **Tabler Icons** (6.545 íconos MIT; buscador `node _recursos/tabler-icons/buscar.cjs <palabra>`) y **Magic FX** (efectos de Magic UI rehechos en canvas 2D, dependientes solo de `t`: borde con destello, haz entre nodos, ondas, rayos de luz, meteoros, texto brillante, cinta, destellos, grillas). Se copian a `lib/` del video. Con moderación.
 8. **Renderizar** en segundo plano: `npx hyperframes render -o video-final.mp4`
 9. **Comprobar el MP4 real:** formato y duración con `ffprobe`, volumen con `volumedetect`, sincronía con `silencedetect` y cuadros con `ffmpeg`.
 10. **Entregar:** el archivo, las diferencias con el guion, lo ilustrativo, los riesgos editoriales y lo no comprobado. Nunca digas que se escuchó el audio: solo se mide.
