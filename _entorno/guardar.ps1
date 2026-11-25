@@ -10,12 +10,21 @@ $env:Path = "D:\herramientas\git\cmd;" + $env:Path
 $Proyecto = Split-Path -Parent $PSScriptRoot
 Set-Location $Proyecto
 
+# Primero trae lo nuevo de GitHub (por ejemplo, cambios hechos desde otra sesión), sin mezclar a la fuerza
+& git pull --ff-only -q
+if ($LASTEXITCODE -ne 0) { throw "No se pudo traer lo nuevo de GitHub: revisa los cambios antes de guardar" }
+
+# Skills que no se respaldan aunque estén en este PC (2026-11-25: 3dviz-pro-max, autor no identificado y sin uso)
+$SkillsFuera = @("3dviz-pro-max")
+
 # Skills y memoria de este PC -> _entorno\
 $skills = "$env:USERPROFILE\.claude\skills"
 $clave = ($Proyecto -replace '[^A-Za-z0-9]', '-')
 $mem = "$env:USERPROFILE\.claude\projects\$clave\memory"
 if (Test-Path $skills) {
-    & robocopy $skills "$Proyecto\_entorno\skills" /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+    & robocopy $skills "$Proyecto\_entorno\skills" /MIR /XD $SkillsFuera /NFL /NDL /NJH /NJS /NP | Out-Null
+    foreach ($s in $SkillsFuera) { if (Test-Path "$Proyecto\_entorno\skills\$s") { Remove-Item -Recurse -Force "$Proyecto\_entorno\skills\$s" } }
+    foreach ($s in $SkillsFuera) { if (Test-Path "$skills\$s") { Write-Host "Aviso: la skill $s sigue en este PC ($skills\$s). Bórrala si no la usas." -ForegroundColor Yellow } }
 }
 if (Test-Path $mem) {
     & robocopy $mem "$Proyecto\_entorno\memoria" /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
