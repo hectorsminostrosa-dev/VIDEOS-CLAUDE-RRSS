@@ -14,6 +14,8 @@ ONLY = set(sys.argv[2:])
 FPS = 30000 / 1001
 VW, VH = 3840, 2160
 PRE, POST, CARD, XF = 0.15, 0.45, 2.5, 0.4
+VERSION = '-v2'        # 2026-12-01 v2: título solo al inicio (fade out a los 3,5 s), barra más chica, logo aparte
+TITLE_OUT = 3.5
 
 clips = json.load(open(os.path.join(ROOT, 'scripts', 'clips.json'), encoding='utf-8'))
 words = [w for s in json.load(open(os.path.join(ROOT, '_datos', 'transcripcion.json'), encoding='utf-8'))['segments'] for w in s['words']]
@@ -110,16 +112,18 @@ for c in clips:
     fc = (f"[0:v]sendcmd=f='{cmd_f}',crop=w={Wc}:h={Hc}:x={X[0]}:y={Y[0]},scale=1080:1920:flags=lanczos,setsar=1,"
           f"ass='{ass_f}':fontsdir='{fonts}'[v0];"
           f"[2:v]format=rgba,fade=in:st=0.35:d=0.35:alpha=1,fade=out:st=4.6:d=0.28:alpha=1[tag];"
-          f"[v0][1:v]overlay=0:0[v1];[v1][tag]overlay=0:0,format=yuv420p,fps={FPS}[vm];"
+          f"[1:v]format=rgba,fade=out:st={TITLE_OUT}:d=0.28:alpha=1[tit];"
+          f"[v0][4:v]overlay=0:0[vl];[vl][tit]overlay=0:0[v1];[v1][tag]overlay=0:0,format=yuv420p,fps={FPS}[vm];"
           f"[3:v]fps={FPS},format=yuv420p,setsar=1[vc];"
           f"[vm][vc]xfade=transition=fade:duration={XF}:offset={D - XF:.3f}[v];"
           f"[0:a]aformat=channel_layouts=stereo,afade=in:d=0.04,afade=out:st={D - 0.35:.3f}:d=0.35,apad=pad_dur={CARD - XF:.3f},"
           f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-    out = os.path.join(ROOT, 'salida', c['id'] + '.mp4')
+    out = os.path.join(ROOT, 'salida', c['id'] + VERSION + '.mp4')
     args = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{A:.3f}', '-t', f'{D:.3f}', '-i', SRC,
             '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(O, c['id'] + '-titulo.png'),
             '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(O, 'rotulo.png'),
             '-loop', '1', '-t', f'{CARD:.3f}', '-i', os.path.join(O, 'cierre.png'),
+            '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(O, 'logo.png'),
             '-filter_complex', fc, '-map', '[v]', '-map', '[a]',
             '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
             '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]
