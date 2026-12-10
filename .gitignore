@@ -26,3 +26,11 @@ _snap*/
 
 # Videos de origen dentro de los proyectos: van a Drive, no a GitHub
 *.mp4
+
+# Material de origen descargado de Drive y archivos de trabajo (fotos, videos, cuadros sueltos)
+/mentes-pase-fin-de-ano/_src/
+/mentes-pase-fin-de-ano/_work/
+*.MOV
+*.MP4
+*.mov
+*.HEIC
