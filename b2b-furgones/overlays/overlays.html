@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Fuente del usuario: Gotham (instalada en su PC). Si no está, Montserrat (archivo local), la más parecida. */
+  @font-face { font-family: "B2BFont"; src: local("Gotham Book"), local("Gotham-Book"), url("../assets/fonts/Montserrat.ttf"); font-weight: 400; }
+  @font-face { font-family: "B2BFont"; src: local("Gotham Medium"), local("Gotham-Medium"), url("../assets/fonts/Montserrat.ttf"); font-weight: 500; }
+  @font-face { font-family: "B2BFont"; src: local("Gotham Bold"), local("Gotham-Bold"), url("../assets/fonts/Montserrat.ttf"); font-weight: 700; }
+  @font-face { font-family: "B2BFont"; src: local("Gotham Black"), local("Gotham-Black"), url("../assets/fonts/Montserrat.ttf"); font-weight: 800; }
+
+  :root {
+    --naranja: #DD471E; --naranja-prof: #C15521; --amarillo: #FFD21B;
+    --grafito: #262626; --gris: #5F5B5C; --blanco: #FFFFFF;
+  }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { text-shadow: 0 2px 18px rgba(0,0,0,.45); width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "B2BFont", "Montserrat", Arial, sans-serif; color: var(--blanco); }
+  .layer { position: absolute; inset: 0; display: none; }
+  .layer.on { display: block; }
+
+  /* Degradados grafito para que el texto y el logo se lean sobre el cielo y el suelo claros */
+  #grad .top { position: absolute; left: 0; right: 0; top: 0; height: 620px;
+    background: linear-gradient(to bottom, rgba(38,38,38,.62) 0%, rgba(38,38,38,.38) 45%, rgba(38,38,38,0) 100%); }
+  #grad .bot { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px;
+    background: linear-gradient(to top, rgba(38,38,38,.82) 0%, rgba(38,38,38,.74) 45%, rgba(38,38,38,.45) 70%, rgba(38,38,38,0) 100%); }
+  /* Refuerzo detrás del titular inicial (va en la misma capa y se funde con él) */
+  #hook .veil { position: absolute; left: 0; right: 0; top: 1050px; bottom: 0;
+    background: linear-gradient(to bottom, rgba(38,38,38,0) 0%, rgba(38,38,38,.55) 30%, rgba(38,38,38,.6) 100%); }
+
+  /* Logo en tomas con foto: arriba a la derecha */
+  #logo img { position: absolute; right: 72px; top: 290px; width: 250px; }
+
+  /* Bloque de texto inferior, centrado */
+  .block { position: absolute; left: 100px; right: 100px; top: 1290px; text-align: center; }
+  .title { font-weight: 800; font-size: 72px; line-height: 1.02; text-transform: uppercase; letter-spacing: .5px; }
+  .head { font-weight: 700; font-size: 60px; line-height: 1.15; }
+  .line { width: 120px; height: 6px; background: var(--amarillo); margin: 30px auto 0; border-radius: 3px; }
+  .tag { text-shadow: none; display: inline-block; background: var(--amarillo); color: var(--grafito); font-weight: 800; font-size: 52px;
+    letter-spacing: 3px; padding: 10px 34px 8px; border-radius: 24px; margin-bottom: 26px; }
+  .small { font-weight: 500; font-size: 36px; letter-spacing: 6px; text-transform: uppercase; color: var(--amarillo); margin-bottom: 14px; }
+
+  /* Beneficios: tres renglones con barra naranja (eco de la barra de "| RENTAL") */
+  .ben { position: absolute; left: 150px; right: 100px; font-weight: 700; font-size: 56px; line-height: 1.1;
+    padding-left: 34px; border-left: 8px solid var(--naranja); }
+  #ben1 .ben { top: 1300px; } #ben2 .ben { top: 1405px; } #ben3 .ben { top: 1510px; }
+
+  /* Cierre */
+  #o-bg { background: var(--grafito); text-shadow: none; }
+  #o-bg canvas { position: absolute; inset: 0; }
+  #o-bg svg { position: absolute; inset: 0; }
+  #o-logo img { position: absolute; left: 50%; transform: translateX(-50%); top: 440px; width: 380px; }
+  #o-title .t { position: absolute; left: 100px; right: 100px; top: 760px; text-align: center;
+    font-weight: 800; font-size: 96px; line-height: 1.0; text-transform: uppercase; }
+  #o-title .line { position: absolute; left: 480px; top: 990px; margin: 0; }
+  #o-sub .t { position: absolute; left: 100px; right: 100px; top: 1050px; text-align: center; font-weight: 400; font-size: 42px; line-height: 1.32; }
+  #o-sub b { font-weight: 700; }
+  #o-cta .lab { position: absolute; left: 0; right: 0; top: 1250px; text-align: center; font-weight: 500; font-size: 34px; }
+  #o-cta .pill { text-shadow: none; position: absolute; left: 50%; transform: translateX(-50%); top: 1306px; white-space: nowrap;
+    background: var(--naranja-prof); color: var(--amarillo); font-weight: 800; font-size: 58px; padding: 18px 64px 16px; border-radius: 999px; }
+  #o-contact .t { position: absolute; left: 100px; right: 100px; top: 1480px; text-align: center; font-weight: 500; font-size: 36px; line-height: 1.5; }
+  #o-contact .t span { color: var(--amarillo); }
+</style>
+</head>
+<body>
+  <div class="layer" id="grad"><div class="top"></div><div class="bot"></div></div>
+  <div class="layer" id="logo"><img src="../assets/img/logo-b2b-oscuro.png"></div>
+
+  <div class="layer" id="hook"><div class="veil"></div><div class="block" style="top:1250px">
+    <div class="tag">FURGONES</div>
+    <div class="title">Disponibles<br>para tu empresa</div>
+    <div class="line"></div>
+  </div></div>
+
+  <div class="layer" id="modelo"><div class="block" style="top:1360px">
+    <div class="small">Peugeot Partner</div>
+    <div class="head">Furgón de carga</div>
+  </div></div>
+
+  <div class="layer" id="carga"><div class="block" style="top:1330px">
+    <div class="head">Espacio de carga<br>para tu operación</div>
+  </div></div>
+
+  <div class="layer" id="cabina"><div class="block" style="top:1330px">
+    <div class="head">Cabina cómoda<br>y equipada</div>
+  </div></div>
+
+  <div class="layer" id="ben1"><div class="ben">Mantención incluida</div></div>
+  <div class="layer" id="ben2"><div class="ben">Asistencia 24/7</div></div>
+  <div class="layer" id="ben3"><div class="ben">Vehículo de reemplazo</div></div>
+
+  <div class="layer" id="modal"><div class="block" style="top:1330px">
+    <div class="head">Leasing operativo<br>o arriendo spot</div>
+  </div></div>
+
+  <div class="layer" id="o-bg">
+    <canvas id="topo" width="1080" height="1920"></canvas>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+      <rect x="54" y="54" width="972" height="1812" rx="36" ry="36" fill="none" stroke="#FFD21B" stroke-width="6" stroke-dasharray="26 16" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="layer" id="o-logo"><img src="../assets/img/logo-b2b-oscuro.png"></div>
+  <div class="layer" id="o-title"><div class="t">Cotiza tu<br>furgón</div><div class="line"></div></div>
+  <div class="layer" id="o-sub"><div class="t"><b>Leasing operativo</b> y <b>arriendo spot</b><br>de vehículos para empresas</div></div>
+  <div class="layer" id="o-cta"><div class="lab">Ingresa a</div><div class="pill">www.b2brental.cl</div></div>
+  <div class="layer" id="o-contact"><div class="t">contacto@b2brental.cl<br><span>B2B Rental</span> en LinkedIn</div></div>
+
+<script>
+  // Textura topográfica del cierre: líneas onduladas blancas al 5,5 %, trazo 3 px (sistema de diseño 6.6). Determinista.
+  (function () {
+    const c = document.getElementById("topo").getContext("2d");
+    c.strokeStyle = "rgba(255,255,255,0.055)"; c.lineWidth = 3; c.lineJoin = "round";
+    for (let i = -4; i < 34; i++) {
+      c.beginPath();
+      for (let x = -20; x <= 1100; x += 10) {
+        const y = i * 62 + 40 * Math.sin(x * 0.0052 + i * 0.55) + 22 * Math.sin(x * 0.0123 - i * 0.9) + 9 * Math.sin(x * 0.031 + i * 1.7);
+        x === -20 ? c.moveTo(x, y) : c.lineTo(x, y);
+      }
+      c.stroke();
+    }
+  })();
+  window.show = (id) => { document.querySelectorAll(".layer").forEach((l) => l.classList.toggle("on", l.id === id)); };
+</script>
+</body>
+</html>
