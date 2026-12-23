@@ -118,7 +118,7 @@ for c in clips:
           f"[vm][vc]xfade=transition=fade:duration={XF}:offset={D - XF:.3f}[v];"
           f"[0:a]aformat=channel_layouts=stereo,afade=in:d=0.04,afade=out:st={D - 0.35:.3f}:d=0.35,apad=pad_dur={CARD - XF:.3f},"
           f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-    out = os.path.join(ROOT, 'salida', c['id'] + VERSION + '.mp4')
+    out = os.path.join(ROOT, 'salida', c['id'] + c.get('version', VERSION) + '.mp4')
     args = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{A:.3f}', '-t', f'{D:.3f}', '-i', SRC,
             '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(O, c['id'] + '-titulo.png'),
             '-loop', '1', '-t', f'{D:.3f}', '-i', os.path.join(O, 'rotulo.png'),

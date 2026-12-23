@@ -1,6 +1,81 @@
 [
-  { "id": "clip1-metamorfosis", "a": 13.62, "b": 40.68, "titulo": ["ORBE está sufriendo", "una metamorfosis"], "claves": ["metamorfosis", "líder", "profesionales", "maduración"] },
-  { "id": "clip2-lideres", "a": 41.50, "b": 69.08, "titulo": ["Diseñada para ser", "líder ambiental"], "claves": ["líder", "especialistas", "know-how", "innovación", "absolutos", "latinoamérica", "chile"] },
-  { "id": "clip3-armonia", "a": 126.84, "b": 170.74, "titulo": ["De fiscalizar", "a la armonía"], "claves": ["impositiva", "fiscalizativa", "amigable", "sustentable", "armonía", "equilibrio"] },
-  { "id": "clip4-sustentabilidad", "a": 186.52, "b": 243.62, "titulo": ["Sin sustentabilidad honesta", "no hay futuro"], "claves": ["sustentabilidad", "honesta", "paisajismo", "comunidades", "mínimas", "normativa", "mejores"] }
+  {
+    "id": "clip1-metamorfosis",
+    "a": 13.62,
+    "b": 40.68,
+    "titulo": [
+      "ORBE está sufriendo",
+      "una metamorfosis"
+    ],
+    "claves": [
+      "metamorfosis",
+      "líder",
+      "profesionales",
+      "maduración"
+    ]
+  },
+  {
+    "id": "clip2-lideres",
+    "a": 41.5,
+    "b": 69.08,
+    "titulo": [
+      "Diseñada para ser",
+      "líder ambiental"
+    ],
+    "claves": [
+      "líder",
+      "especialistas",
+      "know-how",
+      "innovación",
+      "absolutos",
+      "latinoamérica",
+      "chile"
+    ]
+  },
+  {
+    "id": "clip3-armonia",
+    "a": 126.84,
+    "b": 170.74,
+    "titulo": [
+      "De fiscalizar",
+      "a la armonía"
+    ],
+    "claves": [
+      "impositiva",
+      "fiscalizativa",
+      "amigable",
+      "sustentable",
+      "armonía",
+      "equilibrio"
+    ]
+  },
+  {
+    "id": "clip4-sustentabilidad",
+    "a": 186.52,
+    "b": 243.62,
+    "titulo": [
+      "Sin sustentabilidad honesta",
+      "no hay futuro"
+    ],
+    "claves": [
+      "sustentabilidad",
+      "honesta",
+      "paisajismo",
+      "comunidades",
+      "mínimas",
+      "normativa",
+      "mejores"
+    ]
+  },
+  {
+    "id": "clip1-2-orbe-lider",
+    "a": 13.62,
+    "b": 69.08,
+    "titulo": [
+      "Diseñada para ser",
+      "líder ambiental"
+    ],
+    "version": "-v3",
+    "nota": "v3 (2026-12-23): une clip1 y clip2 en un solo video, a pedido"
+  }
 ]
