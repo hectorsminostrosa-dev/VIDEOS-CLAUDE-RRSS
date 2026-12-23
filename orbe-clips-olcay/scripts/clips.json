@@ -68,7 +68,7 @@
     ]
   },
   {
-    "id": "clip1-2-orbe-lider",
+    "id": "clip1-2-orbe-lider-v3-registro",
     "a": 13.62,
     "b": 69.08,
     "titulo": [
@@ -76,6 +76,20 @@
       "líder ambiental"
     ],
     "version": "-v3",
-    "nota": "v3 (2026-12-23): une clip1 y clip2 en un solo video, a pedido"
+    "solo_registro": true,
+    "nota": "v3: arrancaba en 13,47 s y cortaba el inicio de 'ORBE'"
+  },
+  {
+    "id": "clip1-2-orbe-lider",
+    "a": 13.62,
+    "b": 69.08,
+    "titulo": [
+      "Diseñada para ser",
+      "líder ambiental"
+    ],
+    "version": "-v4",
+    "nota": "v4 (2026-12-23): parte 1 s antes de 'ORBE' (la voz arranca en 13,4 s) con el sonido entrando en fade in, a pedido",
+    "inicio": 12.4,
+    "fade_in": 0.95
   }
 ]
