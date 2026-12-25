@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.ttf") format("truetype"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f1e3c6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat"; }
+      #lienzo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .src { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.6" data-width="1080" data-height="1920">
+      <img class="src" id="i-grove" src="assets/img/grove.png" alt="" />
+      <img class="src" id="i-avion" src="assets/img/avion.png" alt="" />
+      <img class="src" id="i-moneda" src="assets/img/moneda.png" alt="" />
+      <img class="src" id="i-montero" src="assets/img/montero.png" alt="" />
+      <img class="src" id="i-multitud" src="assets/img/multitud.png" alt="" />
+      <canvas id="lienzo" width="1080" height="1920"></canvas>
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="10.95" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="1.08" data-duration="1.15" data-track-index="5" data-volume="0.4" data-media-start="1.25" data-fade-out="0.2"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/click.wav" data-start="4.5" data-duration="0.34" data-track-index="6" data-volume="0.3" data-media-start="0.11"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/pop.wav" data-start="6.99" data-duration="0.55" data-track-index="6" data-volume="0.32" data-fade-out="0.15"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/data.wav" data-start="9.32" data-duration="1.25" data-track-index="6" data-volume="0.3" data-media-start="0.05" data-fade-out="0.2"></audio>
+    </div>
+    <script>
+      // Collage editorial en crema, rojo y negro. Todo depende solo del tiempo t.
+      (() => {
+        const W = 1080, H = 1920, TOTAL = 11.6;
+        const CREMA = '#f1e3c6', ROJO = '#ff3a12', NEGRO = '#15110e';
+        const cv = document.getElementById('lienzo'), out = cv.getContext('2d');
+        const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+        const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+        const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+        const outE = (a, b, x) => 1 - Math.pow(1 - clamp((x - a) / (b - a)), 4);
+        const inOut = (k) => (k < 0.5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2);
+        const rnd = (() => { let s = 1932; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+
+        // ---------- recortes ----------
+        const GROVE = [[125,1128],[150,960],[190,892],[255,852],[320,785],[405,750],[490,722],[560,655],[612,598],[620,575],[603,478],[578,470],[556,410],[545,342],[566,314],[571,270],[579,190],[602,135],[660,82],[730,49],[790,40],[850,49],[920,92],[968,140],[993,195],[1002,290],[1026,314],[1032,360],[1020,440],[1008,466],[985,472],[960,560],[935,640],[965,708],[1070,778],[1200,852],[1290,907],[1323,960],[1343,1050],[1366,1128]];
+        const MONTERO = [[395,1300],[405,1050],[430,850],[490,690],[580,590],[670,512],[682,496],[642,460],[621,380],[605,290],[598,200],[611,150],[641,116],[700,100],[790,95],[858,107],[885,150],[884,252],[903,254],[908,290],[894,350],[876,366],[883,405],[842,492],[960,556],[1130,610],[1230,700],[1280,900],[1300,1300]];
+        const TECHO = [[0,476],[60,468],[110,452],[190,418],[250,446],[258,486],[390,511],[430,531],[600,564],[780,596],[998,624],[1006,696],[1026,718],[1170,748],[1176,801],[1206,806],[1211,851],[1308,846]];
+        const smoothPath = (x, p) => {
+          x.beginPath(); x.moveTo(p[0][0], p[0][1]);
+          for (let i = 1; i < p.length - 1; i++) x.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+          x.lineTo(p[p.length - 1][0], p[p.length - 1][1]); x.closePath();
+        };
+        // Impresión en tinta cálida con trama fina de puntos
+        const INK = [24, 19, 15], PAP = [240, 226, 199];
+        function print(img, { lo = 0, hi = 255, gamma = 1, alpha = null, dot = 7 } = {}) {
+          const w = img.naturalWidth, h = img.naturalHeight, c = mk(w, h), x = c.getContext('2d', { willReadFrequently: true });
+          x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, w, h), p = d.data;
+          for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+            const k = (j * w + i) * 4, L = 0.3 * p[k] + 0.59 * p[k + 1] + 0.11 * p[k + 2];
+            let v = Math.pow(clamp((L - lo) / (hi - lo)), gamma);
+            const u = ((i + j) * Math.PI) / dot, q = ((i - j) * Math.PI) / dot;
+            v = clamp(v + 0.1 * Math.sin(u) * Math.sin(q) + (rnd() - 0.5) * 0.1);
+            for (let m = 0; m < 3; m++) p[k + m] = INK[m] + (PAP[m] - INK[m]) * v;
+            if (alpha) p[k + 3] = 255 * alpha(L, i, j);
+          }
+          x.putImageData(d, 0, 0); return c;
+        }
+        // Tijera: aplica el contorno y deja un borde de papel
+        function cut(pr, poly, border) {
+          const c = mk(pr.width, pr.height), x = c.getContext('2d');
+          if (border) { x.lineJoin = 'round'; x.lineWidth = border * 2; x.strokeStyle = '#f7ecd4'; smoothPath(x, poly); x.stroke(); }
+          x.save(); smoothPath(x, poly); x.clip(); x.drawImage(pr, 0, 0); x.restore(); return c;
+        }
+        const roof = (i) => { for (let k = 1; k < TECHO.length; k++) if (i <= TECHO[k][0]) { const [a, b] = [TECHO[k - 1], TECHO[k]]; return a[1] + ((b[1] - a[1]) * (i - a[0])) / (b[0] - a[0]); } return 846; };
+        let ART = null, PAPER = null;
+        function build() {
+          const g = (id) => document.getElementById(id);
+          ART = {
+            grove: cut(print(g('i-grove'), { lo: 25, hi: 225, gamma: 0.95 }), GROVE, 9),
+            montero: cut(print(g('i-montero'), { lo: 6, hi: 212, gamma: 1.05, dot: 7 }), MONTERO, 9),
+            avion: print(g('i-avion'), { lo: 40, hi: 230, dot: 9, alpha: (L, i, j) => (i < 90 || i > 1075 || j < 110 || j > 615 ? 0 : 1 - ss(150, 192, L)) }),
+            avionO: print(g('i-avion'), { lo: 60, hi: 300, gamma: 1.2, dot: 9, alpha: (L, i, j) => (i < 90 || i > 1075 || j < 110 || j > 615 ? 0 : 1 - ss(140, 166, L)) }),
+            moneda: print(g('i-moneda'), { lo: 30, hi: 205, dot: 6, alpha: (L, i, j) => { const r = roof(i); return j >= r ? 1 : j < r - 75 ? 0 : 1 - ss(135, 185, L); } }),
+            multitud: print(g('i-multitud'), { lo: 15, hi: 200, gamma: 0.9, dot: 9 }),
+          };
+          { // repasa con tinta alas y montantes, casi invisibles en la foto original
+            const x = ART.avionO.getContext('2d'); x.strokeStyle = '#2b241e'; x.lineCap = 'round';
+            [[104, 270, 655, 258, 15], [140, 471, 400, 468, 13], [204, 272, 226, 400, 11], [290, 270, 312, 380, 11], [574, 262, 560, 340, 10], [655, 240, 670, 345, 10]].forEach(([a, b, c, d, w]) => { x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); });
+          }
+          PAPER = mk(W, H); const x = PAPER.getContext('2d'), d = x.createImageData(W, H);
+          for (let k = 0; k < d.data.length; k += 4) { const v = rnd() > 0.5 ? 255 : 0; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = rnd() * 17; }
+          x.putImageData(d, 0, 0);
+        }
+
+        // ---------- piezas ----------
+        const disc = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, Math.max(0, r), 0, 7); x.fill(); };
+        const line = (x, a, b, c, d, col, w = 2) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+        const cross = (x, cx, cy, s, col, rot = 0) => { x.save(); x.translate(cx, cy); x.rotate(rot); line(x, -s, 0, s, 0, col, 3); line(x, 0, -s, 0, s, col, 3); x.restore(); };
+        const place = (x, im, cx, bottom, w, rot = 0, sh = true) => {
+          const h = (w * im.height) / im.width; x.save(); x.translate(cx, bottom); x.rotate(rot);
+          if (sh) { x.shadowColor = 'rgba(0,0,0,.38)'; x.shadowBlur = 34; x.shadowOffsetX = 14; x.shadowOffsetY = 16; }
+          x.drawImage(im, -w / 2, -h, w, h); x.restore();
+        };
+        // Texto: cada palabra aparece con un fundido al decirse. words = [[texto, instante], ...]
+        function text(x, t, words, y, size, weight, col, ls = -0.035) {
+          x.font = `${weight} ${size}px Montserrat`; x.letterSpacing = size * ls + 'px'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+          const sp = size * 0.24, ws = words.map((w) => x.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+          let px = (W - tot) / 2; const ga = x.globalAlpha;
+          words.forEach((w, i) => { const k = ss(w[1] - 0.06, w[1] + 0.14, t); x.globalAlpha = ga * k; x.fillStyle = col; x.fillText(w[0], px, y + (1 - k) * 14); px += ws[i] + sp; });
+          x.globalAlpha = ga; x.letterSpacing = '0px';
+        }
+        const giant = (x, s, y, size, col, dx = 0) => { x.font = `900 ${size}px Montserrat`; x.letterSpacing = -size * 0.06 + 'px'; x.textAlign = 'center'; x.fillStyle = col; x.fillText(s, W / 2 + dx, y); x.letterSpacing = '0px'; };
+        const marks = (x, col, acc, t, n) => { // marcas de imprenta
+          x.font = '600 30px Montserrat'; x.textAlign = 'left'; x.fillStyle = col; x.fillText('Chile, 1932', 84, 226);
+          disc(x, 906, 216, 9, col); disc(x, 934, 216, 9, col); x.strokeStyle = col; x.lineWidth = 2.5; x.strokeRect(956, 201, 42, 30);
+          x.font = '700 20px Montserrat'; x.textAlign = 'center'; x.fillText(String(n), 977, 223);
+          disc(x, 118, 760, 17, acc); cross(x, 962, 730, 17, col, Math.PI / 4 + t * 0.25); cross(x, 110, 1330, 11, col, t * 0.2);
+        };
+
+        // ---------- escenas ----------
+        const S = [
+          { a: 0, bg: CREMA, draw(x, t) {
+            marks(x, NEGRO, NEGRO, t, 1);
+            giant(x, '1932', 1850, 520, NEGRO, -t * 14);
+            disc(x, 540, 1130, 400 * (0.9 + 0.1 * outE(-0.3, 0.6, t)), ROJO);
+            const k = t / 1.6; line(x, 1080, 1195 - 40 * k, 760 - 240 * k, 1165 - 40 * k, NEGRO, 2.5);
+            x.save(); x.translate(620 - 190 * k, 1140 - 45 * k); x.rotate(0.05 + 0.02 * Math.sin(t * 3)); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 46; x.shadowOffsetX = 18;
+            x.drawImage(ART.avionO, -470, -291, 940, 583); x.restore();
+            text(x, t, [['Un', -1], ['aviador', -1]], 420, 84, 500, NEGRO); text(x, t, [['rebelde.', 0.82]], 575, 176, 800, NEGRO);
+          } },
+          { a: 1.45, bg: ROJO, draw(x, t) {
+            const u = t - 1.45; marks(x, CREMA, NEGRO, t, 2);
+            disc(x, 540, 1240, 430 * (0.86 + 0.14 * outE(0, 0.7, u)), NEGRO);
+            place(x, ART.grove, 540, 1935 + 90 * (1 - outE(0, 0.7, u)), 1330 + u * 34, -0.012 + u * 0.008);
+            text(x, t, [['Marmaduke', 1.6]], 445, 150, 800, CREMA); text(x, t, [['Grove', 2.08]], 612, 176, 800, CREMA);
+          } },
+          { a: 2.8, bg: NEGRO, draw(x, t) {
+            const u = t - 2.8; marks(x, CREMA, ROJO, t, 3);
+            const r = 380 * (0.88 + 0.12 * outE(0, 0.8, u)); disc(x, 540, 1125, r, ROJO);
+            place(x, ART.moneda, 600 - u * 26, 1930, 1560 + u * 26, 0, false);
+            [[0, 0, 1], [250, -150, 0.62], [330, 120, 0.5]].forEach(([dx, dy, s], i) => {
+              x.save(); x.translate(860 + dx - u * (165 - i * 12), 930 + dy - u * 8 + 7 * Math.sin(t * 3 + i)); x.scale(s, s); x.rotate(0.04); x.drawImage(ART.avion, -230, -143, 460, 285); x.restore();
+            });
+            const c = outE(5.42, 5.85, t); // "certero": una mira se cierra sobre el círculo
+            if (c > 0) { x.save(); x.globalAlpha = clamp(c * 1.5); const R = r + 34 + 190 * (1 - c); x.strokeStyle = CREMA; x.lineWidth = 4; x.beginPath(); x.arc(540, 1125, R, 0, 7); x.stroke();
+              [0, 1, 2, 3].forEach((q) => { const a = (q * Math.PI) / 2; line(x, 540 + Math.cos(a) * (R - 46), 1125 + Math.sin(a) * (R - 46), 540 + Math.cos(a) * (R + 34), 1125 + Math.sin(a) * (R + 34), CREMA, 4); }); x.restore(); }
+            const f = 1 - ss(4.08, 4.24, t); // primera frase sale, entra la segunda
+            x.globalAlpha = f; text(x, t, [['lideró', 2.88]], 430, 84, 500, CREMA); text(x, t, [['finalmente', 3.68]], 570, 140, 800, CREMA); x.globalAlpha = 1;
+            text(x, t, [['un', 4.28], ['golpe', 4.5]], 400, 84, 500, CREMA); text(x, t, [['de Estado', 4.98]], 540, 160, 800, CREMA); text(x, t, [['certero.', 5.42]], 632, 66, 600, CREMA);
+          } },
+          { a: 6.4, bg: CREMA, draw(x, t) {
+            const u = t - 6.4; marks(x, NEGRO, ROJO, t, 4);
+            disc(x, 540, 1210, 430 * (0.86 + 0.14 * outE(0, 0.7, u)), ROJO);
+            const s = ss(6.98, 8.5, t); // al renunciar, se va hundiendo y ladeando
+            place(x, ART.montero, 455 - s * 26, 1935 + 90 * (1 - outE(0, 0.7, u)) + s * 170, 1440, s * 0.05);
+            text(x, t, [['Montero', 6.54]], 430, 84, 500, NEGRO); text(x, t, [['renunció', 6.98]], 575, 168, 800, NEGRO);
+            text(x, t, [['sin', 7.44], ['disparar', 7.7], ['un', 8.1], ['tiro.', 8.22]], 668, 62, 600, NEGRO);
+          } },
+          { a: 8.45, bg: ROJO, draw(x, t) {
+            const u = t - 8.45; marks(x, CREMA, NEGRO, t, 5);
+            disc(x, 540, 1170, 405 * (0.86 + 0.14 * outE(0, 0.7, u)), NEGRO);
+            x.save(); x.translate(540, 1080 - u * 8); x.rotate(-0.05 + u * 0.006); const z = 0.92 + 0.08 * outE(0, 0.7, u); x.scale(z, z);
+            x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 40; x.shadowOffsetY = 20; x.fillStyle = '#f7ecd4'; x.fillRect(-452, -262, 904, 524); x.shadowColor = 'transparent';
+            const pw = 990 - u * 20; x.beginPath(); x.rect(-428, -238, 856, 476); x.clip(); const ph = Math.max(476, (pw * 684) / 1320); x.drawImage(ART.multitud, -pw / 2, -ph / 2, pw, ph); x.restore();
+            const c = outE(9.3, 10.4, t);
+            if (t > 9.24) { x.globalAlpha = ss(9.24, 9.5, t); const n = Math.max(1, Math.round(12 * c)); giant(x, n + (n === 1 ? ' DÍA' : ' DÍAS'), 1570, 250, CREMA); x.globalAlpha = 1; }
+            text(x, t, [['y nació', 8.5], ['un', 9.06], ['experimento', 9.3]], 400, 72, 500, CREMA);
+            text(x, t, [['político', 9.84]], 545, 150, 800, CREMA); text(x, t, [['insólito.', 10.26]], 700, 150, 800, CREMA);
+          } },
+        ];
+        const DIR = [null, [-1, 0], [0, -1], [1, 0], [-1, 0]]; // dirección de cada barrido
+        const TR = 0.34; // duración del barrido, centrado un poco antes del corte
+        const paint = (x, s, t, dx, dy) => { x.save(); x.translate(dx, dy); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.fillStyle = s.bg; x.fillRect(0, 0, W, H); s.draw(x, t); x.restore(); };
+        function frame(x, t) {
+          let i = S.length - 1; while (i > 0 && t < S[i].a - TR / 2) i--;
+          const k = i ? clamp((t - (S[i].a - TR / 2)) / TR) : 1;
+          if (k >= 1) return paint(x, S[i], t, 0, 0);
+          const e = inOut(k), [dx, dy] = DIR[i];
+          paint(x, S[i - 1], t, dx * e * W, dy * e * H); paint(x, S[i], t, -dx * (1 - e) * W, -dy * (1 - e) * H);
+        }
+        const tmp = mk(W, H), tx = tmp.getContext('2d');
+        function renderAt(t) {
+          if (!ART) return;
+          const moving = S.some((s, i) => i && Math.abs(t - s.a) < TR / 2 + 0.02);
+          const n = moving ? 32 : 1, sh = 1 / 40; // desenfoque de movimiento real en los barridos
+          out.globalAlpha = 1;
+          for (let q = 0; q < n; q++) { frame(tx, clamp(t + (n > 1 ? (q / (n - 1) - 0.5) * sh : 0), 0, TOTAL)); out.globalAlpha = 1 / (q + 1); out.drawImage(tmp, 0, 0); }
+          out.globalAlpha = 1; out.drawImage(PAPER, 0, 0);
+        }
+        const st = { t: 0 }, tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+        tl.to(st, { t: TOTAL, duration: TOTAL, ease: 'none' }, 0);
+        window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+        const imgs = [...document.querySelectorAll('.src')];
+        Promise.all([...imgs.map((i) => i.decode()), document.fonts.load('800 100px Montserrat'), document.fonts.load('500 100px Montserrat')]).then(() => { build(); renderAt(tl.time()); });
+      })();
+    </script>
+  </body>
+</html>
