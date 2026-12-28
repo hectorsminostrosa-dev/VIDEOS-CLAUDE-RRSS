@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>B2B Rental · Leasing operativo</title><style>
+@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400}@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600}@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-Bold.ttf);font-weight:700}@font-face{font-family:Poppins;src:url(assets/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+:root{--nar:#DD471E;--prof:#C15521;--ama:#FFD21B;--gra:#262626;--gris:#5F5B5C}
+*{margin:0;box-sizing:border-box}body{background:#262626;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,Montserrat,Arial,sans-serif;color:#fff}
+#c{position:absolute;inset:0;width:1080px;height:1920px}.g{position:absolute;left:0;right:0}#gt{top:0;height:520px;background:linear-gradient(rgba(38,38,38,.72),rgba(38,38,38,0))}#gb{bottom:0;height:1000px;background:linear-gradient(rgba(38,38,38,0),rgba(30,30,30,.62) 45%,rgba(24,24,24,.86))}
+.a{position:absolute}canvas.logo{position:absolute}
+#h1{left:100px;top:1192px;font-weight:800;font-size:120px;line-height:1;letter-spacing:-.015em;text-transform:uppercase}#h1 span{display:block}
+#ln{left:104px;top:1448px;height:8px;background:var(--ama);border-radius:4px}
+#h2{left:100px;top:1474px;font-weight:700;font-size:52px;line-height:1.2}
+.tag{display:inline-block;background:var(--ama);color:var(--gra);border-radius:24px;padding:14px 30px 12px;font-weight:800;text-transform:uppercase;line-height:1.05;white-space:nowrap}
+#h3{left:100px;top:1550px;font-size:58px}#t2,#t3{left:100px;top:306px;font-size:56px}#n3{left:104px;top:412px;font-weight:600;font-size:32px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#l4{left:104px;top:286px;font-weight:600;font-size:40px;text-shadow:0 2px 10px rgba(0,0,0,.7)}.ch{left:100px;font-weight:800;font-size:56px;line-height:1;background:rgba(38,38,38,.92);border-radius:24px;padding:20px 32px 17px;text-transform:uppercase}.ch i{position:absolute;left:18px;top:50%;height:8px;margin-top:-5px;border-radius:6px;background:var(--nar)}#c1{top:350px}#c2{top:466px}
+#cap{left:100px;right:100px;top:1470px;text-align:center;font-weight:700;font-size:64px;line-height:1.28}.cl{position:absolute;left:0;right:0;top:0}.cl b{display:inline-block;margin:0 .13em;text-shadow:0 3px 16px rgba(0,0,0,.75);font-weight:700}.cl b.k{background:var(--nar);border-radius:16px;padding:0 .24em;text-shadow:none}
+#s1{left:0;right:0;top:560px;text-align:center;font-weight:800;font-size:92px;line-height:1.02;text-transform:uppercase}#s1 span{display:block}
+.pill{left:50%;border-radius:999px;white-space:nowrap;font-weight:800;line-height:1}#url{top:1402px;background:#fff;color:var(--nar);font-size:58px;padding:26px 60px 23px}#cta{top:1536px;background:var(--prof);color:var(--ama);font-size:64px;padding:30px 66px 27px}
+#cur{width:78px}svg#fr{position:absolute;inset:0}.wp{top:-200px;height:2400px;transform-origin:0 0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div class="g" id="gt"></div><div class="g" id="gb"></div>
+<svg id="fr" width="1080" height="1920"><defs><mask id="m"><rect id="mr" x="54" y="54" width="972" height="1812" rx="36" fill="none" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1"/></mask></defs><rect x="54" y="54" width="972" height="1812" rx="36" fill="none" stroke="#FFD21B" stroke-width="6" stroke-dasharray="26 18" mask="url(#m)"/></svg>
+<canvas class="logo" id="lg" width="880" height="440"></canvas>
+<div class="a" id="h1"><span>Optimiza</span><span>tu flota</span></div><div class="a" id="ln"></div><div class="a" id="h2">sin comprometer tu</div><div class="a tag" id="h3">Capital de trabajo</div>
+<div class="a tag" id="t2">Renovación constante</div><div class="a tag" id="t3">Renta 100% gasto</div><div class="a" id="n3">Según normativa tributaria vigente</div>
+<div class="a" id="l4">Te olvidas de los costos de</div><div class="a ch" id="c1">Mantención<i></i></div><div class="a ch" id="c2">Depreciación<i></i></div>
+<div class="a" id="cap"></div><div class="a" id="s1"><span>A la medida</span><span>de tu operación</span></div>
+<div class="a pill" id="url">www.b2brental.cl</div><div class="a pill" id="cta">Cotiza tu flota</div>
+<svg class="a" id="cur" viewBox="0 0 24 32"><path d="M2 2V26L8 20l4 10 4-2-4-10h8Z" fill="#fff" stroke="#262626" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="a wp" id="w1" style="background:#DD471E"></div><div class="a wp" id="w2" style="background:#FFD21B"></div>
+<script src="lib/three-b2b.min.js"></script><script src="lib/vehiculos.js"></script><script src="lib/mundo.js"></script><script>
+(function(){
+const M=MUNDO,{pg,io,eo,mix,clamp,CUT,TOTAL}=M,$=(i)=>document.getElementById(i),st=(e,o,y=0,x='')=>{e.style.opacity=o;e.style.visibility=o>0.001?'visible':'hidden';e.style.transform=`translateY(${y.toFixed(2)}px)${x}`};
+const fi=(t,a,b,i=.3,o=.22)=>Math.min(pg(t,a,a+i),1-pg(t,b-o,b)),up=(t,a,d=26)=>(1-eo(pg(t,a,a+.45)))*d;
+// subtítulos: [palabra, segundo en que se dice, clave]
+const L=[[[ 'Al elegir',6.08],['el',6.58],['leasing',6.7,1],['operativo',7.04,1]],[['renuevas',8.04],['tus',8.42],['vehículos',8.62]],[['constantemente',9.18,1]],[['deduces',10.7],['el',11.14],['100%',11.3,1]],[['de la',12.18],['renta',12.5],['como',12.98],['gasto',13.2,1]],[['y te',14.16],['olvidas',14.36,1]],[['de los',14.86],['costos de',15.06],['mantención',15.6,1]],[['y',16.32],['depreciación',16.5,1]],[['En',18.2],['B2B Rental',18.34,1]],[['diseñamos',19.2],['soluciones',20.02]]];
+const END=[7.95,9.1,10.45,12.1,13.92,14.8,16.22,17.76,19.12,20.62];
+const cap=$('cap'),LN=L.map(l=>{const d=document.createElement('div');d.className='cl';l.forEach(w=>{const b=document.createElement('b');b.textContent=w[0];if(w[2])b.className='k';d.appendChild(b)});cap.appendChild(d);return d});
+function ui(t){
+ const S=CUT.findLastIndex(c=>t>=c);
+ // logo: esquina superior derecha; al cierre pasa al centro
+ const k=io(pg(t,17.86,18.7)),lw=mix(236,430,k),lx=mix(1080-100-236,(1080-430)/2,k),ly=mix(104,250,k);Object.assign($('lg').style,{width:lw+'px',left:lx+'px',top:ly+'px'});
+ $('gt').style.opacity=S===4?0:S===2?.55:.6;$('gb').style.opacity=S===4?.3:S===0?.8:.5;
+ // 1
+ const o0=1-pg(t,5.25,5.5);st($('h1'),o0);$('h1').children[1].style.color='#fff';st($('ln'),o0);$('ln').style.width=mix(120,560,io(pg(t,.6,1.7)))+'px';st($('h2'),Math.min(pg(t,2.45,2.7),o0),up(t,2.45));st($('h3'),Math.min(pg(t,4.0,4.12),o0),up(t,4.0,40),` scale(${mix(.86,1,eo(pg(t,4,4.4)))})`);$('h3').style.transformOrigin='0 50%';
+ // 2 y 3
+ st($('t2'),fi(t,8.06,10.4),up(t,8.06),` scale(${mix(.9,1,eo(pg(t,8.06,8.5)))})`);st($('t3'),S===2?fi(t,11.3,13.98,.25,.01):0,up(t,11.3));st($('n3'),S===2?fi(t,11.6,13.98,.3,.01):0);['t2','t3'].forEach(i=>$(i).style.transformOrigin='0 50%');
+ // 4
+ const o4=S===3?1-pg(t,17.62,17.8):0;st($('l4'),Math.min(o4,pg(t,14.86,15.1)));[['c1',15.55,16.02],['c2',16.42,17.0]].forEach(([i,a,b])=>{const e=$(i);st(e,Math.min(o4,pg(t,a,a+.2)),up(t,a));const z=io(pg(t,b,b+.36));e.lastChild.style.width=z*(e.offsetWidth-36)+'px';e.style.color=`rgba(255,255,255,${mix(1,.82,z)})`});
+ // subtítulos por palabra
+ LN.forEach((d,i)=>{const a=L[i][0][1]-.06,b=END[i];d.style.opacity=fi(t,a,b,.12,.12);d.style.visibility=t>=a&&t<b?'visible':'hidden';[...d.children].forEach((w,j)=>{const s=L[i][j][1]-.05,e=eo(pg(t,s,s+.24));w.style.opacity=pg(t,s,s+.1);w.style.transform=`translateY(${(1-e)*22}px)`})});
+ // 5
+ const oS=pg(t,20.66,20.9);st($('s1'),oS,up(t,20.66));$('s1').children[1].style.opacity=pg(t,21.3,21.5);
+ $('mr').style.strokeDashoffset=1-io(pg(t,22.5,24.3));$('fr').style.opacity=pg(t,22.45,22.55);
+ const pill=(e,a,y,x='')=>{const z=eo(pg(t,a,a+.5));e.style.opacity=pg(t,a,a+.16);e.style.visibility=t>=a?'visible':'hidden';e.style.transform=`translate(-50%,${(1-z)*60}px)${x}`};
+ pill($('url'),23.2);const pr=1-.055*Math.max(0,1-Math.abs(t-27.05)/.13);pill($('cta'),25.36,0,` scale(${pr*mix(.9,1,eo(pg(t,25.36,25.9)))})`);
+ const cu=eo(pg(t,26.1,26.95));$('cur').style.visibility=t>26.1?'visible':'hidden';$('cur').style.opacity=pg(t,26.1,26.3);$('cur').style.left=mix(1010,800,cu)+'px';$('cur').style.top=mix(1790,1612,cu)+'px';$('cur').style.transform=`scale(${1-.1*Math.max(0,1-Math.abs(t-27.05)/.13)})`;
+ // barrido con las barras de la marca en los dos cambios grandes
+ let vis=0;[CUT[1],CUT[4]].forEach(c=>{const u=(t-c+.3)/.6;if(u<=0||u>=1)return;vis=1;const x=mix(-1900,1650,io(clamp(u*1.0)));$('w1').style.width='1500px';$('w2').style.width='110px';$('w1').style.left=x+'px';$('w2').style.left=x+1530+'px'});['w1','w2'].forEach(i=>{$(i).style.visibility=vis?'visible':'hidden';$(i).style.transform='skewX(-12deg)'});
+}
+const ready=(async()=>{await Promise.all([400,600,700,800].map(w=>document.fonts.load(w+' 40px Poppins')));drawLogo($('lg').getContext('2d'),4,4,872,'#262626');await M.start($('c'));ui(0);M.frame(0)})();
+window.studio={width:1080,height:1920,fps:60,duration:TOTAL,ready,seek(t){M.frame(t);ui(t)},ui};
+if(!/shoot|render/.test(location.search)&&!navigator.webdriver)ready.then(()=>{const a=new Audio('assets/mezcla.wav');document.body.onclick=()=>a.play();const f=()=>{studio.seek(a.currentTime);requestAnimationFrame(f)};f()});
+})();
+</script></body></html>
