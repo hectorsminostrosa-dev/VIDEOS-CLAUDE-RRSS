@@ -1,0 +1,9 @@
+{
+  "name": "b2b-leasing-operativo",
+  "private": true,
+  "scripts": {
+    "armar": "esbuild src/main.js --bundle --minify --format=iife --outfile=lib/mundo.js",
+    "render": "npx --yes hyperframes@0.9.13 render"
+  },
+  "devDependencies": { "three": "0.159.0", "esbuild": "*" }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>B2B Rental: leasing operativo</title>
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Poppins; font-weight: 400; src: url(assets/fonts/Poppins-Regular.ttf); }
+      @font-face { font-family: Poppins; font-weight: 600; src: url(assets/fonts/Poppins-SemiBold.ttf); }
+      @font-face { font-family: Poppins; font-weight: 700; src: url(assets/fonts/Poppins-Bold.ttf); }
+      @font-face { font-family: Poppins; font-weight: 800; src: url(assets/fonts/Poppins-ExtraBold.ttf); }
+      @font-face { font-family: Montserrat; font-weight: 100 900; src: url(assets/fonts/montserrat.ttf); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #262626; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Poppins, Montserrat, Arial; color: #fff; }
+      #lienzo { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .bloque { position: absolute; left: 90px; right: 90px; top: 262px; text-align: center; text-shadow: 0 3px 18px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6); }
+      .linea { position: relative; display: block; } .linea span { display: inline-block; opacity: 0; margin: 0 .13em; }
+      .chico { font-size: 50px; font-weight: 600; line-height: 1.28; } .chico .b { font-weight: 700; color: #ffd21b; }
+      .grande { font-size: 112px; font-weight: 800; line-height: 1.04; letter-spacing: -.02em; } .gigante { font-size: 190px; font-weight: 800; line-height: 1.0; letter-spacing: -.02em; } .cifra { font-size: 230px; font-weight: 800; line-height: 1.0; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      .am { color: #ffd21b; }
+      .tacha { display: table; margin: 0 auto; } .tacha i { position: absolute; left: -10px; right: -10px; top: 51%; height: 10px; border-radius: 7px; background: #dd471e; transform-origin: left; transform: scaleX(0); }
+      #esquina { position: absolute; right: 76px; top: 92px; width: 232px; } #esquina svg, #logofin svg { display: block; width: 100%; height: auto; }
+      #fin { position: absolute; inset: 0; display: none; text-align: center; } #fin [data-t] { opacity: 0; }
+      #marco { position: absolute; inset: 0; } #logofin { position: absolute; left: 230px; width: 620px; top: 330px; }
+      #sep { position: absolute; left: 480px; top: 704px; width: 120px; height: 6px; background: #ffd21b; }
+      #url { position: absolute; left: 0; right: 0; top: 756px; font-size: 64px; font-weight: 700; }
+      #caja { position: absolute; left: 0; right: 0; top: 898px; } #boton { display: inline-block; background: #c15521; color: #ffd21b; font-size: 60px; font-weight: 800; line-height: 1; padding: 34px 64px 32px; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1920">
+      <canvas id="lienzo" width="1080" height="1920"></canvas>
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0.35" data-duration="22.5" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.34" data-media-start="1.25" data-duration="1.15" data-track-index="7" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.18" data-media-start="1.25" data-duration="1.15" data-track-index="7" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="18.48" data-media-start="1.25" data-duration="1.15" data-track-index="7" data-volume="0.4" data-fade-out="0.12"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/click.wav" data-start="13.42" data-media-start="0.1" data-duration="0.36" data-track-index="6" data-volume="0.3" data-fade-out="0.12"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/click.wav" data-start="14.04" data-media-start="0.1" data-duration="0.36" data-track-index="6" data-volume="0.3" data-fade-out="0.12"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/click.wav" data-start="21.32" data-media-start="0.1" data-duration="0.36" data-track-index="6" data-volume="0.3" data-fade-out="0.12"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/pop.wav" data-start="6.9" data-media-start="0" data-duration="0.55" data-track-index="5" data-volume="0.32" data-fade-out="0.12"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/pop.wav" data-start="16.55" data-media-start="0" data-duration="0.55" data-track-index="5" data-volume="0.32" data-fade-out="0.12"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/pop.wav" data-start="17.45" data-media-start="0" data-duration="0.55" data-track-index="5" data-volume="0.32" data-fade-out="0.12"></audio>
+      <audio id="sfx-9" class="clip" src="assets/sfx/data.wav" data-start="9.37" data-media-start="0.05" data-duration="1.2" data-track-index="8" data-volume="0.3" data-fade-out="0.12"></audio>
+      <div id="textos"></div>
+      <div id="esquina"></div>
+      <div id="fin">
+        <svg id="marco" data-t="18.9" viewBox="0 0 1080 1920"><rect x="57" y="57" width="966" height="1806" rx="36" fill="none" stroke="#FFD21B" stroke-width="6" stroke-dasharray="26 18" /></svg>
+        <div id="logofin" data-t="18.75"></div>
+        <div id="sep" data-t="19.0"></div>
+        <div id="url" data-t="19.2" data-sube="1">www.b2brental.cl</div>
+        <div id="caja" data-t="20.94" data-sube="1"><span id="boton">Cotiza tu flota</span></div>
+      </div>
+    </div>
+    <script src="lib/mundo.js"></script>
+  </body>
+</html>
