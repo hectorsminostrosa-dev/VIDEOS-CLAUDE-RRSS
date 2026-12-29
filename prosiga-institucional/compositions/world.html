@@ -1,0 +1,161 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a385e; }
+    .sh { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+    .sh video, .sh img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; filter: saturate(0.8) contrast(1.05); }
+    #tinte { position: absolute; inset: 0; background: #5f7fae; mix-blend-mode: multiply; opacity: 0.42; }
+    .sombra { position: absolute; inset: 0; opacity: 0; }
+    #so-bl { background: radial-gradient(ellipse 1500px 900px at 12% 100%, rgba(9, 22, 40, 0.86), rgba(9, 22, 40, 0.5) 45%, rgba(9, 22, 40, 0) 100%); }
+    #so-tr { background: radial-gradient(ellipse 1400px 800px at 92% 8%, rgba(9, 22, 40, 0.85), rgba(9, 22, 40, 0.5) 45%, rgba(9, 22, 40, 0) 100%); }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+    .tx { position: absolute; color: #fff; visibility: hidden; }
+    .bl { left: 110px; bottom: 96px; }
+    .tr { right: 110px; top: 96px; text-align: right; }
+    .ti { font-family: "Anton", sans-serif; line-height: 1.14; white-space: nowrap; letter-spacing: 0.005em; text-shadow: 0 4px 30px rgba(9, 22, 40, 0.45); }
+    .ti em { font-style: normal; color: #5cb8fa; }
+    .ti i { font-style: normal; display: inline-block; }
+    .w { display: inline-block; }
+    .cota { position: relative; height: 20px; margin-top: 14px; transform-origin: 0 50%; border-left: 3px solid #3fa9f5; border-right: 3px solid #3fa9f5; }
+    .tr .cota { transform-origin: 100% 50%; }
+    .cota b { position: absolute; left: 0; right: 0; top: 8.5px; height: 3px; background: #3fa9f5; }
+    .sub { font-family: "Lexend", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.3; margin-top: 16px; white-space: nowrap; text-shadow: 0 2px 16px rgba(9, 22, 40, 0.7); }
+    #logo { position: absolute; left: 470px; top: 262px; width: 980px; opacity: 0; }
+    #url { position: absolute; left: 0; right: 0; top: 766px; text-align: center; opacity: 0; }
+    #url div { display: inline-block; background: #3fa9f5; color: #1a385e; border-radius: 999px; padding: 20px 64px; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 50px; line-height: 60px; letter-spacing: 0.06em; }
+    #url i { font-style: normal; display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="45" data-width="1920" data-height="1080">
+    <div class="sh" id="s0" data-layout-ignore><video id="v0" class="clip" src="assets/video/plano.mp4" data-start="0" data-duration="3.75" data-track-index="10" muted playsinline style="transform-origin:45% 50%"></video></div>
+    <div class="sh" id="s1" data-layout-ignore><video id="v1" class="clip" src="assets/video/camioneta.mp4" data-start="2.95" data-duration="2.5" data-track-index="11" muted playsinline style="transform-origin:30% 75%"></video></div>
+    <div class="sh" id="s2" data-layout-ignore><video id="v2" class="clip" src="assets/video/camioneta-obra.mp4" data-start="4.95" data-duration="2.05" data-track-index="12" muted playsinline style="transform-origin:100% 62%"></video></div>
+    <div class="sh" id="s3" data-layout-ignore><video id="v3" class="clip" src="assets/video/subestacion.mp4" data-start="6.2" data-duration="2.2" data-track-index="10" muted playsinline style="transform-origin:60% 50%"></video></div>
+    <div class="sh" id="s4" data-layout-ignore><video id="v4" class="clip" src="assets/video/inspectora.mp4" data-start="7.8" data-duration="2.15" data-track-index="11" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s5" data-layout-ignore><img id="v5" src="assets/img/foto-solar.jpg" style="transform-origin:35% 55%" alt=""></div>
+    <div class="sh" id="s6" data-layout-ignore><video id="v6" class="clip" src="assets/video/eolica.mp4" data-start="10.65" data-duration="1.55" data-track-index="10" muted playsinline style="transform-origin:70% 30%"></video></div>
+    <div class="sh" id="s7" data-layout-ignore><video id="v7" class="clip" src="assets/video/solar.mp4" data-start="11.7" data-duration="1.6" data-track-index="11" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s8" data-layout-ignore><img id="v8" src="assets/img/foto-mineria.jpg" style="transform-origin:75% 45%" alt=""></div>
+    <div class="sh" id="s9" data-layout-ignore><img id="v9" src="assets/img/foto-crater.jpg" style="transform-origin:50% 40%" alt=""></div>
+    <div class="sh" id="s10" data-layout-ignore><video id="v10" class="clip" src="assets/video/ruta.mp4" data-start="17.3" data-duration="2.2" data-track-index="11" muted playsinline style="transform-origin:50% 30%"></video></div>
+    <div class="sh" id="s11" data-layout-ignore><video id="v11" class="clip" src="assets/video/asfalto.mp4" data-start="18.95" data-duration="2.1" data-track-index="12" muted playsinline style="transform-origin:40% 50%"></video></div>
+    <div class="sh" id="s12" data-layout-ignore><video id="v12" class="clip" src="assets/video/excavadora.mp4" data-start="20.5" data-duration="2.15" data-track-index="10" muted playsinline style="transform-origin:50% 60%"></video></div>
+    <div class="sh" id="s13" data-layout-ignore><video id="v13" class="clip" src="assets/video/costa.mp4" data-start="22.1" data-duration="2.1" data-track-index="11" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s14" data-layout-ignore><video id="v14" class="clip" src="assets/video/canal.mp4" data-start="23.65" data-duration="1.95" data-track-index="12" muted playsinline style="transform-origin:50% 60%"></video></div>
+    <div class="sh" id="s15" data-layout-ignore><video id="v15" class="clip" src="assets/video/maquina.mp4" data-start="25.2" data-duration="2.1" data-track-index="10" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s16" data-layout-ignore><img id="v16" src="assets/img/foto-hormigon-10.jpg" style="transform-origin:50% 60%" alt=""></div>
+    <div class="sh" id="s17" data-layout-ignore><video id="v17" class="clip" src="assets/video/inspector.mp4" data-start="28.35" data-duration="2.15" data-track-index="12" muted playsinline style="transform-origin:80% 20%"></video></div>
+    <div class="sh" id="s18" data-layout-ignore><img id="v18" src="assets/img/foto-hormigon-11.jpg" style="transform-origin:50% 45%" alt=""></div>
+    <div class="sh" id="s19" data-layout-ignore><video id="v19" class="clip" src="assets/video/obrero.mp4" data-start="31.55" data-duration="2.05" data-track-index="11" muted playsinline style="transform-origin:40% 50%"></video></div>
+    <div class="sh" id="s20" data-layout-ignore><video id="v20" class="clip" src="assets/video/camionetas-aereo.mp4" data-start="33.1" data-duration="2.2" data-track-index="12" muted playsinline style="transform-origin:65% 50%"></video></div>
+    <div class="sh" id="s21" data-layout-ignore><img id="v21" src="assets/img/foto-valle-solar.jpg" style="transform-origin:60% 60%" alt=""></div>
+    <div class="sh" id="s22" data-layout-ignore><video id="v22" class="clip" src="assets/video/valle.mp4" data-start="36.05" data-duration="2.35" data-track-index="11" muted playsinline style="transform-origin:60% 60%"></video></div>
+    <div id="tinte" data-layout-ignore></div>
+    <div id="so-bl" class="sombra" data-layout-ignore></div><div id="so-tr" class="sombra" data-layout-ignore></div>
+    <canvas id="w-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div class="tx bl" id="t0" data-layout-ignore><div class="ti" style="font-size:190px"><div><span class="w"><i>T</i><i>r</i><i>a</i><i>n</i><i>s</i><i>f</i><i>o</i><i>r</i><i>m</i><i>a</i><i>m</i><i>o</i><i>s</i></span></div><div><em><span class="w"><i>i</i><i>d</i><i>e</i><i>a</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx tr" id="t1" data-layout-ignore><div class="ti" style="font-size:170px"><div><span class="w"><i>e</i><i>n</i></span> <span class="w"><i>r</i><i>e</i><i>s</i><i>u</i><i>l</i><i>t</i><i>a</i><i>d</i><i>o</i><i>s</i></span></div><div><em><span class="w"><i>c</i><i>o</i><i>n</i><i>c</i><i>r</i><i>e</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t2" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>E</i><i>n</i><i>e</i><i>r</i><i>g</i><i>í</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Mayor confiabilidad y rendimiento</div></div>
+    <div class="tx bl" id="t3" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>M</i><i>i</i><i>n</i><i>e</i><i>r</i><i>í</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Al servicio de la industria minera</div></div>
+    <div class="tx bl" id="t4" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>I</i><i>n</i><i>f</i><i>r</i><i>a</i><i>e</i><i>s</i><i>t</i><i>r</i><i>u</i><i>c</i><i>t</i><i>u</i><i>r</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Vial · Portuaria · Sanitaria · Edificación</div></div>
+    <div class="tx bl" id="t5" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>I</i><i>n</i><i>d</i><i>u</i><i>s</i><i>t</i><i>r</i><i>i</i><i>a</i><i>l</i></span></div></div><div class="cota"><b></b></div><div class="sub">Calidad en cada etapa de su proyecto</div></div>
+    <div class="tx bl" id="t6" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>I</i><i>n</i><i>s</i><i>p</i><i>e</i><i>c</i><i>c</i><i>i</i><i>ó</i><i>n</i></span> <span class="w"><i>T</i><i>é</i><i>c</i><i>n</i><i>i</i><i>c</i><i>a</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>O</i><i>b</i><i>r</i><i>a</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t7" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>G</i><i>e</i><i>s</i><i>t</i><i>i</i><i>ó</i><i>n</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>P</i><i>r</i><i>o</i><i>y</i><i>e</i><i>c</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t8" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>I</i><i>n</i><i>g</i><i>e</i><i>n</i><i>i</i><i>e</i><i>r</i><i>í</i><i>a</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>C</i><i>o</i><i>n</i><i>t</i><i>r</i><i>a</i><i>p</i><i>a</i><i>r</i><i>t</i><i>e</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t9" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>D</i><i>i</i><i>r</i><i>e</i><i>c</i><i>c</i><i>i</i><i>ó</i><i>n</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>P</i><i>r</i><i>o</i><i>y</i><i>e</i><i>c</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t10" data-layout-ignore><div class="ti" style="font-size:200px"><div><span class="w"><i>M</i><i>á</i><i>s</i></span> <span class="w"><i>d</i><i>e</i></span> <em><span class="w"><i>3</i><i>1</i></span> <span class="w"><i>a</i><i>ñ</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div><div class="sub">liderando la ingeniería de consulta a lo largo de Chile</div></div>
+    <img id="logo" src="assets/img/logo-prosiga.png" alt="PROSIGA Ingeniería Consultoría">
+    <div id="url"><div><i>W</i><i>W</i><i>W</i><i>.</i><i>P</i><i>R</i><i>O</i><i>S</i><i>I</i><i>G</i><i>A</i><i>.</i><i>C</i><i>L</i></div></div>
+  </div>
+  <script>
+    (() => {
+      const SHOTS = [["plano",0,3.75,0,1,1.08,"45% 50%"],["camioneta",2.95,5.45,0.55,1,1.05,"30% 75%"],["camioneta-obra",4.95,7,0.45,1.2,1.26,"100% 62%"],["subestacion",6.2,8.4,0.6,1,1.06,"60% 50%"],["inspectora",7.8,9.95,0.4,1.04,1,"50% 50%"],["foto-solar",9.4,11.1,0.45,1.04,1.16,"35% 55%"],["eolica",10.65,12.2,0.4,1,1.05,"70% 30%"],["solar",11.7,13.3,0.45,1,1.05,"50% 50%"],["foto-mineria",12.55,15.5,0.65,1.18,1.03,"75% 45%"],["foto-crater",14.95,18,0.5,1.03,1.16,"50% 40%"],["ruta",17.3,19.5,0.6,1,1.05,"50% 30%"],["asfalto",18.95,21.05,0.45,1,1.05,"40% 50%"],["excavadora",20.5,22.65,0.45,1,1.04,"50% 60%"],["costa",22.1,24.2,0.45,1.02,1.08,"50% 50%"],["canal",23.65,25.6,0.4,1,1.04,"50% 60%"],["maquina",25.2,27.3,0.55,1,1.06,"50% 50%"],["foto-hormigon-10",26.8,29,0.45,1.16,1.04,"50% 60%"],["inspector",28.35,30.5,0.5,1,1.05,"80% 20%"],["foto-hormigon-11",29.95,32.05,0.4,1.04,1.15,"50% 45%"],["obrero",31.55,33.6,0.4,1,1.05,"40% 50%"],["camionetas-aereo",33.1,35.3,0.4,1,1.05,"65% 50%"],["foto-valle-solar",34.7,36.75,0.6,1.14,1.03,"60% 60%"],["valle",36.05,38.4,0.6,1,1.05,"60% 60%"]], TX = [[0.45,2.85,"bl"],[3.4,6,"tr"],[6.55,12.25,"bl"],[12.9,16.95,"bl"],[17.65,24.85,"bl"],[25.55,28.1,"bl"],[28.55,29.85,"bl"],[30.1,31.45,"bl"],[31.7,33,"bl"],[33.25,34.55,"bl"],[35,37.45,"bl"]];
+      const $ = (s) => document.querySelector(s), cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k;
+      const io = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, out = (x) => 1 - Math.pow(1 - cl(x), 4);
+      const c = $("#w-canvas").getContext("2d");
+      const sh = SHOTS.map((s, i) => [$("#s" + i), $("#v" + i)]);
+      const tx = TX.map((s, i) => { const e = $("#t" + i); return { e, ch: [...e.querySelectorAll("i")], co: e.querySelector(".cota"), su: e.querySelector(".sub") }; });
+      const url = [...document.querySelectorAll("#url i")];
+      const rnd = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+      // planos: [nombre, entra, sale, opacidad, zoom inicial, zoom final, giro inicial, dx, dy]
+      const PL = [
+        ["tuberias", -1.7, 3.5, 0.62, 1.5, 1.12, -0.05, 60, -40], ["vial", 2.8, 6.6, 0.5, 1.9, 1.15, 0.09, 0, -60],
+        ["torre", 6.05, 9.7, 0.62, 1.8, 1.08, -0.07, 60, 0], ["solar", 9.3, 12.9, 0.46, 1.7, 1.1, 0.06, 120, -80],
+        ["rajo", 12.3, 17.7, 0.62, 1.9, 1.06, -0.1, 60, -40], ["vial", 17.05, 21.2, 0.62, 1.8, 1.05, 0.08, 60, -40],
+        ["vial", 21.6, 25.5, 0.45, 2.3, 1.7, -0.12, -200, 60], ["tuberias", 25.0, 28.8, 0.66, 1.9, 1.08, 0.07, 100, -30],
+        ["rajo", 28.2, 30.3, 0.4, 1.7, 1.25, 0.06, 0, 0], ["torre", 29.8, 31.9, 0.42, 1.5, 1.1, -0.05, 60, 0], ["tuberias", 31.4, 33.5, 0.42, 1.6, 1.15, 0.05, 160, -60], ["vial", 33.0, 35.1, 0.42, 1.6, 1.1, -0.06, 60, 0],
+        ["chile", 34.5, 38.2, 0.95, 1.25, 1.02, 0.03, 0, 0],
+      ];
+      // velo de papel en los cambios de tema: [centro, máximo, ancho]
+      const VE = [[0, 0.14, 0.7], [3.12, 0.55, 0.34], [6.36, 0.62, 0.36], [9.55, 0.28, 0.25], [12.72, 0.62, 0.38], [17.45, 0.62, 0.38], [22.2, 0.3, 0.25], [25.36, 0.6, 0.36], [28.5, 0.42, 0.28], [30.1, 0.32, 0.2], [31.7, 0.32, 0.2], [33.25, 0.32, 0.2], [34.85, 0.55, 0.36]];
+      const veil = (t) => Math.max(...VE.map(([a, m, w]) => m * Math.exp(-Math.pow((t - a) / w, 2))));
+      // arcos translúcidos (el arco del logo): [inicio, duración, sentido, color, alto, radio, grosor]
+      const AR = [[-0.5, 2.6, 1, "63,169,245", 1250, 800, 190], [2.75, 1.7, -1, "26,56,94", 1180, 760, 220], [5.95, 1.7, 1, "63,169,245", 1240, 820, 190], [12.2, 1.8, -1, "26,56,94", 1200, 800, 220], [12.5, 1.9, -1, "63,169,245", 1290, 640, 90], [16.95, 1.8, 1, "63,169,245", 1240, 820, 190], [24.85, 1.7, -1, "26,56,94", 1200, 800, 220], [28.1, 1.5, 1, "63,169,245", 1240, 780, 150], [34.3, 1.9, -1, "63,169,245", 1240, 860, 170], [37.3, 1.6, 1, "63,169,245", 1240, 900, 200]];
+      function arcos(t) {
+        for (const [a, d, s, col, y, r, w] of AR) { const u = (t - a) / d; if (u <= 0 || u >= 1) continue;
+          const x = mix(-1050, 2970, s > 0 ? io(u) * 0.5 + u * 0.5 : 1 - (io(u) * 0.5 + u * 0.5));
+          c.save(); c.globalAlpha = 0.46 * Math.sin(Math.PI * u); c.strokeStyle = "rgb(" + col + ")"; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); c.restore(); }
+      }
+      function grilla(t) { // fondo blanco final: grilla que se endereza y túnel en perspectiva
+        const a = io((t - 37.5) / 0.7); if (a <= 0) return; const k = out((t - 37.5) / 2.2), z = mix(3.2, 1, k) * (1 + (t - 37.5) * 0.006);
+        c.save(); c.translate(960, 540); c.rotate(mix(-0.16, 0, k)); c.scale(z, z); c.strokeStyle = "#3f7fc4";
+        c.lineWidth = 1.2 / z;
+        const V = (x1, y1, x2, y2, al) => { c.globalAlpha = al * a; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+        for (let i = -9; i <= 9; i++) { const f = 0.24 * (1 - Math.abs(i) / 14); V(i * 128, -640, i * 128, 640, f * 0.75); if (Math.abs(i) < 6) V(-1200, i * 108, 1200, i * 108, f * 0.75); }
+        for (let i = 0; i < 28; i++) { const q = i / 28 * 6.2832 + 0.05; V(Math.cos(q) * 330, Math.sin(q) * 190, Math.cos(q) * 1500, Math.sin(q) * 1100, 0.2); }
+        c.lineWidth = 2 / z; for (const [x, y] of [[-768, -324], [768, -324], [-768, 324], [768, 324], [-512, 432], [512, -432]]) { V(x - 14, y, x + 14, y, 0.6); V(x, y - 14, x, y + 14, 0.6); }
+        c.restore();
+      }
+      const LP = window.LOGO.paths.map((q) => { let l = 0; for (let i = 0; i < q.p.length; i++) { const n = q.p[(i + 1) % q.p.length]; l += Math.hypot(n[0] - q.p[i][0], n[1] - q.p[i][1]); } return { c: q.c, p: q.p, l, x: Math.min(...q.p.map((v) => v[0])) }; });
+      function trazo(t) { // el logo se traza como un plano durante el silencio de la música y se llena en el golpe (39,5 s)
+        const T0 = 37.95; if (t < T0) return; const f = 1 - io((t - 39.5) / 0.9); if (f <= 0) return; const s = 980 / window.LOGO.w;
+        c.save(); c.translate(470, 262); c.scale(s, s); c.globalAlpha = f;
+        c.strokeStyle = "#3f7fc4"; c.lineWidth = 1.2; const p = io((t - T0) / 1.0);
+        for (const [y, r] of [[325, 325], [334, 298]]) { c.beginPath(); c.arc(717, y, r, -Math.PI / 2 - Math.PI * p, -Math.PI / 2 + Math.PI * p); c.stroke(); }
+        const H = (y) => { c.beginPath(); c.moveTo(504 - 700 * p, y); c.lineTo(504 + 700 * p, y); c.stroke(); }, U = (x) => { c.beginPath(); c.moveTo(x, 198 - 330 * p); c.lineTo(x, 198 + 330 * p); c.stroke(); };
+        c.globalAlpha = f * 0.6; [0, 100, 291, 340, 393].forEach(H); [0, 462, 717, 1008].forEach(U);
+        c.globalAlpha = f; c.lineWidth = 2.6; c.lineJoin = "round";
+        for (const q of LP) { const u = io((t - T0 - 0.15 - q.x / window.LOGO.w * 0.45) / 0.85); if (u <= 0) continue; c.strokeStyle = q.c ? "#3fa9f5" : "#1a385e"; c.setLineDash([q.l * u, q.l + 5]); c.beginPath(); q.p.forEach((v, i) => (i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]))); c.closePath(); c.stroke(); }
+        c.setLineDash([]); c.restore();
+      }
+      function renderAt(t) {
+        t = Math.max(0, Math.min(45, t));
+        // tomas: cada una entra en fundido sobre la anterior (doble exposición)
+        SHOTS.forEach(([, a, b, f, z0, z1], i) => { const [w, m] = sh[i], on = t >= a && t < b && t < 38.3; w.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+          w.style.opacity = f ? io((t - a) / f) : 1; m.style.transform = "scale(" + mix(z0, z1, (t - a) / (b - a)).toFixed(5) + ")"; });
+        let bl = 0, tr = 0;
+        TX.forEach(([a, b, pos], i) => { const o = tx[i], vis = t >= a - 0.4 && t < b + 0.35; o.e.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+          const k = io((t - a + 0.4) / 0.6) * (1 - io((t - b) / 0.35)); if (pos === "bl") bl = Math.max(bl, k); else tr = Math.max(tr, k);
+          o.e.style.opacity = 1 - io((t - b) / 0.3); const n = o.ch.length;
+          o.ch.forEach((e, j) => { const d = rnd(i * 31 + j) * 0.32 + j / n * 0.12, u = out((t - a - d) / 0.5); e.style.opacity = io((t - a - d) / 0.28).toFixed(3); e.style.transform = "translateX(" + ((1 - u) * (rnd(i * 17 + j * 3) - 0.5) * 150).toFixed(2) + "px)"; e.style.filter = u < 0.97 ? "blur(" + ((1 - u) * 7).toFixed(2) + "px)" : "none"; });
+          o.co.style.transform = "scaleX(" + out((t - a - 0.25) / 0.7).toFixed(4) + ")"; o.co.style.opacity = io((t - a - 0.2) / 0.2);
+          if (o.su) o.su.style.opacity = io((t - a - 0.55) / 0.4); });
+        $("#so-bl").style.opacity = bl; $("#so-tr").style.opacity = tr;
+        // canvas: velo de papel, arcos y planos
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, 1920, 1080);
+        const fin = io((t - 37.45) / 0.6), v = veil(t) * (1 - fin);
+        if (v > 0.003) { c.fillStyle = "rgba(232,239,248," + v.toFixed(3) + ")"; c.fillRect(0, 0, 1920, 1080); }
+        arcos(t);
+        if (fin > 0) { c.fillStyle = "rgba(252,253,255," + fin.toFixed(3) + ")"; c.fillRect(0, 0, 1920, 1080); }
+        const ink = io(v * 1.9 + fin), col = [mix(222, 26, ink), mix(238, 56, ink), mix(255, 94, ink)].map(Math.round).join(",");
+        for (const [n, a, b, al, z0, z1, g, dx, dy] of PL) { if (t < a || t >= b) continue;
+          const k = out((t - a) / 1.7), z = mix(z0, z1, k) + (t - a) * 0.012; c.save(); c.globalAlpha = al * io((t - a) / 0.35) * (1 - io((t - b + 0.55) / 0.55));
+          c.translate(960 + dx * k, 540 + dy * k); c.rotate(g * (1 - k) + (t - a) * 0.0025); c.scale(z, z); c.translate(-960, -540); c.strokeStyle = c.fillStyle = "rgb(" + col + ")";
+          PLANOS.draw(c, n, cl((t - a) / 1.5), 1.15); c.restore(); }
+        // los planos se atenúan detrás de los textos
+        for (const [k, x, y] of [[bl, 480, 900], [tr, 1500, 260]]) { const q = k * 0.8 * (1 - Math.min(1, ink * 1.4)); if (q < 0.01) continue; c.save(); c.globalCompositeOperation = "destination-out"; c.translate(x, y); c.scale(1.9, 1); const g = c.createRadialGradient(0, 0, 120, 0, 0, 430); g.addColorStop(0, "rgba(0,0,0," + q + ")"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(-1100, -1100, 2200, 2200); c.restore(); }
+        grilla(t); trazo(t);
+        const L = $("#logo"), e = io((t - 39.42) / 0.3); L.style.opacity = e; L.style.transform = "scale(" + ((1 + 0.035 * (1 - out((t - 39.42) / 0.9))) * (1 + Math.max(0, t - 39.5) * 0.0022)).toFixed(5) + ")";
+        const U = $("#url"); U.style.opacity = io((t - 41.0) / 0.35);
+        url.forEach((el, j) => { const d = rnd(j + 5) * 0.3, u = out((t - 41.1 - d) / 0.5); el.style.opacity = io((t - 41.1 - d) / 0.25).toFixed(3); el.style.transform = "translateX(" + ((1 - u) * (rnd(j * 3 + 1) - 0.5) * 60).toFixed(2) + "px)"; });
+      }
+      let lastT = 0; const tl = gsap.timeline({ paused: true, onUpdate: () => { lastT = tl.time(); renderAt(lastT); } });
+      tl.set({}, {}, 45); window.__timelines["world"] = tl;
+      window.addEventListener("hf-seek", (e) => { lastT = e.detail.time; renderAt(lastT); });
+      Promise.all(["400 60px Anton", "400 30px Lexend", "600 30px Lexend"].map((f) => document.fonts.load(f).catch(() => null))).then(() => renderAt(lastT));
+      renderAt(0);
+
+    })();
+  </script>
+</template>
