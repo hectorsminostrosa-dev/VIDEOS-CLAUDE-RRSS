@@ -64,7 +64,7 @@ const world = `<template>
     .tx { position: absolute; color: #fff; visibility: hidden; }
     .bl { left: 110px; bottom: 96px; }
     .tr { right: 110px; top: 96px; text-align: right; }
-    .ti { font-family: "Anton", sans-serif; line-height: 1.14; white-space: nowrap; letter-spacing: 0.005em; text-shadow: 0 4px 30px rgba(9, 22, 40, 0.45); }
+    .ti { font-family: "Anton", sans-serif; line-height: 1.14; white-space: nowrap; letter-spacing: 0.005em; filter: drop-shadow(0 4px 14px rgba(9, 22, 40, 0.45)); }
     .ti em { font-style: normal; color: #5cb8fa; }
     .ti i { font-style: normal; display: inline-block; }
     .w { display: inline-block; }
