@@ -30,3 +30,6 @@ _snap*/
 # Carpetas temporales del render de HyperFrames
 work-*/
 .*.hf-transaction-*/
+
+# Mascota de PROSIGA recortada: se regenera con scripts/recortar-elefante.py
+/prosiga-institucional*/assets/video/*.webm

@@ -1,0 +1,200 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Lexend"; src: url("assets/fonts/lexend-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a385e; }
+    .sh { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+    .sh video, .sh img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; filter: saturate(0.8) contrast(1.05); }
+    .gh { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+    .gh video, .gh img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; filter: saturate(0.75) contrast(1.1) brightness(1.06); }
+    #tinte { position: absolute; inset: 0; background: #5f7fae; mix-blend-mode: multiply; opacity: 0.42; }
+    .sombra { position: absolute; inset: 0; opacity: 0; }
+    #so-bl { background: radial-gradient(ellipse 1500px 900px at 12% 100%, rgba(9, 22, 40, 0.86), rgba(9, 22, 40, 0.5) 45%, rgba(9, 22, 40, 0) 100%); }
+    #so-tr { background: radial-gradient(ellipse 1400px 800px at 92% 8%, rgba(9, 22, 40, 0.85), rgba(9, 22, 40, 0.5) 45%, rgba(9, 22, 40, 0) 100%); }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+    .tx { position: absolute; color: #fff; visibility: hidden; }
+    .bl { left: 110px; bottom: 96px; }
+    .tr { right: 110px; top: 96px; text-align: right; }
+    .ti { font-family: "Anton", sans-serif; line-height: 1.14; white-space: nowrap; letter-spacing: 0.005em; filter: drop-shadow(0 4px 14px rgba(9, 22, 40, 0.45)); }
+    .ti em { font-style: normal; color: #5cb8fa; }
+    .ti i { font-style: normal; display: inline-block; }
+    .w { display: inline-block; }
+    .cota { position: relative; height: 20px; margin-top: 14px; transform-origin: 0 50%; border-left: 3px solid #3fa9f5; border-right: 3px solid #3fa9f5; }
+    .tr .cota { transform-origin: 100% 50%; }
+    .cota b { position: absolute; left: 0; right: 0; top: 8.5px; height: 3px; background: #3fa9f5; }
+    .sub { font-family: "Lexend", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.3; margin-top: 16px; white-space: nowrap; text-shadow: 0 2px 16px rgba(9, 22, 40, 0.7); }
+    #logo { position: absolute; left: 470px; top: 262px; width: 980px; opacity: 0; }
+    #ele { position: absolute; left: 1228px; top: 134px; width: 524px; height: 760px; opacity: 0; }
+    #ele video { position: absolute; left: 0; top: 0; width: 524px; height: 760px; }
+    #som { position: absolute; left: 62px; top: 708px; width: 370px; height: 44px; border-radius: 50%; background: radial-gradient(closest-side, rgba(26, 56, 94, 0.42), rgba(26, 56, 94, 0)); }
+    #url { position: absolute; left: 0; right: 0; top: 766px; text-align: center; opacity: 0; }
+    #url div { display: inline-block; background: #3fa9f5; color: #1a385e; border-radius: 999px; padding: 20px 64px; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 50px; line-height: 60px; letter-spacing: 0.06em; }
+    #url i { font-style: normal; display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="45" data-width="1920" data-height="1080">
+    <div class="sh" id="s0" data-layout-ignore><video id="v0" class="clip" src="assets/video/plano.mp4" data-start="0" data-duration="1.819" data-track-index="10" muted playsinline style="transform-origin:45% 50%"></video></div>
+    <div class="sh" id="s1" data-layout-ignore><video id="v1" class="clip" src="assets/video/obrero.mp4" data-start="1.539" data-duration="1.836" data-track-index="11" muted playsinline style="transform-origin:40% 50%"></video></div>
+    <div class="sh" id="s2" data-layout-ignore><video id="v2" class="clip" src="assets/video/camioneta.mp4" data-start="2.985" data-duration="1.678" data-track-index="12" muted playsinline style="transform-origin:30% 75%"></video></div>
+    <div class="sh" id="s3" data-layout-ignore><video id="v3" class="clip" src="assets/video/camioneta-obra.mp4" data-start="4.383" data-duration="1.07" data-track-index="10" muted playsinline style="transform-origin:100% 62%"></video></div>
+    <div class="sh" id="s4" data-layout-ignore><img id="v4" src="assets/img/foto-equipo.jpg" style="transform-origin:45% 60%" alt=""></div>
+    <div class="sh" id="s5" data-layout-ignore><video id="v5" class="clip" src="assets/video/subestacion.mp4" data-start="6.12" data-duration="1.545" data-track-index="12" muted playsinline style="transform-origin:60% 50%"></video></div>
+    <div class="sh" id="s6" data-layout-ignore><video id="v6" class="clip" src="assets/video/inspectora.mp4" data-start="7.385" data-duration="1.465" data-track-index="10" muted playsinline style="transform-origin:60% 60%"></video></div>
+    <div class="sh" id="s7" data-layout-ignore><img id="v7" src="assets/img/foto-solar.jpg" style="transform-origin:35% 55%" alt=""></div>
+    <div class="sh" id="s8" data-layout-ignore><video id="v8" class="clip" src="assets/video/eolica.mp4" data-start="9.676" data-duration="1.307" data-track-index="12" muted playsinline style="transform-origin:70% 30%"></video></div>
+    <div class="sh" id="s9" data-layout-ignore><video id="v9" class="clip" src="assets/video/solar.mp4" data-start="10.703" data-duration="1.228" data-track-index="10" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s10" data-layout-ignore><video id="v10" class="clip" src="assets/video/solar-2.mp4" data-start="11.651" data-duration="1.229" data-track-index="11" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s11" data-layout-ignore><img id="v11" src="assets/img/foto-mineria.jpg" style="transform-origin:75% 45%" alt=""></div>
+    <div class="sh" id="s12" data-layout-ignore><img id="v12" src="assets/img/foto-crater-2.jpg" style="transform-origin:50% 50%" alt=""></div>
+    <div class="sh" id="s13" data-layout-ignore><img id="v13" src="assets/img/foto-crater.jpg" style="transform-origin:50% 40%" alt=""></div>
+    <div class="sh" id="s14" data-layout-ignore><video id="v14" class="clip" src="assets/video/ruta.mp4" data-start="16.39" data-duration="1.387" data-track-index="12" muted playsinline style="transform-origin:50% 30%"></video></div>
+    <div class="sh" id="s15" data-layout-ignore><img id="v15" src="assets/img/foto-camioneta-roja.jpg" style="transform-origin:75% 55%" alt=""></div>
+    <div class="sh" id="s16" data-layout-ignore><video id="v16" class="clip" src="assets/video/excavadora.mp4" data-start="18.682" data-duration="1.228" data-track-index="11" muted playsinline style="transform-origin:50% 60%"></video></div>
+    <div class="sh" id="s17" data-layout-ignore><video id="v17" class="clip" src="assets/video/asfalto.mp4" data-start="19.63" data-duration="1.228" data-track-index="12" muted playsinline style="transform-origin:40% 50%"></video></div>
+    <div class="sh" id="s18" data-layout-ignore><img id="v18" src="assets/img/foto-muelle.jpg" style="transform-origin:60% 45%" alt=""></div>
+    <div class="sh" id="s19" data-layout-ignore><img id="v19" src="assets/img/foto-molo.jpg" style="transform-origin:60% 40%" alt=""></div>
+    <div class="sh" id="s20" data-layout-ignore><img id="v20" src="assets/img/foto-malla.jpg" style="transform-origin:50% 40%" alt=""></div>
+    <div class="sh" id="s21" data-layout-ignore><video id="v21" class="clip" src="assets/video/costa-2.mp4" data-start="23.501" data-duration="1.149" data-track-index="10" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s22" data-layout-ignore><video id="v22" class="clip" src="assets/video/ruta-3.mp4" data-start="24.37" data-duration="1.15" data-track-index="11" muted playsinline style="transform-origin:50% 30%"></video></div>
+    <div class="sh" id="s23" data-layout-ignore><video id="v23" class="clip" src="assets/video/maquina.mp4" data-start="25.08" data-duration="1.466" data-track-index="12" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s24" data-layout-ignore><img id="v24" src="assets/img/foto-hormigon-10.jpg" style="transform-origin:50% 60%" alt=""></div>
+    <div class="sh" id="s25" data-layout-ignore><video id="v25" class="clip" src="assets/video/canal-2.mp4" data-start="27.372" data-duration="1.283" data-track-index="11" muted playsinline style="transform-origin:85% 50%"></video></div>
+    <div class="sh" id="s26" data-layout-ignore><video id="v26" class="clip" src="assets/video/inspector.mp4" data-start="28.265" data-duration="1.204" data-track-index="12" muted playsinline style="transform-origin:80% 20%"></video></div>
+    <div class="sh" id="s27" data-layout-ignore><video id="v27" class="clip" src="assets/video/subestacion-2.mp4" data-start="29.189" data-duration="0.991" data-track-index="10" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s28" data-layout-ignore><img id="v28" src="assets/img/foto-hormigon-11.jpg" style="transform-origin:50% 45%" alt=""></div>
+    <div class="sh" id="s29" data-layout-ignore><video id="v29" class="clip" src="assets/video/excavadora-2.mp4" data-start="30.769" data-duration="0.991" data-track-index="12" muted playsinline style="transform-origin:50% 60%"></video></div>
+    <div class="sh" id="s30" data-layout-ignore><video id="v30" class="clip" src="assets/video/plano-2.mp4" data-start="31.48" data-duration="1.149" data-track-index="10" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="sh" id="s31" data-layout-ignore><video id="v31" class="clip" src="assets/video/ruta-2.mp4" data-start="32.349" data-duration="0.991" data-track-index="11" muted playsinline style="transform-origin:50% 40%"></video></div>
+    <div class="sh" id="s32" data-layout-ignore><video id="v32" class="clip" src="assets/video/camionetas-aereo.mp4" data-start="33.06" data-duration="1.149" data-track-index="12" muted playsinline style="transform-origin:65% 50%"></video></div>
+    <div class="sh" id="s33" data-layout-ignore><img id="v33" src="assets/img/foto-inspeccion.jpg" style="transform-origin:55% 50%" alt=""></div>
+    <div class="sh" id="s34" data-layout-ignore><img id="v34" src="assets/img/foto-valle-solar.jpg" style="transform-origin:60% 60%" alt=""></div>
+    <div class="sh" id="s35" data-layout-ignore><video id="v35" class="clip" src="assets/video/valle-2.mp4" data-start="35.746" data-duration="1.149" data-track-index="12" muted playsinline style="transform-origin:50% 60%"></video></div>
+    <div class="sh" id="s36" data-layout-ignore><video id="v36" class="clip" src="assets/video/valle.mp4" data-start="36.615" data-duration="1.685" data-track-index="10" muted playsinline style="transform-origin:60% 60%"></video></div>
+    <div class="gh" id="g0" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 440px 720px at 1590px 570px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 440px 720px at 1590px 570px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><video id="gv0" class="clip" src="assets/video/inspectora.mp4" data-start="0.95" data-duration="2" data-media-start="0" data-track-index="14" muted playsinline style="transform-origin:60% 100%"></video></div>
+    <div class="gh" id="g1" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 640px 420px at 1400px 260px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 640px 420px at 1400px 260px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><video id="gv1" class="clip" src="assets/video/fondo-eolica.mp4" data-start="8.55" data-duration="1.45" data-media-start="0" data-track-index="15" muted playsinline style="transform-origin:70% 30%"></video></div>
+    <div class="gh" id="g2" style="mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 1000px 470px at 1250px 230px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 1000px 470px at 1250px 230px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><video id="gv2" class="clip" src="assets/video/fondo-torres.mp4" data-start="10.55" data-duration="1.5" data-media-start="0.6" data-track-index="14" muted playsinline style="transform-origin:60% 30%"></video></div>
+    <div class="gh" id="g3" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 520px 760px at 1560px 640px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 520px 760px at 1560px 640px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><img id="gv3" src="assets/img/foto-mineria.jpg" style="transform-origin:75% 45%" alt=""></div>
+    <div class="gh" id="g4" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 620px 560px at 1560px 560px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 620px 560px at 1560px 560px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><img id="gv4" src="assets/img/foto-camioneta-roja.jpg" style="transform-origin:75% 55%" alt=""></div>
+    <div class="gh" id="g5" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 560px 560px at 1330px 520px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 560px 560px at 1330px 520px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><img id="gv5" src="assets/img/foto-hormigon-10.jpg" style="transform-origin:50% 60%" alt=""></div>
+    <div class="gh" id="g6" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 460px 470px at 1560px 260px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 460px 470px at 1560px 260px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><video id="gv6" class="clip" src="assets/video/inspector.mp4" data-start="28.95" data-duration="1.15" data-media-start="0.68" data-track-index="14" muted playsinline style="transform-origin:80% 20%"></video></div>
+    <div class="gh" id="g7" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 640px 520px at 1250px 420px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 640px 520px at 1250px 420px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><video id="gv7" class="clip" src="assets/video/plano-2.mp4" data-start="32.15" data-duration="1" data-media-start="0.67" data-track-index="15" muted playsinline style="transform-origin:50% 50%"></video></div>
+    <div class="gh" id="g8" style="mix-blend-mode:normal;-webkit-mask-image:radial-gradient(ellipse 640px 420px at 1640px 900px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%);mask-image:radial-gradient(ellipse 640px 420px at 1640px 900px, #000 38%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.2) 82%, transparent 100%)" data-layout-ignore><img id="gv8" src="assets/img/foto-valle-solar.jpg" style="transform-origin:60% 60%" alt=""></div>
+    <div id="tinte" data-layout-ignore></div>
+    <div id="so-bl" class="sombra" data-layout-ignore></div><div id="so-tr" class="sombra" data-layout-ignore></div>
+    <canvas id="w-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div class="tx bl" id="t0" data-layout-ignore><div class="ti" style="font-size:190px"><div><span class="w"><i>T</i><i>r</i><i>a</i><i>n</i><i>s</i><i>f</i><i>o</i><i>r</i><i>m</i><i>a</i><i>m</i><i>o</i><i>s</i></span></div><div><em><span class="w"><i>i</i><i>d</i><i>e</i><i>a</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx tr" id="t1" data-layout-ignore><div class="ti" style="font-size:170px"><div><span class="w"><i>e</i><i>n</i></span> <span class="w"><i>r</i><i>e</i><i>s</i><i>u</i><i>l</i><i>t</i><i>a</i><i>d</i><i>o</i><i>s</i></span></div><div><em><span class="w"><i>c</i><i>o</i><i>n</i><i>c</i><i>r</i><i>e</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t2" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>E</i><i>n</i><i>e</i><i>r</i><i>g</i><i>í</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Mayor confiabilidad y rendimiento</div></div>
+    <div class="tx bl" id="t3" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>M</i><i>i</i><i>n</i><i>e</i><i>r</i><i>í</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Al servicio de la industria minera</div></div>
+    <div class="tx bl" id="t4" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>I</i><i>n</i><i>f</i><i>r</i><i>a</i><i>e</i><i>s</i><i>t</i><i>r</i><i>u</i><i>c</i><i>t</i><i>u</i><i>r</i><i>a</i></span></div></div><div class="cota"><b></b></div><div class="sub">Vial · Portuaria · Sanitaria · Edificación</div></div>
+    <div class="tx bl" id="t5" data-layout-ignore><div class="ti" style="font-size:230px"><div><span class="w"><i>I</i><i>n</i><i>d</i><i>u</i><i>s</i><i>t</i><i>r</i><i>i</i><i>a</i><i>l</i></span></div></div><div class="cota"><b></b></div><div class="sub">Calidad en cada etapa de su proyecto</div></div>
+    <div class="tx bl" id="t6" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>I</i><i>n</i><i>s</i><i>p</i><i>e</i><i>c</i><i>c</i><i>i</i><i>ó</i><i>n</i></span> <span class="w"><i>T</i><i>é</i><i>c</i><i>n</i><i>i</i><i>c</i><i>a</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>O</i><i>b</i><i>r</i><i>a</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t7" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>G</i><i>e</i><i>s</i><i>t</i><i>i</i><i>ó</i><i>n</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>P</i><i>r</i><i>o</i><i>y</i><i>e</i><i>c</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t8" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>I</i><i>n</i><i>g</i><i>e</i><i>n</i><i>i</i><i>e</i><i>r</i><i>í</i><i>a</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>C</i><i>o</i><i>n</i><i>t</i><i>r</i><i>a</i><i>p</i><i>a</i><i>r</i><i>t</i><i>e</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t9" data-layout-ignore><div class="ti" style="font-size:150px"><div><span class="w"><i>D</i><i>i</i><i>r</i><i>e</i><i>c</i><i>c</i><i>i</i><i>ó</i><i>n</i></span></div><div><em><span class="w"><i>d</i><i>e</i></span> <span class="w"><i>P</i><i>r</i><i>o</i><i>y</i><i>e</i><i>c</i><i>t</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div></div>
+    <div class="tx bl" id="t10" data-layout-ignore><div class="ti" style="font-size:200px"><div><span class="w"><i>M</i><i>á</i><i>s</i></span> <span class="w"><i>d</i><i>e</i></span> <em><span class="w"><i>3</i><i>1</i></span> <span class="w"><i>a</i><i>ñ</i><i>o</i><i>s</i></span></em></div></div><div class="cota"><b></b></div><div class="sub">liderando la ingeniería de consulta a lo largo de Chile</div></div>
+    <img id="logo" src="assets/img/logo-prosiga.png" alt="PROSIGA Ingeniería Consultoría">
+    <div id="ele" data-layout-ignore><div id="som"></div><video id="elv" class="clip" src="assets/video/elefante.webm" data-start="40.3" data-duration="4.7" data-track-index="17" muted playsinline></video></div>
+    <div id="url"><div><i>W</i><i>W</i><i>W</i><i>.</i><i>P</i><i>R</i><i>O</i><i>S</i><i>I</i><i>G</i><i>A</i><i>.</i><i>C</i><i>L</i></div></div>
+  </div>
+  <script>
+    (() => {
+      const SHOTS = [["plano",0,1.819,0,1,1.07,"45% 50%"],["obrero",1.539,3.375,0.24,1,1.07,"40% 50%"],["camioneta",2.985,4.663,0.35,1,1.05,"30% 75%"],["camioneta-obra",4.383,5.453,0.24,1.2,1.25,"100% 62%"],["foto-equipo",5.173,6.56,0.24,1.08,1,"45% 60%"],["subestacion",6.12,7.665,0.4,1,1.06,"60% 50%"],["inspectora",7.385,8.85,0.24,1,1.06,"60% 60%"],["foto-solar",8.57,9.956,0.24,1.04,1.13,"35% 55%"],["eolica",9.676,10.983,0.24,1,1.06,"70% 30%"],["solar",10.703,11.931,0.24,1,1.06,"50% 50%"],["solar-2",11.651,12.88,0.24,1,1.05,"50% 50%"],["foto-mineria",12.44,14.222,0.4,1.13,1.03,"75% 45%"],["foto-crater-2",13.942,15.486,0.24,1.12,1.03,"50% 50%"],["foto-crater",15.206,16.83,0.24,1.03,1.12,"50% 40%"],["ruta",16.39,17.777,0.4,1,1.05,"50% 30%"],["foto-camioneta-roja",17.497,18.962,0.24,1,1.07,"75% 55%"],["excavadora",18.682,19.91,0.24,1,1.05,"50% 60%"],["asfalto",19.63,20.858,0.24,1,1.05,"40% 50%"],["foto-muelle",20.578,21.885,0.24,1.1,1,"60% 45%"],["foto-molo",21.605,22.833,0.24,1,1.08,"60% 40%"],["foto-malla",22.553,23.781,0.24,1.09,1,"50% 40%"],["costa-2",23.501,24.65,0.24,1.02,1.07,"50% 50%"],["ruta-3",24.37,25.52,0.24,1,1.05,"50% 30%"],["maquina",25.08,26.546,0.4,1,1.06,"50% 50%"],["foto-hormigon-10",26.266,27.652,0.24,1.13,1.04,"50% 60%"],["canal-2",27.372,28.655,0.24,1,1.05,"85% 50%"],["inspector",28.265,29.469,0.35,1,1.05,"80% 20%"],["subestacion-2",29.189,30.18,0.24,1,1.05,"50% 50%"],["foto-hormigon-11",29.9,31.049,0.24,1.04,1.12,"50% 45%"],["excavadora-2",30.769,31.76,0.24,1,1.05,"50% 60%"],["plano-2",31.48,32.629,0.24,1,1.06,"50% 50%"],["ruta-2",32.349,33.34,0.24,1,1.05,"50% 40%"],["camionetas-aereo",33.06,34.209,0.24,1,1.06,"65% 50%"],["foto-inspeccion",33.929,35,0.24,1,1.06,"55% 50%"],["foto-valle-solar",34.56,36.026,0.4,1.12,1.03,"60% 60%"],["valle-2",35.746,36.895,0.24,1,1.05,"50% 60%"],["valle",36.615,38.3,0.24,1,1.05,"60% 60%"]], GH = [["inspectora",0.95,2.95,0,"normal",0.9,[1590,570,440,720],1.12,1.16,"60% 100%",400],["fondo-eolica",8.55,10,0,"normal",0.85,[1400,260,640,420],1,1.04,"70% 30%"],["fondo-torres",10.55,12.05,0.6,"multiply",0.9,[1250,230,1000,470],1.05,1.12,"60% 30%"],["foto-mineria",13.75,16.5,0,"normal",0.95,[1560,640,520,760],1.045,1,"75% 45%"],["foto-camioneta-roja",18.5,19.8,0,"normal",0.95,[1560,560,620,560],1.055,1.09,"75% 55%"],["foto-hormigon-10",27.1,28.35,0,"normal",0.88,[1330,520,560,560],1.05,1.03,"50% 60%"],["inspector",28.95,30.1,0.68,"normal",0.9,[1560,260,460,470],1.03,1.06,"80% 20%"],["plano-2",32.15,33.15,0.67,"normal",0.85,[1250,420,640,520],1.04,1.07,"50% 50%"],["foto-valle-solar",35.6,37.7,0,"normal",0.92,[1640,900,640,420],1.045,1,"60% 60%"]], TX = [[0.45,2.85,"bl"],[3.4,6,"tr"],[6.55,12.25,"bl"],[12.9,16.15,"bl"],[16.9,24.8,"bl"],[25.55,28.1,"bl"],[28.55,29.85,"bl"],[30.1,31.45,"bl"],[31.7,33,"bl"],[33.25,34.55,"bl"],[35,37.45,"bl"]];
+      const $ = (s) => document.querySelector(s), cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k;
+      const io = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, out = (x) => 1 - Math.pow(1 - cl(x), 4);
+      const c = $("#w-canvas").getContext("2d");
+      const sh = SHOTS.map((s, i) => [$("#s" + i), $("#v" + i)]);
+      const gh = GH.map((s, i) => [$("#g" + i), $("#gv" + i)]);
+      const tx = TX.map((s, i) => { const e = $("#t" + i); return { e, ch: [...e.querySelectorAll("i")], co: e.querySelector(".cota"), su: e.querySelector(".sub") }; });
+      const url = [...document.querySelectorAll("#url i")];
+      const rnd = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+      // planos: [nombre, entra, sale, opacidad, zoom inicial, zoom final, giro inicial, dx, dy]
+      const PL = [
+        ["tuberias", -1.7, 3.5, 0.62, 1.5, 1.12, -0.05, 60, -40], ["vial", 2.8, 6.6, 0.5, 1.9, 1.15, 0.09, 0, -60],
+        ["torre", 6.05, 9.7, 0.62, 1.8, 1.08, -0.07, 60, 0], ["solar", 9.3, 12.9, 0.46, 1.7, 1.1, 0.06, 120, -80],
+        ["rajo", 12.3, 16.95, 0.62, 1.9, 1.06, -0.1, 60, -40], ["vial", 16.3, 21.2, 0.62, 1.8, 1.05, 0.08, 60, -40],
+        ["vial", 21.6, 25.5, 0.45, 2.3, 1.7, -0.12, -200, 60], ["tuberias", 25.0, 28.8, 0.66, 1.9, 1.08, 0.07, 100, -30],
+        ["rajo", 28.2, 30.3, 0.4, 1.7, 1.25, 0.06, 0, 0], ["torre", 29.8, 31.9, 0.42, 1.5, 1.1, -0.05, 60, 0], ["tuberias", 31.4, 33.5, 0.42, 1.6, 1.15, 0.05, 160, -60], ["vial", 33.0, 35.1, 0.42, 1.6, 1.1, -0.06, 60, 0],
+        ["chile", 34.5, 38.2, 0.95, 1.25, 1.02, 0.03, 0, 0],
+      ];
+      // velo de papel en los cambios de tema: [centro, máximo, ancho]
+      const VE = [[0, 0.12, 0.5], [3.14, 0.5, 0.24], [6.34, 0.55, 0.26], [12.66, 0.55, 0.26], [16.62, 0.55, 0.26], [25.3, 0.52, 0.26], [28.46, 0.4, 0.2], [30.03, 0.2, 0.14], [31.62, 0.2, 0.14], [33.2, 0.2, 0.14], [34.78, 0.5, 0.26]];
+      const veil = (t) => Math.max(...VE.map(([a, m, w]) => m * Math.exp(-Math.pow((t - a) / w, 2))));
+      // arcos translúcidos (el arco del logo): pasan pegados al borde de abajo y, en espejo, al borde de arriba. [inicio, duración, sentido, color, borde, grosor]
+      const CE = "63,169,245", AZ = "26,56,94", AR = [];
+      [[-0.45, 1.9, 1], [2.45, 1.35, 1], [5.7, 1.6, -1], [9.2, 1.6, 1], [12.0, 1.6, -1], [15.95, 1.6, 1], [20.4, 1.6, -1], [24.6, 1.6, 1], [27.8, 1.5, -1], [30.95, 1.5, 1], [34.1, 1.6, -1], [37.1, 1.7, 1]].forEach(([a, d, s], i) => {
+        AR.push([a, d, s, i % 2 ? AZ : CE, "ab", 96], [a + 0.18, d, -s, i % 2 ? CE : AZ, "ar", 84]); });
+      function arcos(t) {
+        const r = 560;
+        for (const [a, d, s, col, bor, w] of AR) { const u = (t - a) / d; if (u <= 0 || u >= 1) continue;
+          const k = io(u) * 0.35 + u * 0.65, x = mix(-620, 2540, s > 0 ? k : 1 - k), y = bor === "ab" ? 930 + r : 130 - r;
+          c.save(); c.globalAlpha = 0.6 * Math.min(1, Math.sin(Math.PI * u) * 2); c.strokeStyle = "rgb(" + col + ")"; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.stroke(); c.restore(); }
+      }
+      function grilla(t) { // fondo blanco final: grilla que se endereza y túnel en perspectiva
+        const a = io((t - 37.5) / 0.7); if (a <= 0) return; const k = out((t - 37.5) / 2.2), z = mix(3.2, 1, k) * (1 + (t - 37.5) * 0.006);
+        c.save(); c.translate(960, 540); c.rotate(mix(-0.16, 0, k)); c.scale(z, z); c.strokeStyle = "#3f7fc4";
+        c.lineWidth = 1.2 / z;
+        const V = (x1, y1, x2, y2, al) => { c.globalAlpha = al * a; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+        for (let i = -9; i <= 9; i++) { const f = 0.24 * (1 - Math.abs(i) / 14); V(i * 128, -640, i * 128, 640, f * 0.75); if (Math.abs(i) < 6) V(-1200, i * 108, 1200, i * 108, f * 0.75); }
+        for (let i = 0; i < 28; i++) { const q = i / 28 * 6.2832 + 0.05; V(Math.cos(q) * 330, Math.sin(q) * 190, Math.cos(q) * 1500, Math.sin(q) * 1100, 0.2); }
+        c.lineWidth = 2 / z; for (const [x, y] of [[-768, -324], [768, -324], [-768, 324], [768, 324], [-512, 432], [512, -432]]) { V(x - 14, y, x + 14, y, 0.6); V(x, y - 14, x, y + 14, 0.6); }
+        c.restore();
+      }
+      const LP = window.LOGO.paths.map((q) => { let l = 0; for (let i = 0; i < q.p.length; i++) { const n = q.p[(i + 1) % q.p.length]; l += Math.hypot(n[0] - q.p[i][0], n[1] - q.p[i][1]); } return { c: q.c, p: q.p, l, x: Math.min(...q.p.map((v) => v[0])) }; });
+      function trazo(t) { // el logo se traza como un plano durante el silencio de la música y se llena en el golpe (39,5 s)
+        const T0 = 37.95; if (t < T0) return; const f = 1 - io((t - 39.5) / 0.9); if (f <= 0) return; const s = 980 / window.LOGO.w;
+        c.save(); c.translate(470 - 240 * io((t - 40.1) / 0.75), 262); c.scale(s, s); c.globalAlpha = f;
+        c.strokeStyle = "#3f7fc4"; c.lineWidth = 1.2; const p = io((t - T0) / 1.0);
+        for (const [y, r] of [[325, 325], [334, 298]]) { c.beginPath(); c.arc(717, y, r, -Math.PI / 2 - Math.PI * p, -Math.PI / 2 + Math.PI * p); c.stroke(); }
+        const H = (y) => { c.beginPath(); c.moveTo(504 - 700 * p, y); c.lineTo(504 + 700 * p, y); c.stroke(); }, U = (x) => { c.beginPath(); c.moveTo(x, 198 - 330 * p); c.lineTo(x, 198 + 330 * p); c.stroke(); };
+        c.globalAlpha = f * 0.6; [0, 100, 291, 340, 393].forEach(H); [0, 462, 717, 1008].forEach(U);
+        c.globalAlpha = f; c.lineWidth = 2.6; c.lineJoin = "round";
+        for (const q of LP) { const u = io((t - T0 - 0.15 - q.x / window.LOGO.w * 0.45) / 0.85); if (u <= 0) continue; c.strokeStyle = q.c ? "#3fa9f5" : "#1a385e"; c.setLineDash([q.l * u, q.l + 5]); c.beginPath(); q.p.forEach((v, i) => (i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]))); c.closePath(); c.stroke(); }
+        c.setLineDash([]); c.restore();
+      }
+      function renderAt(t) {
+        t = Math.max(0, Math.min(45, t));
+        // tomas: cada una entra en fundido sobre la anterior (doble exposición)
+        SHOTS.forEach(([, a, b, f, z0, z1], i) => { const [w, m] = sh[i], on = t >= a && t < b && t < 38.3; w.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+          w.style.opacity = f ? io((t - a) / f) : 1; m.style.transform = "scale(" + mix(z0, z1, (t - a) / (b - a)).toFixed(5) + ")"; });
+        // doble exposición
+        GH.forEach(([, a, b, , , al, , z0, z1, , dx], i) => { const [w, m] = gh[i], on = t >= a && t < b; w.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+          w.style.opacity = al * io((t - a) / 0.35) * (1 - io((t - b + 0.4) / 0.39)); m.style.transform = (dx ? "translateX(" + dx + "px) " : "") + "scale(" + mix(z0, z1, (t - a) / (b - a)).toFixed(5) + ")"; });
+        let bl = 0, tr = 0;
+        TX.forEach(([a, b, pos], i) => { const o = tx[i], vis = t >= a - 0.4 && t < b + 0.35; o.e.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+          const k = io((t - a + 0.4) / 0.6) * (1 - io((t - b) / 0.35)); if (pos === "bl") bl = Math.max(bl, k); else tr = Math.max(tr, k);
+          o.e.style.opacity = 1 - io((t - b) / 0.3); const n = o.ch.length;
+          o.ch.forEach((e, j) => { const d = rnd(i * 31 + j) * 0.32 + j / n * 0.12, u = out((t - a - d) / 0.5); e.style.opacity = io((t - a - d) / 0.28).toFixed(3); e.style.transform = "translateX(" + ((1 - u) * (rnd(i * 17 + j * 3) - 0.5) * 150).toFixed(2) + "px)"; e.style.filter = u < 0.97 ? "blur(" + ((1 - u) * 7).toFixed(2) + "px)" : "none"; });
+          o.co.style.transform = "scaleX(" + out((t - a - 0.25) / 0.7).toFixed(4) + ")"; o.co.style.opacity = io((t - a - 0.2) / 0.2);
+          if (o.su) o.su.style.opacity = io((t - a - 0.55) / 0.4); });
+        $("#so-bl").style.opacity = bl; $("#so-tr").style.opacity = tr;
+        // canvas: velo de papel, arcos y planos
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, 1920, 1080);
+        const fin = io((t - 37.45) / 0.6), v = veil(t) * (1 - fin);
+        if (v > 0.003) { c.fillStyle = "rgba(232,239,248," + v.toFixed(3) + ")"; c.fillRect(0, 0, 1920, 1080); }
+        arcos(t);
+        if (fin > 0) { c.fillStyle = "rgba(252,253,255," + fin.toFixed(3) + ")"; c.fillRect(0, 0, 1920, 1080); }
+        const ink = io(v * 1.9 + fin), col = [mix(222, 26, ink), mix(238, 56, ink), mix(255, 94, ink)].map(Math.round).join(",");
+        for (const [n, a, b, al, z0, z1, g, dx, dy] of PL) { if (t < a || t >= b) continue;
+          const k = out((t - a) / 1.7), z = mix(z0, z1, k) + (t - a) * 0.012; c.save(); c.globalAlpha = al * io((t - a) / 0.35) * (1 - io((t - b + 0.55) / 0.55));
+          c.translate(960 + dx * k, 540 + dy * k); c.rotate(g * (1 - k) + (t - a) * 0.0025); c.scale(z, z); c.translate(-960, -540); c.strokeStyle = c.fillStyle = "rgb(" + col + ")";
+          PLANOS.draw(c, n, cl((t - a) / 1.5), 1.15); c.restore(); }
+        // el logo de la puerta de la camioneta queda siempre limpio
+        { const q = io((t - 3.3) / 0.4) * (1 - io((t - 4.35) / 0.25)); if (q > 0.01) { c.save(); c.globalCompositeOperation = "destination-out"; c.translate(525, 865); c.scale(1.5, 1); const g = c.createRadialGradient(0, 0, 130, 0, 0, 220); g.addColorStop(0, "rgba(0,0,0," + q + ")"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(-400, -400, 800, 800); c.restore(); } }
+        // los planos se atenúan detrás de los textos
+        for (const [k, x, y] of [[bl, 480, 900], [tr, 1500, 260]]) { const q = k * 0.8 * (1 - Math.min(1, ink * 1.4)); if (q < 0.01) continue; c.save(); c.globalCompositeOperation = "destination-out"; c.translate(x, y); c.scale(1.9, 1); const g = c.createRadialGradient(0, 0, 120, 0, 0, 430); g.addColorStop(0, "rgba(0,0,0," + q + ")"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(-1100, -1100, 2200, 2200); c.restore(); }
+        grilla(t); trazo(t);
+        const L = $("#logo"), e = io((t - 39.42) / 0.3); L.style.opacity = e; const sx = -240 * io((t - 40.1) / 0.75); L.style.transform = "translateX(" + sx.toFixed(2) + "px) scale(" + ((1 + 0.035 * (1 - out((t - 39.42) / 0.9))) * (1 + Math.max(0, t - 39.5) * 0.0022)).toFixed(5) + ")";
+        const U = $("#url"); U.style.opacity = io((t - 41.0) / 0.35); U.style.transform = "translateX(" + sx.toFixed(2) + "px)";
+        const El = $("#ele"), q = out((t - 40.3) / 0.9); El.style.opacity = io((t - 40.3) / 0.35); El.style.transform = "translateX(" + ((1 - q) * 190).toFixed(2) + "px)";
+        url.forEach((el, j) => { const d = rnd(j + 5) * 0.3, u = out((t - 41.1 - d) / 0.5); el.style.opacity = io((t - 41.1 - d) / 0.25).toFixed(3); el.style.transform = "translateX(" + ((1 - u) * (rnd(j * 3 + 1) - 0.5) * 60).toFixed(2) + "px)"; });
+      }
+      let lastT = 0; const tl = gsap.timeline({ paused: true, onUpdate: () => { lastT = tl.time(); renderAt(lastT); } });
+      tl.set({}, {}, 45); window.__timelines["world"] = tl;
+      window.addEventListener("hf-seek", (e) => { lastT = e.detail.time; renderAt(lastT); });
+      Promise.all(["400 60px Anton", "400 30px Lexend", "600 30px Lexend"].map((f) => document.fonts.load(f).catch(() => null))).then(() => renderAt(lastT));
+      renderAt(0);
+
+    })();
+  </script>
+</template>
