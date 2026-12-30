@@ -1,0 +1,171 @@
+<template>
+  <style>
+    @font-face { font-family: "Mont"; src: url("assets/fonts/m500.ttf"); font-weight: 500; }
+    @font-face { font-family: "Mont"; src: url("assets/fonts/m700.ttf"); font-weight: 700; }
+    @font-face { font-family: "Mont"; src: url("assets/fonts/m800.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f2440; font-family: "Mont", sans-serif; }
+    #pab { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #pabv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 600px 880px; }
+    #som { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 24, 44, 0.5), rgba(10, 24, 44, 0) 17%, rgba(10, 24, 44, 0) 58%, rgba(10, 24, 44, 0.62) 88%); }
+    .in { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; visibility: hidden; }
+    .in.S { height: 960px; }
+    .mv { position: absolute; inset: 0; }
+    .mv video, .mv img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95) contrast(1.05); }
+    .in.F::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 24, 44, 0.35), rgba(10, 24, 44, 0) 22%, rgba(10, 24, 44, 0) 55%, rgba(10, 24, 44, 0.6) 90%); }
+    .tag { position: absolute; left: 0; top: 200px; z-index: 2; padding: 20px 40px 20px 56px; border-radius: 0 44px 44px 0; }
+    .tag img { display: block; height: 78px; }
+    .tag.P, .ti.P { background: #1a385e; } .tag.G, .ti.G { background: #00806b; }
+    .big { position: absolute; left: 0; right: 0; top: 640px; z-index: 2; text-align: center; } .big img { width: 720px; filter: drop-shadow(0 6px 26px rgba(10, 24, 44, 0.75)); }
+    #linea { position: absolute; left: 0; top: 955px; width: 1080px; height: 10px; background: linear-gradient(to right, #3fa9f5, #2ec4a5); transform-origin: 0 50%; opacity: 0; }
+    #cab { position: absolute; left: 50%; top: 150px; width: 600px; margin-left: -300px; height: 124px; border-radius: 62px; background: linear-gradient(to right, rgba(26, 56, 94, 0.94), rgba(26, 56, 94, 0.94) 42%, rgba(0, 128, 107, 0.94) 58%); display: flex; align-items: center; justify-content: space-around; padding: 0 34px; }
+    #cab img { height: 74px; }
+    #rot { position: absolute; left: 0; top: 330px; opacity: 0; background: linear-gradient(to right, #1a385e, #00806b); color: #fff; padding: 26px 60px 28px 60px; border-radius: 0 50px 50px 0; }
+    #rot b { display: block; font-weight: 800; font-size: 56px; line-height: 64px; } #rot span { display: block; font-weight: 500; font-size: 33px; line-height: 44px; }
+    .su { position: absolute; left: 30px; right: 30px; top: 1355px; height: 180px; display: flex; align-items: center; justify-content: center; text-align: center; visibility: hidden; color: #fff; font-weight: 800; font-size: 70px; line-height: 80px; letter-spacing: -0.01em; }
+    .su span { filter: drop-shadow(0 3px 5px rgba(6, 16, 30, 0.75)) drop-shadow(0 0 18px rgba(6, 16, 30, 0.6)); }
+    .su b { font-weight: 800; color: #7fe3c8; }
+    .mi { position: absolute; left: 0; top: 0; width: 1080px; height: 1040px; overflow: hidden; visibility: hidden; clip-path: polygon(0 0, 100% 0, 100% 850px, 0 1040px); }
+    .mi.ab { top: 880px; clip-path: polygon(0 154px, 100% -36px, 100% 100%, 0 100%); }
+    .mi video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ti { position: absolute; inset: 0; opacity: 0.62; }
+    .lg { position: absolute; left: 230px; width: 620px; }
+    #ip .lg, #op .lg { top: 270px; } #ig .lg, #og .lg { top: 560px; }
+    #curv { position: absolute; left: -500px; top: 880px; width: 2000px; opacity: 0; }
+    #union { position: absolute; left: -40px; top: 955px; width: 1180px; height: 12px; background: linear-gradient(to right, #3fa9f5, #ffffff, #2ec4a5); transform-origin: 50% 50%; opacity: 0; }
+    #anio { position: absolute; left: 90px; top: 800px; width: 900px; height: 320px; opacity: 0; display: flex; justify-content: center; align-items: center; }
+    .num { font-weight: 800; font-size: 330px; line-height: 320px; color: #fff; letter-spacing: -0.03em; height: 320px; overflow: hidden; display: flex; filter: drop-shadow(0 10px 34px rgba(6, 16, 30, 0.7)); }
+    .num u { display: block; height: 320px; overflow: hidden; text-decoration: none; } .num u i { display: block; font-style: normal; height: 320px; }
+    #sal { position: absolute; left: 0; right: 0; top: 742px; text-align: center; color: #fff; font-weight: 700; font-size: 60px; line-height: 70px; opacity: 0; text-shadow: 0 3px 18px rgba(6, 16, 30, 0.7); }
+    #fin { position: absolute; left: 0; right: 0; top: 800px; text-align: center; color: #fff; opacity: 0; } #fin img { width: 480px; filter: drop-shadow(0 5px 20px rgba(6, 16, 30, 0.6)); } #fin b { display: block; margin-top: 34px; font-weight: 800; font-size: 56px; line-height: 66px; text-shadow: 0 3px 18px rgba(6, 16, 30, 0.7); }
+    .web { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 42px; opacity: 0; } #w1 { top: 555px; } #w2 { top: 1735px; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="67.5" data-width="1080" data-height="1920">
+    <div id="pab" data-layout-ignore><video id="pabv" class="clip" src="assets/video/pablo.mp4" data-start="3.5" data-duration="56.5" data-track-index="2" muted playsinline></video><img id="pabf" src="assets/img/pablo-0.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:600px 880px"><div id="som"></div></div>
+    <div id="cab" data-layout-ignore><img src="assets/img/logo-prosiga.png" alt="PROSIGA"><img src="assets/img/logo-orbe.png" alt="ORBE"></div>
+    <div id="rot" data-layout-ignore><b>Pablo Godoy</b><span>Gerente de Marketing y Comunicaciones</span><span>PROSIGA · ORBE · Grupo O2</span></div>
+    <div class="in F" id="i0" data-layout-ignore><div class="mv"><video id="iv0" class="clip" src="assets/video/p-ruta.mp4" data-start="5.68" data-duration="1.24" data-media-start="0" data-track-index="10" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i1" data-layout-ignore><div class="mv"><video id="iv1" class="clip" src="assets/video/p-asfalto.mp4" data-start="6.68" data-duration="1.34" data-media-start="0.2" data-track-index="11" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in S" id="i2" data-layout-ignore><div class="mv"><video id="iv2" class="clip" src="assets/video/g-h-cordillera.mp4" data-start="7.78" data-duration="2.94" data-media-start="0" data-track-index="12" muted playsinline style="object-position:45% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i3" data-layout-ignore><div class="mv"><video id="iv3" class="clip" src="assets/video/p-subestacion.mp4" data-start="13.28" data-duration="1.96" data-media-start="0" data-track-index="13" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i4" data-layout-ignore><div class="mv"><video id="iv4" class="clip" src="assets/video/g-muestreo.mp4" data-start="15" data-duration="1.72" data-media-start="0" data-track-index="14" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i5" data-layout-ignore><div class="mv"><video id="iv5" class="clip" src="assets/video/p-inspectora.mp4" data-start="16.48" data-duration="1.09" data-media-start="0" data-track-index="15" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i6" data-layout-ignore><div class="mv"><img id="iv6" src="assets/img/foto-mineria.jpg" style="object-position:82% 50%" alt=""></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i7" data-layout-ignore><div class="mv"><video id="iv7" class="clip" src="assets/video/p-eolica.mp4" data-start="21.4" data-duration="1.09" data-media-start="0" data-track-index="16" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i8" data-layout-ignore><div class="mv"><video id="iv8" class="clip" src="assets/video/g-humedal.mp4" data-start="22.25" data-duration="1" data-media-start="0" data-track-index="17" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i9" data-layout-ignore><div class="mv"><video id="iv9" class="clip" src="assets/video/g-industria.mp4" data-start="23.01" data-duration="0.83" data-media-start="0" data-track-index="18" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i10" data-layout-ignore><div class="mv"><img id="iv10" src="assets/img/foto-muelle.jpg" style="object-position:68% 50%" alt=""></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in S" id="i11" data-layout-ignore><div class="mv"><video id="iv11" class="clip" src="assets/video/g-h-plantines.mp4" data-start="25.28" data-duration="3.34" data-media-start="0" data-track-index="19" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i12" data-layout-ignore><div class="mv"><video id="iv12" class="clip" src="assets/video/g-salar.mp4" data-start="28.38" data-duration="2.16" data-media-start="0" data-track-index="20" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i13" data-layout-ignore><div class="mv"><video id="iv13" class="clip" src="assets/video/p-plano.mp4" data-start="30.3" data-duration="1.28" data-media-start="0" data-track-index="21" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i14" data-layout-ignore><div class="mv"><video id="iv14" class="clip" src="assets/video/p-costa.mp4" data-start="31.34" data-duration="1.48" data-media-start="0" data-track-index="22" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in S" id="i15" data-layout-ignore><div class="mv"><img id="iv15" src="assets/img/foto-equipo.jpg" style="object-position:52% 60%" alt=""></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in S" id="i16" data-layout-ignore><div class="mv"><video id="iv16" class="clip" src="assets/video/g-h-orbe-camioneta.mp4" data-start="36.4" data-duration="3.12" data-media-start="0" data-track-index="23" muted playsinline style="object-position:42% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i17" data-layout-ignore><div class="mv"><video id="iv17" class="clip" src="assets/video/p-solar.mp4" data-start="42" data-duration="1.48" data-media-start="0" data-track-index="24" muted playsinline style="object-position:50% 50%"></video></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i18" data-layout-ignore><div class="mv"><video id="iv18" class="clip" src="assets/video/g-cerro.mp4" data-start="43.24" data-duration="2.04" data-media-start="0.6" data-track-index="25" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in S" id="i19" data-layout-ignore><div class="mv"><img id="iv19" src="assets/img/foto-camioneta-roja.jpg" style="object-position:70% 50%" alt=""></div><div class="tag P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in F" id="i20" data-layout-ignore><div class="mv"><video id="iv20" class="clip" src="assets/video/g-humedal.mp4" data-start="50.1" data-duration="1.24" data-media-start="1.6" data-track-index="26" muted playsinline style="object-position:50% 50%"></video></div><div class="big G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div class="in F" id="i21" data-layout-ignore><div class="mv"><video id="iv21" class="clip" src="assets/video/p-camioneta.mp4" data-start="51.1" data-duration="1.52" data-media-start="0.2" data-track-index="27" muted playsinline style="object-position:50% 50%"></video></div><div class="big P"><img src="assets/img/logo-prosiga.png" alt="PROSIGA"></div></div>
+    <div class="in S" id="i22" data-layout-ignore><div class="mv"><video id="iv22" class="clip" src="assets/video/g-h-lidar-1.mp4" data-start="54.28" data-duration="2.69" data-media-start="1" data-track-index="28" muted playsinline style="object-position:50% 50%"></video></div><div class="tag G"><img src="assets/img/logo-orbe.png" alt="ORBE"></div></div>
+    <div id="linea" data-layout-ignore></div>
+    <div class="su" id="s0" data-layout-ignore><span>Cada fin de año</span></div>
+    <div class="su" id="s1" data-layout-ignore><span>nos invita a reflexionar</span></div>
+    <div class="su" id="s2" data-layout-ignore><span>sobre el <b>camino recorrido,</b></span></div>
+    <div class="su" id="s3" data-layout-ignore><span>los <b>desafíos superados</b></span></div>
+    <div class="su" id="s4" data-layout-ignore><span>y, por supuesto,</span></div>
+    <div class="su" id="s5" data-layout-ignore><span>las <b>oportunidades</b></span></div>
+    <div class="su" id="s6" data-layout-ignore><span>que tenemos por delante.</span></div>
+    <div class="su" id="s7" data-layout-ignore><span>Este año <b>2026</b></span></div>
+    <div class="su" id="s8" data-layout-ignore><span>nos ha reafirmado</span></div>
+    <div class="su" id="s9" data-layout-ignore><span>que los <b>grandes proyectos</b></span></div>
+    <div class="su" id="s10" data-layout-ignore><span>se construyen</span></div>
+    <div class="su" id="s11" data-layout-ignore><span>con <b>conocimiento,</b></span></div>
+    <div class="su" id="s12" data-layout-ignore><span>con <b>experiencia,</b></span></div>
+    <div class="su" id="s13" data-layout-ignore><span><b>confianza</b></span></div>
+    <div class="su" id="s14" data-layout-ignore><span>y, por supuesto,</span></div>
+    <div class="su" id="s15" data-layout-ignore><span>con su <b>colaboración.</b></span></div>
+    <div class="su" id="s16" data-layout-ignore><span>Desde la <b>minería,</b></span></div>
+    <div class="su" id="s17" data-layout-ignore><span>la <b>energía,</b></span></div>
+    <div class="su" id="s18" data-layout-ignore><span>el <b>medio ambiente,</b></span></div>
+    <div class="su" id="s19" data-layout-ignore><span>la <b>industria</b></span></div>
+    <div class="su" id="s20" data-layout-ignore><span>y la <b>infraestructura,</b></span></div>
+    <div class="su" id="s21" data-layout-ignore><span>seguimos aportando</span></div>
+    <div class="su" id="s22" data-layout-ignore><span>al <b>desarrollo sostenible</b></span></div>
+    <div class="su" id="s23" data-layout-ignore><span>de nuestro país,</span></div>
+    <div class="su" id="s24" data-layout-ignore><span>transformando <b>desafíos</b></span></div>
+    <div class="su" id="s25" data-layout-ignore><span>en <b>oportunidades</b></span></div>
+    <div class="su" id="s26" data-layout-ignore><span>y <b>proyectos</b></span></div>
+    <div class="su" id="s27" data-layout-ignore><span>en <b>realidades.</b></span></div>
+    <div class="su" id="s28" data-layout-ignore><span>Agradecemos</span></div>
+    <div class="su" id="s29" data-layout-ignore><span>a nuestros <b>clientes</b></span></div>
+    <div class="su" id="s30" data-layout-ignore><span>por <b>confiar</b></span></div>
+    <div class="su" id="s31" data-layout-ignore><span>en nuestros equipos</span></div>
+    <div class="su" id="s32" data-layout-ignore><span>y permitirnos ser parte,</span></div>
+    <div class="su" id="s33" data-layout-ignore><span>por supuesto,</span></div>
+    <div class="su" id="s34" data-layout-ignore><span>de sus <b>desafíos.</b></span></div>
+    <div class="su" id="s35" data-layout-ignore><span>Recibimos este año <b>2027</b></span></div>
+    <div class="su" id="s36" data-layout-ignore><span>con <b>optimismo,</b></span></div>
+    <div class="su" id="s37" data-layout-ignore><span><b>energías renovadas</b></span></div>
+    <div class="su" id="s38" data-layout-ignore><span>y la convicción</span></div>
+    <div class="su" id="s39" data-layout-ignore><span>de seguir construyendo</span></div>
+    <div class="su" id="s40" data-layout-ignore><span><b>juntos</b> un futuro mejor.</span></div>
+    <div class="su" id="s41" data-layout-ignore><span>A nombre del <b>Grupo O2</b></span></div>
+    <div class="su" id="s42" data-layout-ignore><span>y las empresas</span></div>
+    <div class="su" id="s43" data-layout-ignore><span>que representamos,</span></div>
+    <div class="su" id="s44" data-layout-ignore><span><b>ORBE Ambiental</b></span></div>
+    <div class="su" id="s45" data-layout-ignore><span>y <b>PROSIGA Ingeniería,</b></span></div>
+    <div class="su" id="s46" data-layout-ignore><span>les deseamos</span></div>
+    <div class="su" id="s47" data-layout-ignore><span>un año lleno de <b>éxitos,</b></span></div>
+    <div class="su" id="s48" data-layout-ignore><span><b>prosperidad</b></span></div>
+    <div class="su" id="s49" data-layout-ignore><span>y <b>grandes oportunidades.</b></span></div>
+    <div class="su" id="s50" data-layout-ignore><span>Para todos ustedes,</span></div>
+    <div class="su" id="s51" data-layout-ignore><span>¡<b>feliz año 2027</b>!</span></div>
+    <div class="mi" id="ip" data-layout-ignore><video id="ipv" class="clip" src="assets/video/m-ip.mp4" data-start="0" data-duration="4.1" data-media-start="0" data-track-index="29" muted playsinline style="object-position:50% 50%"></video><div class="ti P"></div><img class="lg" src="assets/img/logo-prosiga.png" alt="PROSIGA"></div>
+    <div class="mi ab" id="ig" data-layout-ignore><video id="igv" class="clip" src="assets/video/m-ig.mp4" data-start="0" data-duration="4.1" data-media-start="0" data-track-index="30" muted playsinline style="object-position:50% 50%"></video><div class="ti G"></div><img class="lg" src="assets/img/logo-orbe.png" alt="ORBE"></div>
+    <div class="mi" id="op" data-layout-ignore><video id="opv" class="clip" src="assets/video/m-op.mp4" data-start="59" data-duration="8.5" data-media-start="0" data-track-index="31" muted playsinline style="object-position:50% 50%"></video><div class="ti P"></div><img class="lg" src="assets/img/logo-prosiga.png" alt="PROSIGA"></div>
+    <div class="mi ab" id="og" data-layout-ignore><video id="ogv" class="clip" src="assets/video/m-og.mp4" data-start="59" data-duration="8.5" data-media-start="0" data-track-index="32" muted playsinline style="object-position:50% 50%"></video><div class="ti G"></div><img class="lg" src="assets/img/logo-orbe.png" alt="ORBE"></div>
+    <div id="union" data-layout-ignore></div>
+    <div id="sal">¡Feliz año nuevo!</div>
+    <div id="anio" data-layout-ignore><div class="num"><u><i>2</i></u><u><i>0</i></u><u><i>2</i></u><u id="dig"><i>6</i><i>7</i></u></div></div>
+    <div id="fin"><img src="assets/img/logo-o2.png" alt="Grupo O2"><b>Sigamos construyendo<br>juntos el futuro</b></div>
+    <div class="web" id="w1">www.prosiga.cl</div><div class="web" id="w2">www.orbeambiental.cl</div>
+  </div>
+  <script>
+    (() => {
+      const I = 3.5, O = 59.5, TOTAL = 67.5, IN = [[2.3,3.3,"F",0],[3.3,4.4,"F",0],[4.4,7.1,"S",0],[9.9,11.62,"F",0],[11.62,13.1,"F",0],[13.1,13.95,"F",0],[16.6,18.02,"F",0],[18.02,18.87,"F",0],[18.87,19.63,"F",0],[19.63,20.22,"F",0],[20.22,21.9,"F",0],[21.9,25,"S",0],[25,26.92,"F",0],[26.92,27.96,"F",0],[27.96,29.2,"F",0],[31.65,33.02,"S",0],[33.02,35.9,"S",0],[38.62,39.86,"F",0],[39.86,41.66,"F",0],[41.66,43.7,"S",0],[46.72,47.72,"F",1],[47.72,49,"F",1],[50.9,53.35,"S",0]], ZO = [[-1,2.6,1,1.05],[7,10.2,1.3,1.36],[13.8,17,1.12,1.18],[29,31.7,1,1.05],[35.7,39,1.3,1.36],[43.5,47,1.06,1.12],[48.8,51,1.26,1.3],[53.2,57,1.1,1.2]], SB = [[0.05,1],[1,2.2],[2.2,3.3],[3.3,4.35],[4.35,4.9],[4.9,5.52],[5.52,6.95],[7.35,9.05],[9.05,10.06],[10.06,11.12],[11.12,11.66],[11.66,13.08],[13.08,13.95],[13.95,14.42],[14.42,14.96],[14.96,16.3],[16.7,18.02],[18.02,18.87],[18.87,19.63],[19.63,20.22],[20.22,21.9],[21.95,23.38],[23.38,24.42],[24.42,25.02],[25.02,26.18],[26.18,26.94],[26.94,27.98],[27.98,29.1],[29.38,30.6],[30.6,31.66],[31.66,32.16],[32.16,33.02],[33.02,34.1],[34.1,34.58],[34.58,35.85],[36,37.6],[37.6,38.62],[38.62,39.86],[39.86,40.86],[40.86,41.66],[41.66,43.5],[43.85,45.08],[45.08,45.54],[45.54,46.72],[46.72,47.72],[47.72,49],[49,49.62],[49.62,50.88],[50.88,51.92],[51.92,53.25],[53.5,54.62],[54.62,56.05]];
+      const $ = (s) => document.querySelector(s), cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k, io = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, out = (x) => 1 - Math.pow(1 - cl(x), 4), eio = (x) => { x = cl(x); return x < 0.5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+      const ins = IN.map((q, i) => { const e = $("#i" + i); return [e, e.querySelector(".mv"), e.querySelector(".tag,.big")]; }), sb = SB.map((q, i) => $("#s" + i)), D = 0.26;
+      // tramos continuos en pantalla dividida
+      const SP = []; IN.forEach(([a, b, m]) => { if (m !== "S") return; const l = SP[SP.length - 1]; if (l && Math.abs(l[1] - a) < 0.01) l[1] = b; else SP.push([a, b]); });
+      const cont = (t, k) => IN.some((q) => Math.abs(q[k === "a" ? 1 : 0] - t) < 0.01);
+      function renderAt(t) {
+        t = Math.max(0, Math.min(TOTAL, t)); const u = t - I;
+        let sp = 0; for (const [a, b] of SP) sp = Math.max(sp, eio((u - a + D / 2) / D) * (1 - eio((u - b + D / 2) / D)));
+        // Pablo: pantalla completa con acercamientos, o mitad de abajo
+        let z = 1; for (const [a, b, z0, z1] of ZO) if (u >= a && u < b) z = mix(z0, z1, (u - a) / (b - a)); z = mix(z, 1.0, sp);
+        const P = $("#pab"); P.style.clipPath = "inset(" + (960 * sp).toFixed(1) + "px 0 0 0)"; const tr = "translateY(" + (400 * sp).toFixed(1) + "px) scale(" + z.toFixed(5) + ")"; $("#pabv").style.transform = tr; const pf = $("#pabf"); pf.style.transform = tr; pf.style.visibility = u < 0.02 ? "visible" : "hidden";
+        const fullIn = IN.some(([a, b, m]) => m === "F" && u >= a && u < b);
+        $("#cab").style.opacity = fullIn ? 0 : io((u - 0.15) / 0.3) * (1 - sp) * (1 - io((u - 55.6) / 0.25)); $("#cab").style.transform = "translateY(" + (-20 * sp).toFixed(1) + "px)";
+        const ro = $("#rot"), rk = out((u - 0.25) / 0.5) * (1 - io((u - 2.0) / 0.25)); ro.style.opacity = u > 0.2 && u < 2.28 ? 1 : 0; ro.style.transform = "translateX(" + (-110 * (1 - rk)).toFixed(2) + "%)";
+        IN.forEach(([a, b, m, big], i) => { const [e, v, g] = ins[i], on = u >= a - (m === "S" && !cont(a, "a") ? D / 2 : 0) && u < b + (m === "S" && !cont(b, "b") ? D / 2 : 0.0); e.style.visibility = on ? "visible" : "hidden"; e.style.opacity = on ? 1 : 0; if (!on) return; const k = (u - a) / (b - a);
+          if (m === "S") { const s0 = SP.find((q) => a >= q[0] - 0.01 && b <= q[1] + 0.01), y = eio((u - s0[0] + D / 2) / D) * (1 - eio((u - s0[1] + D / 2) / D)); e.style.transform = "translateY(" + (-960 * (1 - y)).toFixed(1) + "px)"; }
+          const q = out((u - a) / 0.32); v.style.transform = "scale(" + (mix(1.02, 1.08, k) + 0.12 * (1 - q)).toFixed(5) + ")"; g.style.opacity = io((u - a) / 0.16); g.style.transform = big ? "scale(" + mix(0.9, 1, q).toFixed(4) + ")" : "translateX(" + (-70 * (1 - q)).toFixed(1) + "px)"; });
+        const li = $("#linea"); li.style.opacity = sp > 0.02 ? 1 : 0; li.style.transform = "translateY(" + (-960 * (1 - sp)).toFixed(1) + "px)";
+        SB.forEach(([a, b], i) => { const e = sb[i], on = u >= a - 0.02 && u < b - 0.02; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; const q = out((u - a + 0.02) / 0.22); e.style.opacity = io((u - a + 0.05) / 0.12); const big = IN.some((n) => n[3] && u >= n[0] && u < n[1]); e.style.transform = "translateY(" + (mix(0, -500, sp) + (big ? -60 : 0) + 16 * (1 - q)).toFixed(1) + "px) scale(" + mix(0.94, 1, q).toFixed(4) + ")"; });
+        // intro y cierre: dos mitades (PROSIGA arriba, ORBE abajo) que se abren y se vuelven a juntar
+        const ab = eio((t - I + 0.45) / 0.7), ce = eio((t - O + 0.35) / 0.6), en = t < I + 1, y = en ? ab : 1 - ce, vis = en ? ab < 1 : ce > 0;
+        for (const [k, s] of [["p", -1], ["g", 1]]) { const a = $("#i" + k), b = $("#o" + k); a.style.visibility = en && vis ? "visible" : "hidden"; b.style.visibility = !en && vis ? "visible" : "hidden"; (en ? a : b).style.transform = "translateY(" + (s * 1080 * y).toFixed(1) + "px)"; const L = (en ? a : b).querySelector(".lg"), w = (en ? t + 0.6 : t - O) / 1, h = en ? 1 : io((w - 0.05) / 0.3); L.style.opacity = h; L.style.transform = "scale(" + (0.94 + 0.012 * Math.min(w, 9)).toFixed(4) + ")"; const V = $("#" + (en ? "i" : "o") + k + "v"); V.style.transform = "scale(" + (1.12 - 0.012 * Math.min(w, 8)).toFixed(4) + ")"; }
+        const un = $("#union"); un.style.opacity = vis ? 1 - y : 0; un.style.transform = "rotate(-9.98deg) scaleX(" + (en ? 1 : out((t - O + 0.05) / 0.5)).toFixed(4) + ")";
+        // año: 2026 pasa a 2027 en el golpe de la canción (1,69 s)
+        const A = $("#anio"), g = eio((t - 1.45) / 0.42), a1 = en ? 1 - io((t - I + 0.5) / 0.25) : io((t - O - 0.05) / 0.25) * (1 - io((t - O - 2.65) / 0.3)); A.style.opacity = a1; $("#dig").querySelectorAll("i").forEach((e) => (e.style.transform = "translateY(" + (-320 * (en ? g : 1)).toFixed(1) + "px)")); const pu = en ? Math.max(0, 1 - Math.abs(t - 1.72) / 0.22) : 1 - out((t - O) / 0.5); A.style.transform = "scale(" + (1 + 0.09 * io(pu) * (en ? 1 : 2)).toFixed(4) + ")";
+        const S = $("#sal"); S.style.opacity = en ? 0 : io((t - O - 0.35) / 0.3) * (1 - io((t - O - 2.65) / 0.3)); S.style.transform = "translateY(" + (20 * (1 - out((t - O - 0.35) / 0.5))).toFixed(1) + "px)";
+        const F = $("#fin"), f = out((t - O - 2.95) / 0.6); F.style.opacity = io((t - O - 2.95) / 0.35); F.style.transform = "translateY(" + (26 * (1 - f)).toFixed(1) + "px)"; [1, 2].forEach((n) => ($("#w" + n).style.opacity = io((t - O - 3.5 - n * 0.12) / 0.35)));
+      }
+      let lastT = 0; const tl = gsap.timeline({ paused: true, onUpdate: () => { lastT = tl.time(); renderAt(lastT); } });
+      tl.set({}, {}, TOTAL); window.__timelines["world"] = tl;
+      window.addEventListener("hf-seek", (e) => { lastT = e.detail.time; renderAt(lastT); });
+      Promise.all([500, 700, 800].map((w) => document.fonts.load(w + " 60px Mont").catch(() => null))).then(() => renderAt(lastT));
+      renderAt(0);
+
+    })();
+  </script>
+</template>

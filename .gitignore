@@ -33,3 +33,6 @@ work-*/
 
 # Mascota de PROSIGA recortada: se regenera con scripts/recortar-elefante.py
 /prosiga-institucional*/assets/video/*.webm
+
+# Fotograma del video de Pablo (se regenera del original)
+/saludo-o2-2027/assets/img/pablo-0.jpg

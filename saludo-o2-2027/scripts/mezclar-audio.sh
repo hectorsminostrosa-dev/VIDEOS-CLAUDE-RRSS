@@ -1,0 +1,4 @@
+#!/bin/bash
+# Voz desde 3,5 s. Canción (110 pulsos por minuto): su golpe cae en 1,69 s; en 40 s, bajo la voz, salta en compás a su frase final, que parte en 59,5 s.
+M="$1"; D="$(dirname "$0")/../assets"
+ffmpeg -nostdin -v error -y -i "$M" -i "$D/voz.wav" -filter_complex "[0:a]asplit[a][b];[a]atrim=2.74:43.24,asetpts=PTS-STARTPTS[a1];[b]atrim=101.65:129.2,asetpts=PTS-STARTPTS[b1];[a1][b1]acrossfade=d=0.5:c1=tri:c2=tri,aresample=48000,volume='if(lt(t,2.95),pow(10,-8/20),if(lt(t,3.65),pow(10,(-8-18*(t-2.95)/0.7)/20),if(lt(t,59.0),pow(10,-26/20),if(lt(t,59.5),pow(10,(-26+18*(t-59)/0.5)/20),pow(10,-8/20)))))':eval=frame,afade=in:d=0.3,afade=out:st=65.7:d=1.8,atrim=0:67.5[m];[1:a]atrim=0:56.3,afade=out:st=56.0:d=0.3,adelay=3500:all=1,aresample=48000[v];[m][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.84:level=false,atrim=0:67.5[o]" -map "[o]" -ac 2 -ar 48000 "$D/mezcla.wav"
