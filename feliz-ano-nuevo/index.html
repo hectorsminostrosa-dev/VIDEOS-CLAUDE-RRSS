@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.ttf") format("truetype"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f1e3c6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat"; }
+      #lienzo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .src { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <img class="src" id="i-sidney" src="assets/img/sidney.png" alt="" />
+      <canvas id="lienzo" width="1080" height="1920"></canvas>
+      <audio id="sfx-1" class="clip" src="assets/sfx/pop.wav" data-start="0.95" data-duration="0.55" data-track-index="5" data-volume="0.32" data-fade-out="0.15"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.33" data-duration="1.15" data-track-index="6" data-volume="0.4" data-media-start="1.25" data-fade-out="0.2"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/data.wav" data-start="3.5" data-duration="1.25" data-track-index="5" data-volume="0.3" data-media-start="0.05" data-fade-out="0.2"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/click.wav" data-start="5.06" data-duration="0.34" data-track-index="5" data-volume="0.3" data-media-start="0.11"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/shutter.wav" data-start="5.9" data-duration="0.6" data-track-index="5" data-volume="0.35" data-media-start="0.1"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/click.wav" data-start="6.9" data-duration="0.34" data-track-index="5" data-volume="0.3" data-media-start="0.11"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.07" data-duration="1.15" data-track-index="6" data-volume="0.4" data-media-start="1.25" data-fade-out="0.2"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/pop.wav" data-start="11.55" data-duration="0.55" data-track-index="5" data-volume="0.32" data-fade-out="0.15"></audio>
+    </div>
+    <script>
+      // Saludo de Año Nuevo en estilo Afiche Rojo. Todo depende solo del tiempo t.
+      // Movimientos recreados de _referencias/nakkash: tape-stop, before-after y snap-zoom.
+      (() => {
+        const W = 1080, H = 1920, TOTAL = 15;
+        const CREMA = '#f1e3c6', ROJO = '#ff3a12', NEGRO = '#15110e', PAPEL = '#f7ecd4';
+        const OX = -60; // la foto (1280 x 1920) se corre para centrar la Ópera
+        const cv = document.getElementById('lienzo'), out = cv.getContext('2d');
+        const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+        const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+        const mix = (a, b, k) => a + (b - a) * k;
+        const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+        const outE = (a, b, x) => 1 - Math.pow(1 - clamp((x - a) / (b - a)), 4);
+        const inOut = (k) => (k < 0.5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2);
+        const E = { sine: (k) => (1 - Math.cos(Math.PI * k)) / 2, in26: (k) => k ** 2.6, out3: (k) => 1 - (1 - k) ** 3, io3: (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2), lin: (k) => k };
+        // Claves [instante, valor, curva hacia la siguiente]
+        const keys = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1]; return mix(a[1], K[i][1], E[a[2] || 'sine']((t - a[0]) / (K[i][0] - a[0]))); } return K[K.length - 1][1]; };
+        const rng = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        const rnd = rng(2027);
+
+        // ---------- recorte de la Ópera (coordenadas de la foto original, 640 x 960) ----------
+        const OPERA = [[0,688],[36,678],[70,674],[56,700],[76,716],[72,660],[60,622],[108,616],[150,624],[181,640],[202,640],[225,603],[262,565],[306,538],[357,523],[355,553],[380,543],[408,534],[384,585],[418,578],[420,597],[466,589],[450,618],[476,614],[499,617],[498,627],[545,627],[522,668],[515,684],[552,704],[554,742],[640,752],[640,962],[0,962]];
+        const INK = [24, 19, 15], PAP = [240, 226, 199];
+        function print(img, color) { // blanco y negro cálido, o color, con trama fina
+          const w = 1280, h = 1920, dot = 7, c = mk(w, h), x = c.getContext('2d', { willReadFrequently: true });
+          x.drawImage(img, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data;
+          for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+            const k = (j * w + i) * 4, u = ((i + j) * Math.PI) / dot, q = ((i - j) * Math.PI) / dot, n = Math.sin(u) * Math.sin(q), g = rnd() - 0.5;
+            if (color) { for (let m = 0; m < 3; m++) p[k + m] = p[k + m] * 1.06 + n * 15 + g * 14; continue; }
+            const L = 0.3 * p[k] + 0.59 * p[k + 1] + 0.11 * p[k + 2];
+            const v = clamp(Math.pow(clamp((L - 12) / 200), 0.8) + 0.1 * n + g * 0.1);
+            for (let m = 0; m < 3; m++) p[k + m] = INK[m] + (PAP[m] - INK[m]) * v;
+          }
+          x.putImageData(d, 0, 0); return c;
+        }
+        const trace = (x) => { x.beginPath(); OPERA.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](a * 2, b * 2)); x.closePath(); };
+        function cut(pr, border) {
+          const c = mk(pr.width, pr.height), x = c.getContext('2d');
+          if (border) { x.lineJoin = 'round'; x.lineWidth = border * 2; x.strokeStyle = PAPEL; trace(x); x.stroke(); }
+          x.save(); trace(x); x.clip(); x.drawImage(pr, 0, 0); x.restore(); return c;
+        }
+        let ART = null, PAPER = null;
+        function build() {
+          const im = document.getElementById('i-sidney'), bn = print(im, false), color = print(im, true);
+          ART = { bn, color, operaBN: cut(bn, 9), operaC: cut(color, 7) };
+          PAPER = mk(W, H); const x = PAPER.getContext('2d'), d = x.createImageData(W, H);
+          for (let k = 0; k < d.data.length; k += 4) { const v = rnd() > 0.5 ? 255 : 0; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = rnd() * 17; }
+          x.putImageData(d, 0, 0);
+        }
+
+        // ---------- piezas ----------
+        const disc = (x, cx, cy, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(cx, cy, Math.max(0, r), 0, 7); x.fill(); };
+        const line = (x, a, b, c, d, col, w = 2) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+        const cross = (x, cx, cy, s, col, rot = 0) => { x.save(); x.translate(cx, cy); x.rotate(rot); line(x, -s, 0, s, 0, col, 3); line(x, 0, -s, 0, s, col, 3); x.restore(); };
+        function text(x, t, words, y, size, weight, col, ls = -0.035) {
+          x.font = `${weight} ${size}px Montserrat`; x.letterSpacing = size * ls + 'px'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+          const sp = size * 0.24, ws = words.map((w) => x.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+          let px = (W - tot) / 2; const ga = x.globalAlpha;
+          words.forEach((w, i) => { const k = ss(w[1] - 0.06, w[1] + 0.14, t); x.globalAlpha = ga * k; x.fillStyle = col; x.fillText(w[0], px, y + (1 - k) * 14); px += ws[i] + sp; });
+          x.globalAlpha = ga; x.letterSpacing = '0px';
+        }
+        const giant = (x, s, y, size, col) => { x.font = `900 ${size}px Montserrat`; x.letterSpacing = -size * 0.05 + 'px'; x.textAlign = 'center'; x.fillStyle = col; x.fillText(s, W / 2 - size * 0.025, y); x.letterSpacing = '0px'; };
+        const marks = (x, col, acc, t, n) => {
+          x.font = '600 30px Montserrat'; x.textAlign = 'left'; x.fillStyle = col; x.fillText('Año Nuevo', 84, 226);
+          disc(x, 906, 216, 9, col); disc(x, 934, 216, 9, col); x.strokeStyle = col; x.lineWidth = 2.5; x.strokeRect(956, 201, 42, 30);
+          x.font = '700 20px Montserrat'; x.textAlign = 'center'; x.fillText(String(n), 977, 223);
+          if (acc) { disc(x, 118, 760, 17, acc); cross(x, 962, 730, 17, col, Math.PI / 4 + t * 0.25); }
+        };
+        // Fuego artificial de imprenta: rayos que salen del centro y se apagan desde adentro
+        function burst(x, t, t0, cx, cy, R, col, seed, n = 30, w = 6) {
+          const u = (t - t0) / 1.5; if (u <= 0 || u >= 1) return;
+          const r = rng(seed), a = 1 - (1 - u) ** 4, b = ss(0.25, 1, u); x.save(); x.lineCap = 'round'; x.globalAlpha *= 1 - ss(0.72, 1, u);
+          for (let i = 0; i < n; i++) { const g = ((i + r() * 0.5) / n) * Math.PI * 2, l = R * (0.68 + 0.32 * r()), p = l * a, q = l * b * 0.92, fall = u * u * 40; line(x, cx + Math.cos(g) * q, cy + Math.sin(g) * q + fall * b, cx + Math.cos(g) * p, cy + Math.sin(g) * p + fall, col, w); }
+          x.restore();
+        }
+
+        // ---------- escenas ----------
+        // tape-stop: toma impulso hacia atrás, corre, se pasa un poco y se asienta en el 0
+        const TAPE = [[3.0, 0], [3.22, -0.1, 'sine'], [4.95, 5.07], [5.18, 4.985], [5.36, 5]];
+        // before-after: la manilla retrocede, cruza de golpe, se asienta, y luego termina el recorrido
+        const SLIDE = [[6.5, 920], [6.64, 962, 'io3'], [6.96, 196], [7.16, 262], [7.62, 262, 'io3'], [8.35, -110]];
+        // snap-zoom: la foto se aleja, retrocede apenas y salta hasta llenar la pantalla
+        const ZOOM = [[8.95, 1, 'io3'], [9.6, 0.54, 'lin'], [10.2, 0.555], [10.33, 0.53, 'in26'], [10.47, 1.05, 'out3'], [10.54, 1.075], [10.8, 1.02, 'lin'], [15, 1.06]];
+        const S = [
+          { a: 0, bg: CREMA, draw(x, t) {
+            marks(x, NEGRO, NEGRO, t, 1);
+            burst(x, t, -0.45, 170, 1010, 250, NEGRO, 11, 26); burst(x, t, 0.55, 905, 960, 270, NEGRO, 23, 28); burst(x, t, 1.35, 190, 940, 250, ROJO, 37, 26);
+            disc(x, 540, 1120, 375 * (0.9 + 0.1 * outE(-0.3, 0.6, t)), ROJO);
+            burst(x, t, -0.25, 540, 990, 290, CREMA, 5, 34); burst(x, t, 1.0, 500, 960, 300, CREMA, 8, 34);
+            const z = 1.02 + t * 0.014; x.save(); x.translate(540, 1920); x.scale(z, z); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 34; x.shadowOffsetY = -6; x.drawImage(ART.operaBN, OX - 540, -1900); x.restore();
+            text(x, t, [['¡Hola!', -1]], 470, 270, 800, NEGRO); text(x, t, [['¿Cómo', 0.95], ['están?', 1.2]], 620, 116, 500, NEGRO);
+          } },
+          { a: 2.7, bg: ROJO, draw(x, t) {
+            const p = keys(TAPE, t), hit = outE(5.0, 5.6, t);
+            marks(x, CREMA, NEGRO, t, 2);
+            disc(x, 540, 1000, 430 * (0.86 + 0.14 * outE(2.7, 3.4, t)), NEGRO);
+            if (hit > 0) { x.save(); x.globalAlpha = 1 - ss(0.5, 1, hit) * 0.4; x.strokeStyle = CREMA; x.lineWidth = 5; x.beginPath(); x.arc(540, 1000, 430 + 50 * hit, 0, 7); x.stroke(); x.restore(); }
+            x.save(); x.beginPath(); x.rect(0, 250, W, H); x.clip();
+            ['5', '4', '3', '2', '1', '0'].forEach((s, i) => { const d = i - p; if (Math.abs(d) > 1.6) return; x.globalAlpha = mix(1, 0.3, clamp(Math.abs(d) * 1.4)) * (i < 5 ? 1 - ss(0, 0.8, hit) : 1); giant(x, s, 1000 + 245 + d * 860, 680, CREMA); });
+            x.restore();
+          } },
+          { a: 5.9, bg: CREMA, draw(x, t) {
+            const z = keys(ZOOM, t), k = clamp((1 - z) / 0.46), cx = 540, cy = 960;
+            if (z < 1) { marks(x, NEGRO, ROJO, t, 3); disc(x, 540, 980, 500 * ss(0.2, 1, k), ROJO); }
+            x.save(); x.translate(cx, cy); x.rotate(-0.05 * k); x.scale(z, z); x.translate(-cx, -cy);
+            if (k > 0) { x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 40; x.shadowOffsetY = 20; x.fillStyle = PAPEL; x.fillRect(-44, -44, W + 88, H + 88); x.restore(); }
+            x.beginPath(); x.rect(0, 0, W, H); x.clip();
+            const hx = keys(SLIDE, t), yr = 1 - ss(8.6, 8.85, t);
+            const side = (im, s, col) => { x.drawImage(im, OX, 0); if (yr > 0) { x.save(); x.globalAlpha = yr; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; giant(x, s, 590, 390, col); x.restore(); } };
+            side(ART.color, '2027', CREMA);
+            if (hx > 0) { x.save(); x.beginPath(); x.rect(0, 0, hx, H); x.clip(); side(ART.bn, '2026', PAPEL); x.restore(); }
+            if (hx > -100) { // manilla
+              x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 30; x.fillStyle = PAPEL; x.fillRect(hx - 6, 0, 12, H); disc(x, hx, 1230, 70, PAPEL); x.shadowColor = 'transparent';
+              x.strokeStyle = ROJO; x.lineWidth = 10; x.lineCap = 'round'; x.lineJoin = 'round'; [-1, 1].forEach((m) => { x.beginPath(); x.moveTo(hx + m * 20, 1208); x.lineTo(hx + m * 42, 1230); x.lineTo(hx + m * 20, 1252); x.stroke(); }); x.restore();
+            }
+            if (t > 10.7) { // cierre: el círculo nace del fuego artificial, detrás de la Ópera
+              const g = outE(10.75, 11.35, t);
+              [[10.85, 120, 420, 230, 3], [11.5, 965, 330, 220, 9], [12.2, 110, 880, 240, 14], [12.9, 970, 900, 240, 19], [13.5, 130, 340, 230, 27], [14.1, 950, 420, 240, 33]].forEach(([a, bx, by, R, s], i) => burst(x, t, a, bx, by, R, i % 2 ? ROJO : CREMA, s, 30, 7));
+              disc(x, 540, 690, 425 * g, ROJO);
+              x.drawImage(ART.operaC, OX, 0);
+              text(x, t, [['¡Feliz', 11.05]], 545, 150, 500, CREMA); text(x, t, [['año', 11.3]], 720, 192, 800, CREMA); text(x, t, [['nuevo!', 11.55]], 890, 192, 800, CREMA);
+            }
+            x.restore();
+            const f = 1 - clamp((t - 5.95) / 0.22); if (t >= 5.95 && f > 0) { x.fillStyle = `rgba(255,255,255,${0.7 * f})`; x.fillRect(0, 0, W, H); } // destello de la foto
+          } },
+        ];
+        const DIR = [null, [0, -1], [-1, 0]], TR = 0.34;
+        const paint = (x, s, t, dx, dy) => { x.save(); x.translate(dx, dy); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.fillStyle = s.bg; x.fillRect(0, 0, W, H); s.draw(x, t); x.restore(); };
+        function frame(x, t) {
+          let i = S.length - 1; while (i > 0 && t < S[i].a - TR / 2) i--;
+          const k = i ? clamp((t - (S[i].a - TR / 2)) / TR) : 1;
+          if (k >= 1) return paint(x, S[i], t, 0, 0);
+          const e = inOut(k), [dx, dy] = DIR[i];
+          paint(x, S[i - 1], t, dx * e * W, dy * e * H); paint(x, S[i], t, -dx * (1 - e) * W, -dy * (1 - e) * H);
+        }
+        // Desenfoque de movimiento: [desde, hasta, muestras, obturador]
+        const BLUR = [...S.slice(1).map((s) => [s.a - TR / 2 - 0.02, s.a + TR / 2 + 0.02, 24, 1 / 40]), [3.3, 5.1, 12, 1 / 90], [6.64, 6.98, 14, 1 / 90], [7.7, 8.35, 6, 1 / 120], [9.0, 9.6, 6, 1 / 120], [10.33, 10.5, 16, 1 / 90]];
+        const tmp = mk(W, H), tx = tmp.getContext('2d');
+        function renderAt(t) {
+          if (!ART) return;
+          const b = BLUR.find((q) => t >= q[0] && t <= q[1]), n = b ? b[2] : 1, sh = b ? b[3] : 0;
+          out.globalAlpha = 1;
+          for (let q = 0; q < n; q++) { frame(tx, clamp(t + (n > 1 ? (q / (n - 1) - 0.5) * sh : 0), 0, TOTAL)); out.globalAlpha = 1 / (q + 1); out.drawImage(tmp, 0, 0); }
+          out.globalAlpha = 1; out.drawImage(PAPER, 0, 0);
+        }
+        const st = { t: 0 }, tl = gsap.timeline({ paused: true, onUpdate: () => renderAt(tl.time()) });
+        tl.to(st, { t: TOTAL, duration: TOTAL, ease: 'none' }, 0);
+        window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+        Promise.all([document.getElementById('i-sidney').decode(), ...[500, 600, 700, 800, 900].map((w) => document.fonts.load(w + ' 100px Montserrat'))]).then(() => { build(); renderAt(tl.time()); });
+      })();
+    </script>
+  </body>
+</html>
