@@ -1,0 +1,273 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ping Sur" Width="1000" Height="720" MinWidth="920" MinHeight="600"
+        Background="#11161D" Foreground="#E9EEF3" FontFamily="Segoe UI" FontSize="14"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#E9EEF3"/>
+      <Setter Property="Background" Value="#26303C"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#E9EEF3"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#7CC4F0"/>
+      <Setter Property="Foreground" Value="#0C1218"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#E9EEF3"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#1A222C"/>
+      <Setter Property="Foreground" Value="#E9EEF3"/>
+      <Setter Property="CaretBrush" Value="#E9EEF3"/>
+      <Setter Property="BorderBrush" Value="#3A4654"/>
+      <Setter Property="Padding" Value="8,6"/>
+    </Style>
+    <Style x:Key="Cab" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#97A5B4"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="28,20,28,20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Border x:Name="AvisoFaceit" Grid.Row="2" Visibility="Collapsed" Background="#F2B84B" CornerRadius="8" Padding="16,12" Margin="0,16,0,0">
+      <TextBlock x:Name="TxtFaceit" Foreground="#1A1204" TextWrapping="Wrap" FontWeight="SemiBold"/>
+    </Border>
+
+    <DockPanel Margin="0,0,0,16">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="BtnVerRuta" Content="Ruta rápida"/>
+        <Button x:Name="BtnVerServidores" Content="Servidores CS2"/>
+        <Button x:Name="BtnVerDns" Content="DNS"/>
+        <Button x:Name="BtnVerTunel" Content="¿Me sirve un túnel?" Margin="0"/>
+      </StackPanel>
+      <TextBlock Text="Ping Sur" FontSize="28" FontWeight="SemiBold"/>
+    </DockPanel>
+
+    <Grid x:Name="PanelRuta" Grid.Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Background="#1A222C" CornerRadius="8" Padding="16,14" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock x:Name="TxtWarpEstado" FontSize="20" FontWeight="SemiBold" Text="Revisando Cloudflare WARP..."/>
+          <TextBlock x:Name="TxtRuta" TextWrapping="Wrap" LineHeight="21" Margin="0,6,0,0"/>
+        </StackPanel>
+      </Border>
+      <Grid x:Name="CabRuta" Grid.Row="1" Margin="0,0,18,6" Visibility="Collapsed">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="260"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Cab}" Text="Servidor de CS2"/>
+        <TextBlock Grid.Column="1" Style="{StaticResource Cab}" Text="Ruta normal"/>
+        <TextBlock Grid.Column="2" Style="{StaticResource Cab}" Text="Con WARP"/>
+        <TextBlock Grid.Column="3" Style="{StaticResource Cab}" Text="Cambio"/>
+      </Grid>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="ListaRuta" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="#232D38" BorderThickness="0,1,0,0" Padding="0,10">
+                <Grid Margin="0,0,18,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Nombre}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Directo, Mode=OneWay}"/>
+                  <TextBlock Grid.Column="2" Text="{Binding ConWarp, Mode=OneWay}" FontWeight="SemiBold"/>
+                  <TextBlock Grid.Column="3" Text="{Binding Cambio, Mode=OneWay}"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <CheckBox x:Name="ChkAuto" Grid.Row="3" Margin="0,12,0,14" Content="Encender WARP al abrir CS2 y apagarlo al cerrarlo (con Ping Sur abierto)"/>
+      <WrapPanel Grid.Row="4">
+        <Button x:Name="BtnInstalarWarp" Content="Instalar Cloudflare WARP" Style="{StaticResource Principal}" Visibility="Collapsed"/>
+        <Button x:Name="BtnAbrirWarp" Content="Abrir WARP" Style="{StaticResource Principal}" Visibility="Collapsed"/>
+        <Button x:Name="BtnActivarRuta" Content="Activar ruta rápida" Style="{StaticResource Principal}" Visibility="Collapsed"/>
+        <Button x:Name="BtnApagarRuta" Content="Apagar WARP" Visibility="Collapsed"/>
+        <Button x:Name="BtnVerPasos" Content="Ver los pasos"/>
+      </WrapPanel>
+    </Grid>
+
+    <Grid x:Name="PanelServidores" Grid.Row="1" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Background="#1A222C" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+        <TextBlock x:Name="TxtDiagnostico" Text="Midiendo tu conexión..." TextWrapping="Wrap" LineHeight="21"/>
+      </Border>
+      <Grid Grid.Row="1" Margin="0,0,18,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="90"/>
+          <ColumnDefinition Width="90"/><ColumnDefinition Width="120"/><ColumnDefinition Width="190"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Cab}" Text="Marca dónde quieres jugar"/>
+        <TextBlock Grid.Column="1" Style="{StaticResource Cab}" Text="Ping"/>
+        <TextBlock Grid.Column="2" Style="{StaticResource Cab}" Text="Variación"/>
+        <TextBlock Grid.Column="3" Style="{StaticResource Cab}" Text="Pérdida"/>
+        <TextBlock Grid.Column="4" Style="{StaticResource Cab}" Text="Mínimo físico" ToolTip="Lo que tarda la luz en ir y volver por fibra en línea recta desde Santiago. Ningún programa puede bajar de ahí."/>
+        <TextBlock Grid.Column="5" Style="{StaticResource Cab}" Text="Últimas 60 mediciones"/>
+      </Grid>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="ListaServidores" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="#232D38" BorderThickness="0,1,0,0" Padding="0,10">
+                <Grid Margin="0,0,18,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="90"/><ColumnDefinition Width="120"/><ColumnDefinition Width="190"/>
+                  </Grid.ColumnDefinitions>
+                  <CheckBox IsChecked="{Binding Elegido, Mode=TwoWay}" Visibility="{Binding VerCasilla}" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Nombre}" Margin="6,0,0,0"/>
+                  </CheckBox>
+                  <TextBlock Text="{Binding Nombre}" Visibility="{Binding VerTexto}" Margin="26,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Ping}" Foreground="{Binding Color}" FontWeight="SemiBold" FontSize="17" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Variacion}" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="3" Text="{Binding Perdida}" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="4" Text="{Binding Minimo}" Foreground="#97A5B4" VerticalAlignment="Center"/>
+                  <Canvas Grid.Column="5" Height="26" Width="180" HorizontalAlignment="Left" ClipToBounds="True">
+                    <Polyline Points="{Binding Grafico}" Stroke="{Binding Color}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+                  </Canvas>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <DockPanel Grid.Row="3" Margin="0,12,0,14">
+        <CheckBox x:Name="ChkMundo" Content="Mostrar todo el mundo" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+        <TextBlock Text="Medir otro servidor (IP o dominio)" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <Button x:Name="BtnAgregar" Content="Agregar" DockPanel.Dock="Right" Margin="8,0,24,0"/>
+        <TextBox x:Name="TxtOtro"/>
+      </DockPanel>
+      <DockPanel Grid.Row="4">
+        <Button x:Name="BtnQuitar" Content="Quitar bloqueo" DockPanel.Dock="Right" Margin="0"/>
+        <WrapPanel>
+          <Button x:Name="BtnAplicar" Content="Jugar solo en los marcados" Style="{StaticResource Principal}"/>
+          <Button x:Name="BtnArg" Content="Marcar Argentina"/>
+          <Button x:Name="BtnBra" Content="Marcar Brasil"/>
+          <Button x:Name="BtnArgBra" Content="Marcar ambos"/>
+        </WrapPanel>
+      </DockPanel>
+    </Grid>
+
+    <Grid x:Name="PanelDns" Grid.Row="1" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Background="#1A222C" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+        <TextBlock TextWrapping="Wrap" LineHeight="21" Text="El DNS traduce nombres a direcciones. Uno rápido abre antes las páginas y los menús, pero no cambia el ping dentro de la partida."/>
+      </Border>
+      <TextBlock x:Name="TxtDnsActual" Grid.Row="1" Margin="0,0,0,10"/>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="ListaDns" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="#232D38" BorderThickness="0,1,0,0" Padding="0,10">
+                <Grid Margin="0,0,18,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/>
+                  </Grid.ColumnDefinitions>
+                  <RadioButton GroupName="dns" IsChecked="{Binding Elegido, Mode=TwoWay}" Foreground="#E9EEF3" VerticalContentAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Nombre}" Margin="6,0,0,0"/>
+                  </RadioButton>
+                  <TextBlock Grid.Column="1" Text="{Binding Direcciones}" Foreground="#97A5B4" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Nota}" Foreground="#97A5B4" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="3" Text="{Binding Tiempo}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <DockPanel Grid.Row="3" Margin="0,12,0,14">
+        <TextBlock Text="Probar otro DNS (dirección IP)" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <Button x:Name="BtnAgregarDns" Content="Agregar" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+        <TextBox x:Name="TxtDns"/>
+      </DockPanel>
+      <DockPanel Grid.Row="4">
+        <Button x:Name="BtnRestaurarDns" Content="Volver a mi DNS anterior" DockPanel.Dock="Right" Margin="0"/>
+        <WrapPanel>
+          <Button x:Name="BtnUsarDns" Content="Usar el DNS marcado" Style="{StaticResource Principal}"/>
+          <Button x:Name="BtnMedirDns" Content="Medir de nuevo"/>
+        </WrapPanel>
+      </DockPanel>
+    </Grid>
+
+    <Grid x:Name="PanelTunel" Grid.Row="1" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Border Background="#1A222C" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+        <TextBlock x:Name="TxtTunel" TextWrapping="Wrap" LineHeight="21" Text="Un túnel (como ExitLag) solo baja el ping si tu ruta actual da rodeos. Esta prueba compara tu ruta directa con el camino por centros de datos de Santiago y São Paulo. Es una estimación: no instala ni activa ningún túnel."/>
+      </Border>
+      <Grid Grid.Row="1" Margin="0,0,18,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220"/><ColumnDefinition Width="120"/><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Cab}" Text="Servidor de CS2"/>
+        <TextBlock Grid.Column="1" Style="{StaticResource Cab}" Text="Ping directo"/>
+        <TextBlock Grid.Column="2" Style="{StaticResource Cab}" Text="Con túnel (estimado)"/>
+        <TextBlock Grid.Column="3" Style="{StaticResource Cab}" Text="¿Te serviría?"/>
+      </Grid>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="ListaTunel" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="#232D38" BorderThickness="0,1,0,0" Padding="0,10">
+                <Grid Margin="0,0,18,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/><ColumnDefinition Width="120"/><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Nombre}" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Directo}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Tunel}" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="3" Text="{Binding Veredicto}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <WrapPanel Grid.Row="3" Margin="0,12,0,0">
+        <Button x:Name="BtnProbarTunel" Content="Hacer la prueba" Style="{StaticResource Principal}"/>
+        <Button x:Name="BtnCopiarTunel" Content="Copiar resultado"/>
+      </WrapPanel>
+    </Grid>
+
+    <TextBlock x:Name="TxtEstado" Grid.Row="3" Margin="0,16,0,0" Foreground="#97A5B4" TextWrapping="Wrap" Text="Cargando la lista de servidores de Valve..."/>
+  </Grid>
+</Window>

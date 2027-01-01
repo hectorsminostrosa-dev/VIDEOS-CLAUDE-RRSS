@@ -1,0 +1,520 @@
+<template>
+  <style>
+    @font-face { font-family: "PF"; src: url("assets/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; font-style: normal; }
+    @font-face { font-family: "PF"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+    @font-face { font-family: "DG"; src: url("assets/fonts/DidactGothic.ttf"); font-weight: 400; }
+    @font-face { font-family: "CAL"; src: local("Calibri Bold"), local("Calibri-Bold"), local("Calibri"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    .sl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #ffffff; overflow: hidden; opacity: 0; }
+    .a { position: absolute; opacity: 0; }
+    .ph { position: absolute; overflow: hidden; }
+    .ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ov { font-family: "DG", sans-serif; font-size: 18px; line-height: 22px; letter-spacing: 10px; color: #5c676b; text-transform: uppercase; white-space: nowrap; }
+    .h1 { font-family: "PF", serif; font-size: 68px; line-height: 1.12; color: #1f2427; white-space: nowrap; }
+    .ln { position: absolute; height: 1.5px; background: #cdd3d6; transform-origin: 0 50%; }
+    .ln.dk { background: #1f2427; }
+    .num { font-family: "DG", sans-serif; font-size: 20px; line-height: 24px; letter-spacing: 6px; color: #5c676b; }
+    .it { font-family: "PF", serif; font-size: 36px; line-height: 1.15; color: #1f2427; }
+    .ix { font-family: "DG", sans-serif; font-size: 24px; line-height: 1.3; color: #5c676b; }
+    .cv { display: flex; flex-direction: column; justify-content: center; }
+    .itl { font-family: "PF", serif; font-style: italic; color: #5c676b; }
+    .fog { position: absolute; top: 0; height: 1080px; background: #cdd3d6; }
+    .vt { position: absolute; width: 0; height: 0; }
+    .vt div { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: "DG", sans-serif; font-size: 14px; letter-spacing: 8px; transform: translate(-50%, -50%) rotate(-90deg); }
+    .lbl { position: absolute; font-family: "CAL", "Calibri", sans-serif; font-weight: 700; color: #ffffff; text-align: center; font-size: 12px; line-height: 14px; letter-spacing: 0.5px; }
+    .tb { position: absolute; left: 75px; top: 269px; width: 1770px; border-collapse: collapse; font-family: "DG", sans-serif; font-size: 28px; line-height: 1.26; color: #5c676b; }
+    .tb td { vertical-align: top; padding: 13px 22px 13px 14px; }
+    .tb tr { opacity: 0; }
+    .tb tr.hd td { font-weight: 700; color: #1f2427; text-align: center; font-family: "PF", serif; font-size: 30px; padding-bottom: 16px; border-bottom: 1.5px solid #1f2427; }
+    .tb tr.rw td { border-bottom: 1.5px solid #cdd3d6; }
+    .tb td.k { width: 679px; font-family: "PF", serif; font-size: 31px; color: #1f2427; }
+    .tb ul { margin: 0; padding-left: 26px; }
+    .tb li { margin: 0; }
+    #fog-w { position: absolute; left: -160px; top: 0; width: 2240px; height: 1080px; background: linear-gradient(90deg, rgba(205, 211, 214, 0) 0px, #cdd3d6 160px, #cdd3d6 2080px, rgba(205, 211, 214, 0) 2240px); }
+    #white { position: absolute; inset: 0; background: #ffffff; }
+    #mvw { position: absolute; left: 278px; top: 198px; width: 1314px; height: 739px; overflow: hidden; background: #1f2427; transform-origin: 50% 50%; }
+    #mvw img, #mvw video { position: absolute; left: 0; top: 0; width: 1314px; height: 739px; object-fit: cover; }
+    .ring { position: absolute; width: 29px; height: 29px; border-radius: 50%; border: 2px solid #1f2427; box-sizing: border-box; }
+    .dot { position: absolute; width: 29px; height: 29px; border-radius: 50%; box-sizing: border-box; }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="250.5" data-width="1920" data-height="1080">
+
+    <!-- 1 · Portada -->
+    <section id="s1" class="sl" data-layout-ignore>
+      <div id="s1-img" class="ph" style="left: 806px; top: 0; width: 864px; height: 1080px"><img id="s1-im" src="assets/img/mar-aves.jpg" alt="" /></div>
+      <div class="fog" style="left: 1670px; width: 250px"></div>
+      <div id="s1-vt" class="a vt" style="left: 1795px; top: 540px"><div style="color: #ffffff">CONCÓN&nbsp;&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;&nbsp;CHILE&nbsp;&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;&nbsp;2026</div></div>
+      <img id="s1-mk" class="a" src="assets/img/marca.png" alt="" style="left: 130px; top: 101px; width: 26px; height: 26px" />
+      <img id="s1-logo" class="a" src="assets/img/mallplaza-gris.png" alt="Mallplaza" style="left: 648px; top: 76px; width: 124px; height: 93px" />
+      <div id="s1-ov" class="a ov" style="left: 177px; top: 226px">Proyecto en desarrollo</div>
+      <div id="s1-tt" class="a cv" style="left: 92px; top: 288px; width: 692px; height: 475px; font-family: 'PF', serif; font-size: 100px; line-height: 0.92; letter-spacing: 20px; color: #1f2427; white-space: nowrap">PROYECTO<br />CONCÓN</div>
+      <div id="s1-ln" class="ln dk" style="left: 396px; top: 524px; width: 410px"></div>
+      <div id="s1-tg" class="a itl" style="left: 177px; top: 785px; width: 605px; font-size: 30px; line-height: 1.3">Un lugar de encuentro que nace del barrio.</div>
+    </section>
+
+    <!-- 2 · Quiénes somos -->
+    <section id="s2" class="sl" data-layout-ignore>
+      <img id="s2-logo" class="a" src="assets/img/mallplaza-gris.png" alt="Mallplaza" style="left: 1685px; top: 61px; width: 124px; height: 93px" />
+      <div id="s2-ov" class="a ov" style="left: 130px; top: 96px">Quiénes somos</div>
+      <div id="s2-tt" class="a h1" style="left: 130px; top: 132px">Una mirada a lo que hacemos</div>
+      <div id="s2-sb" class="a itl" style="left: 130px; top: 252px; font-size: 36px; line-height: 1.3">Simplificar y disfrutar más la vida de las personas.</div>
+      <div id="s2-l1" class="ln dk" style="left: 137px; top: 368px; width: 372px"></div>
+      <div id="s2-l2" class="ln dk" style="left: 566px; top: 368px; width: 372px"></div>
+      <div id="s2-l3" class="ln dk" style="left: 996px; top: 368px; width: 372px"></div>
+      <div id="s2-l4" class="ln dk" style="left: 1426px; top: 368px; width: 372px"></div>
+      <div id="s2-c1" class="a cifra" style="left: 137px; top: 386px"><div id="n1" class="cn">35</div><div class="ce">Años de historia</div><div class="cd">Desde 1990</div></div>
+      <div id="s2-c2" class="a cifra" style="left: 566px; top: 386px"><div id="n2" class="cn">45</div><div class="ce">Centros urbanos</div><div class="cd">17 Chile, 15 Perú y 13 Colombia</div></div>
+      <div id="s2-c3" class="a cifra" style="left: 996px; top: 386px"><div id="n3" class="cn">29</div><div class="ce">Ciudades</div><div class="cd">En Latinoamérica</div></div>
+      <div id="s2-c4" class="a cifra" style="left: 1426px; top: 386px"><div id="n4" class="cn">385M</div><div class="ce">Visitas al año</div><div class="cd">Cierre 2025</div></div>
+      <div id="s2-img" class="ph" style="left: 130px; top: 694px; width: 1661px; height: 259px"><img id="s2-im" src="assets/img/terraza.jpg" alt="" /></div>
+    </section>
+
+    <!-- 3 · Compromiso comunitario -->
+    <section id="s3" class="sl" data-layout-ignore>
+      <div id="s3-img" class="ph" style="left: 0; top: 553px; width: 960px; height: 527px"><img id="s3-im" src="assets/img/mall-aereo.jpg" alt="" /></div>
+      <img id="s3-logo" class="a" src="assets/img/mallplaza-gris.png" alt="Mallplaza" style="left: 1685px; top: 61px; width: 124px; height: 93px" />
+      <div id="s3-ov" class="a ov" style="left: 1022px; top: 132px">Compromiso comunitario</div>
+      <div id="s3-tt" class="a" style="left: 1022px; top: 173px; width: 763px; font-family: 'PF', serif; font-size: 60px; line-height: 0.98; color: #1f2427">Generamos lugares vivos donde las personas se encuentran</div>
+      <div id="s3-sb" class="a itl" style="left: 1022px; top: 383px; font-size: 30px; line-height: 1.3">Recuperación estratégica de lugares para las personas.</div>
+      <div id="s3-l0" class="ln" style="left: 1022px; top: 446px; width: 768px"></div>
+      <div id="s3-l1" class="ln" style="left: 1022px; top: 583px; width: 768px"></div>
+      <div id="s3-l2" class="ln" style="left: 1022px; top: 719px; width: 768px"></div>
+      <div id="s3-l3" class="ln" style="left: 1022px; top: 856px; width: 768px"></div>
+      <div id="s3-i1" class="a" style="left: 1022px; top: 460px"><div class="num" style="position: absolute; left: 0; top: 10px">01</div><div class="it" style="position: absolute; left: 94px; top: 6px; width: 662px; font-size: 36px">Nuevos usos urbanos</div><div class="ix" style="position: absolute; left: 94px; top: 58px; width: 662px">Desarrollo estratégico de espacios para las personas.</div></div>
+      <div id="s3-i2" class="a" style="left: 1022px; top: 597px"><div class="num" style="position: absolute; left: 0; top: 10px">02</div><div class="it" style="position: absolute; left: 94px; top: 6px; width: 662px">Entornos funcionales</div><div class="ix" style="position: absolute; left: 94px; top: 58px; width: 662px">Espacios públicos seguros diseñados para la comunidad.</div></div>
+      <div id="s3-i3" class="a" style="left: 1022px; top: 734px"><div class="num" style="position: absolute; left: 0; top: 10px">03</div><div class="it" style="position: absolute; left: 94px; top: 6px; width: 662px">Desarrollo integral</div><div class="ix" style="position: absolute; left: 94px; top: 58px; width: 662px">Impulso económico y social directo a nivel local.</div></div>
+      <div id="s3-i4" class="a" style="left: 1022px; top: 871px"><div class="num" style="position: absolute; left: 0; top: 10px">04</div><div class="it" style="position: absolute; left: 94px; top: 6px; width: 662px">Estándar de sostenibilidad</div><div class="ix" style="position: absolute; left: 94px; top: 58px; width: 690px">Excelencia, exigencia y reporte de criterios de consumo eficiente y disminución de huella de emisiones.</div></div>
+    </section>
+
+    <!-- 4 · Aires de Concón -->
+    <section id="s4" class="sl" data-layout-ignore>
+      <div id="s4-img" class="ph" style="left: 0; top: 0; width: 907px; height: 1080px"><img id="s4-im" src="assets/img/atardecer.jpg" alt="" /></div>
+      <img id="s4-on" class="a" src="assets/img/ondas.png" alt="" style="left: 1030px; top: 288px; width: 65px; height: 32px" />
+      <div id="s4-tt" class="a" style="left: 1022px; top: 454px; font-family: 'PF', serif; font-size: 80px; line-height: 1.1; color: #1f2427; white-space: nowrap">Aires de Concón</div>
+      <div id="s4-sb" class="a ix" style="left: 1022px; top: 684px; width: 662px; font-size: 28px; line-height: 1.35">Buen desarrollo, calidad de vida y nuevos servicios.</div>
+      <div id="s4-vt" class="a vt" style="left: 1841px; top: 540px"><div style="color: #5c676b">PROYECTO&nbsp;&nbsp;EN&nbsp;&nbsp;DESARROLLO</div></div>
+    </section>
+
+    <!-- 5 a 8 · Renders a pantalla completa -->
+    <section id="r1" class="sl" data-layout-ignore><div class="ph" style="left: 0; top: 0; width: 1920px; height: 1080px"><img id="r1-im" src="assets/img/render-paseo.jpg" alt="" /></div></section>
+    <section id="r2" class="sl" data-layout-ignore><div class="ph" style="left: 0; top: 0; width: 1920px; height: 1080px"><img id="r2-im" src="assets/img/render-parque.jpg" alt="" /></div></section>
+    <section id="r3" class="sl" data-layout-ignore><div class="ph" style="left: 0; top: 0; width: 1920px; height: 1080px"><img id="r3-im" src="assets/img/render-plaza.jpg" alt="" /></div></section>
+    <section id="r4" class="sl" data-layout-ignore><div class="ph" style="left: 0; top: 0; width: 1920px; height: 1080px"><img id="r4-im" src="assets/img/render-noche.jpg" alt="" /></div></section>
+
+    <!-- 9 · Díptico -->
+    <section id="s9" class="sl" data-layout-ignore>
+      <div class="ph" style="left: 0; top: 0; width: 907px; height: 1080px"><img id="s9-a" src="assets/img/atardecer.jpg" alt="" /></div>
+      <div id="s9-img" class="ph" style="left: 907px; top: 0; width: 1013px; height: 1080px"><img id="s9-b" src="assets/img/moda.jpg" alt="" style="height: 1331px; object-position: 50% 0" /></div>
+    </section>
+
+    <!-- 10 · Manifiesto -->
+    <section id="s10" class="sl" data-layout-ignore>
+      <div id="s10-ov" class="a ov" style="left: 130px; top: 65px">Manifiesto</div>
+      <div id="s10-tt" class="a h1" style="left: 130px; top: 98px; font-size: 60px">El espíritu de Aires de Concón</div>
+      <div id="mvw">
+        <img id="mv-ini" src="assets/img/manifiesto-ini.jpg" alt="" />
+        <img id="mv-fin" src="assets/img/manifiesto-fin.jpg" alt="" style="opacity: 0" />
+        <video id="mv" class="clip" src="assets/video/manifiesto.mp4" data-start="62.6" data-duration="73.55" data-track-index="2" muted playsinline></video>
+      </div>
+    </section>
+
+    <!-- 11 · ¿Qué buscamos? -->
+    <section id="s11" class="sl" data-layout-ignore>
+      <div id="s11-ov" class="a ov" style="left: 130px; top: 96px">El propósito</div>
+      <div id="s11-tt" class="a h1" style="left: 130px; top: 132px">¿Qué buscamos?</div>
+      <div id="s11-img" class="ph" style="left: 130px; top: 295px; width: 504px; height: 662px"><img id="s11-im" src="assets/img/moda.jpg" alt="" /></div>
+      <div id="s11-l0" class="ln" style="left: 706px; top: 295px; width: 1084px"></div>
+      <div id="s11-l1" class="ln" style="left: 706px; top: 428px; width: 1084px"></div>
+      <div id="s11-l2" class="ln" style="left: 706px; top: 560px; width: 1084px"></div>
+      <div id="s11-l3" class="ln" style="left: 706px; top: 693px; width: 1084px"></div>
+      <div id="s11-l4" class="ln" style="left: 706px; top: 825px; width: 1084px"></div>
+      <div id="s11-l5" class="ln" style="left: 706px; top: 958px; width: 1084px"></div>
+      <div id="s11-i1" class="a" style="left: 706px; top: 312px; width: 1084px; height: 101px"><div class="num cv" style="position: absolute; left: 0; top: 0; height: 101px">01</div><div class="it cv" style="position: absolute; left: 93px; top: 0; width: 418px; height: 101px">Lugar de encuentro</div><div class="ix cv" style="position: absolute; left: 532px; top: 0; width: 552px; height: 101px; line-height: 1.2">Une espacios abiertos de libre uso y ofrece servicios que hoy están fuera de la comuna.</div></div>
+      <div id="s11-i2" class="a" style="left: 706px; top: 445px; width: 1084px; height: 101px"><div class="num cv" style="position: absolute; left: 0; top: 0; height: 101px">02</div><div class="it cv" style="position: absolute; left: 93px; top: 0; width: 418px; height: 101px">Escala humana</div><div class="ix cv" style="position: absolute; left: 532px; top: 0; width: 552px; height: 101px; line-height: 1.2">Oferta comercial y de servicios pertinente para su entorno directo.</div></div>
+      <div id="s11-i3" class="a" style="left: 706px; top: 577px; width: 1084px; height: 101px"><div class="num cv" style="position: absolute; left: 0; top: 0; height: 101px">03</div><div class="it cv" style="position: absolute; left: 93px; top: 0; width: 418px; height: 101px">Diseño arquitectónico</div><div class="ix cv" style="position: absolute; left: 532px; top: 0; width: 552px; height: 101px; line-height: 1.2">Alto estándar. Espacios abiertos, terrazas, gastronomía y espacios públicos.</div></div>
+      <div id="s11-i4" class="a" style="left: 706px; top: 710px; width: 1084px; height: 101px"><div class="num cv" style="position: absolute; left: 0; top: 0; height: 101px">04</div><div class="it cv" style="position: absolute; left: 93px; top: 0; width: 418px; height: 101px">Impecabilidad técnica</div><div class="ix cv" style="position: absolute; left: 532px; top: 0; width: 552px; height: 101px; line-height: 1.2">Excelencia constructiva en el desarrollo de toda la infraestructura.</div></div>
+      <div id="s11-i5" class="a" style="left: 706px; top: 842px; width: 1084px; height: 101px"><div class="num cv" style="position: absolute; left: 0; top: 0; height: 101px">05</div><div class="it cv" style="position: absolute; left: 93px; top: 0; width: 418px; height: 101px">Operación responsable</div><div class="ix cv" style="position: absolute; left: 532px; top: 0; width: 552px; height: 101px; line-height: 1.2">Cuidado y compromiso permanente con el medioambiente y la comunidad.</div></div>
+    </section>
+
+    <!-- 12 · Imagen objetivo -->
+    <section id="s12" class="sl" data-layout-ignore>
+      <div id="s12-img" class="ph" style="left: 97px; top: 127px; width: 890px; height: 864px"><img id="s12-im" src="assets/img/render-explanada.jpg" alt="" /></div>
+      <img id="s12-mk" class="a" src="assets/img/marca.png" alt="" style="left: 1759px; top: 108px; width: 32px; height: 32px" />
+      <img id="s12-on" class="a" src="assets/img/ondas.png" alt="" style="left: 1087px; top: 202px; width: 60px; height: 30px" />
+      <div id="s12-ov" class="a ov" style="left: 1087px; top: 269px">Imagen objetivo</div>
+      <div id="s12-tt" class="a" style="left: 1087px; top: 310px; font-family: 'PF', serif; font-size: 60px; line-height: 1.15; color: #1f2427; white-space: nowrap">¿Qué queremos aportar?</div>
+      <div id="s12-l0" class="ln" style="left: 1087px; top: 475px; width: 703px"></div>
+      <div id="s12-l1" class="ln" style="left: 1087px; top: 626px; width: 703px"></div>
+      <div id="s12-l2" class="ln" style="left: 1087px; top: 778px; width: 703px"></div>
+      <div id="s12-l3" class="ln" style="left: 1087px; top: 929px; width: 703px"></div>
+      <div id="s12-i1" class="a" style="left: 1087px; top: 497px"><div class="num" style="position: absolute; left: 0; top: 4px">01</div><div class="ix" style="position: absolute; left: 94px; top: 0; width: 605px; font-size: 26px; line-height: 1.25; color: #1f2427">Propuesta de valor que acerca bienes y servicios y reduce viajes hacia otras comunas. Por ejemplo: cine.</div></div>
+      <div id="s12-i2" class="a" style="left: 1087px; top: 648px"><div class="num" style="position: absolute; left: 0; top: 4px">02</div><div class="ix" style="position: absolute; left: 94px; top: 0; width: 605px; font-size: 26px; line-height: 1.25; color: #1f2427">Nueva fuente de desarrollo local, turismo, gastronomía de la zona, emprendimiento y empleabilidad.</div></div>
+      <div id="s12-i3" class="a" style="left: 1087px; top: 799px"><div class="num" style="position: absolute; left: 0; top: 4px">03</div><div class="ix" style="position: absolute; left: 94px; top: 0; width: 605px; font-size: 26px; line-height: 1.25; color: #1f2427">Espacio urbano de encuentro que contribuye a la calidad de vida.</div></div>
+    </section>
+
+    <!-- 13 · Ubicación del proyecto -->
+    <section id="s13" class="sl" data-layout-ignore>
+      <div id="s13-ov" class="a ov" style="left: 130px; top: 96px">Contexto territorial</div>
+      <div id="s13-tt" class="a h1" style="left: 130px; top: 132px">Ubicación del proyecto</div>
+      <div id="s13-l0" class="ln" style="left: 146px; top: 298px; width: 490px"></div>
+      <div id="s13-l1" class="ln" style="left: 146px; top: 457px; width: 490px"></div>
+      <div id="s13-l2" class="ln" style="left: 146px; top: 615px; width: 490px"></div>
+      <div id="s13-l3" class="ln" style="left: 146px; top: 774px; width: 490px"></div>
+      <div id="s13-g1" class="a" style="left: 146px; top: 327px"><div class="dot" style="left: 0; top: 15px; background: #00b0f0"></div><div class="it" style="position: absolute; left: 58px; top: 4px; white-space: nowrap">Centro urbano</div><div class="ix" style="position: absolute; left: 58px; top: 62px; white-space: nowrap">Aires de Concón</div></div>
+      <div id="s13-g2" class="a" style="left: 146px; top: 486px"><div class="dot" style="left: 0; top: 14px; background: #bfa66a"></div><div class="it" style="position: absolute; left: 58px; top: 4px; white-space: nowrap">Área residencial</div><div class="ix" style="position: absolute; left: 58px; top: 62px; white-space: nowrap">Montemar</div></div>
+      <div id="s13-g3" class="a" style="left: 146px; top: 644px"><div class="dot" style="left: 0; top: 14px; background: #a3806f"></div><div class="it" style="position: absolute; left: 58px; top: 4px; white-space: nowrap">Espacio público</div><div class="ix" style="position: absolute; left: 58px; top: 62px; white-space: nowrap">Dunas y bosque</div></div>
+      <div id="s13-map" class="ph" style="left: 679px; top: 298px; width: 1111px; height: 624px"><img id="s13-im" src="assets/img/plano.jpg" alt="" /></div>
+      <svg id="s13-z" style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible" viewBox="0 0 1920 1080">
+        <g id="zg-mar" opacity="0">
+<path id="z4" class="zona" fill="#00B0F0" fill-opacity="0.23" d="M950.4,297.6L680.2,297.6L680.2,917.8L1051.6,917.8L1026.7,826.2L1001.7,790.8L1007.4,725.6L991.0,691.6L981.0,662.5L950.4,631.3L925.4,578.5L903.3,557.7L897.6,536.9L870.5,511.9L868.4,473.1L878.4,456.4L863.4,436.3L903.3,334.3L931.1,324.6L950.4,297.6Z" />
+        </g>
+        <g id="zg-res" opacity="0">
+<path id="z1" class="zona" fill="#FFC000" fill-opacity="0.23" stroke="#FFFFFF" stroke-width="1.5" d="M1577.4,381.0L1542.8,381.3L1536.0,386.7L1439.9,386.4L1438.9,429.8L1448.7,462.7L1488.5,456.6L1484.4,444.0L1576.4,433.8L1571.3,408.1L1577.4,381.0ZM1794.4,295.5L1792.9,516.7L1682.1,487.9L1679.3,523.1L1679.3,569.6L1652.5,596.4L1593.9,584.4L1532.5,597.8L1517.7,554.1L1519.8,518.9L1468.9,540.7L1497.2,602.0L1484.5,637.2L1446.4,658.4L1428.7,700.7L1376.5,707.0L1343.3,698.6L1301.7,703.5L1305.2,757.7L1303.1,805.0L1343.3,797.9L1344.0,778.2L1403.3,778.2L1402.6,795.8L1493.7,802.1L1485.9,899.4L1293.9,840.9L1178.8,861.3L1171.1,790.9L1134.7,790.0L1134.0,746.3L1132.5,747.9L1148.0,745.7L1168.1,747.9L1167.4,665.8L1167.1,651.0C1166.6,647.0 1167.0,642.6 1167.2,638.9C1167.2,634.9 1165.9,631.2 1166.1,627.4L1165.4,578.8L1087.1,598.5C1086.8,561.4 1086.6,524.3 1086.4,487.1L1060.9,475.9L1091.3,416.7L1077.2,406.1L1110.4,344.1L1110.4,315.2L1123.8,302.5L1129.4,308.9L1144.2,297.6L1188.7,297.6L1176.0,312.4L1198.6,329.3L1224.7,296.9L1794.4,295.5Z" />
+<path id="z5" class="zona" fill="#FFC000" fill-opacity="0.23" stroke="#FFFFFF" stroke-width="1.5" d="M1050.6,657.6L1010.6,666.6L1030.9,711.0L1028.8,771.4L1039.4,785.3L1054.1,786.0L1059.7,811.6L1030.2,833.1L1047.8,888.0L1093.4,878.9L1103.2,915.0L1133.3,913.6L1077.9,669.4L1050.6,657.6Z" />
+        </g>
+        <g id="zg-dun" opacity="0">
+<path id="z3" class="zona" fill="#3E4A4F" fill-opacity="0.36" stroke="#FFFFFF" stroke-width="1.5" d="M1073.4,331.9C1063.8,318.1 1018.4,302.9 996.1,297.6C973.8,292.2 950.9,295.5 939.4,300.0C927.8,304.5 934.6,318.1 926.7,324.6C918.8,331.2 901.7,327.3 891.9,339.2C882.2,351.0 873.1,379.3 868.0,395.8C862.8,412.2 859.7,427.8 861.1,437.8C862.6,447.9 876.4,449.4 876.8,456.2C877.2,463.1 864.6,469.3 863.6,479.0C862.6,488.6 865.5,504.6 870.9,514.3C876.3,523.9 890.6,529.1 895.9,537.0C901.1,544.9 898.5,555.1 902.7,561.7C906.9,568.2 916.1,567.6 920.8,576.2C925.5,584.7 924.9,602.4 931.1,612.9C937.2,623.5 957.5,639.6 957.5,639.6C966.5,648.6 969.9,663.7 985.3,667.1C1000.7,670.5 1035.1,660.0 1049.9,659.9C1064.7,659.8 1074.8,685.3 1073.9,666.6C1072.9,647.9 1047.4,595.4 1044.0,547.6C1040.7,499.9 1048.8,416.1 1053.8,380.3C1058.9,344.4 1083.0,345.7 1073.4,331.9Z" />
+<path id="z6" class="zona" fill="#9C8E78" fill-opacity="0.5" d="M1075.3,335.7C1065.7,321.9 1020.3,306.6 998.0,301.3C975.7,296.0 952.9,299.2 941.3,303.7C929.7,308.3 936.5,321.9 928.6,328.4C920.7,334.9 903.6,331.1 893.8,342.9C884.1,354.8 875.0,383.1 869.9,399.5C864.7,416.0 861.6,431.5 863.0,441.6C864.5,451.7 878.3,453.1 878.7,460.0C879.1,466.8 866.5,473.0 865.5,482.7C864.5,492.4 867.4,508.4 872.8,518.0C878.2,527.7 892.5,532.9 897.8,540.8C903.1,548.7 900.4,558.9 904.6,565.4C908.8,572.0 918.0,571.4 922.7,580.0C927.4,588.5 926.9,606.2 933.0,616.7C939.1,627.3 959.4,643.3 959.4,643.3C968.4,652.4 971.8,667.5 987.3,670.9C1002.7,674.3 1037.1,663.7 1051.8,663.6C1066.6,663.6 1076.7,689.1 1075.8,670.4C1074.8,651.7 1049.3,599.1 1045.9,551.4C1042.6,503.7 1050.7,419.9 1055.7,384.0C1060.8,348.2 1084.9,349.5 1075.3,335.7Z" />
+        </g>
+        <g id="zg-sit" opacity="0">
+<path id="z2" class="zona" fill="#00B0F0" fill-opacity="0.23" stroke="#FFFFFF" stroke-width="1.5" d="M1166.3,576.2L1166.3,576.2L1071.4,601.3L1094.5,689.6L1169.7,741.1L1166.3,576.2Z" />
+<path id="z7" class="zona" fill="#00B050" fill-opacity="0.49" stroke="#FFFFFF" stroke-width="1.5" d="M1167.3,576.7L1167.3,576.7L1133.5,585.1L1137.5,620.8L1167.3,621.2C1167.3,606.3 1167.3,591.5 1167.3,576.7Z" />
+<path id="z8" class="zona" fill="#FF0000" fill-opacity="0.23" stroke="#FFFFFF" stroke-width="1.5" d="M1153.7,622.0L1155.7,671.8L1161.9,671.3L1162.6,735.7L1169.0,740.9L1167.3,621.7L1153.7,622.0Z" />
+        </g>
+      </svg>
+      <div id="s13-sq" class="a" style="left: 682px; top: 299px; width: 72px; height: 60px; background: #153e4d"></div>
+      <div id="s13-lb" class="a" style="left: 0; top: 0; width: 1920px; height: 1080px">
+        <div class="lbl" style="left: 701px; top: 755px; width: 195px">PACIFIC<br />OCEAN</div>
+        <div class="lbl" style="left: 1555px; top: 745px; width: 195px">BOSQUE</div>
+        <div class="lbl" style="left: 871px; top: 436px; width: 195px; font-size: 16px; line-height: 18px">DUNAS<br />DE CONCÓN</div>
+        <div class="lbl" style="left: 871px; top: 478px; width: 195px">CAMPO DUNAR<br />PUNTA CONCÓN</div>
+        <div class="lbl" style="left: 1135px; top: 419px; width: 195px">SINGLE FAMILY<br />RESIDENTIAL</div>
+        <div class="lbl" style="left: 1191px; top: 589px; width: 195px">SINGLE FAMILY<br />RESIDENTIAL</div>
+        <div class="lbl" style="left: 1586px; top: 391px; width: 195px">SINGLE FAMILY<br />RESIDENTIAL</div>
+        <div class="lbl" style="left: 978px; top: 837px; width: 195px">MULTI FAMILY<br />RESIDENTIAL</div>
+        <div class="lbl" style="left: 1143px; top: 744px; width: 195px">MULTI FAMILY<br />RESIDENTIAL</div>
+        <div style="position: absolute; left: 1184px; top: 476px; width: 201px; height: 48px; background: #ffc000"></div>
+        <div class="lbl" style="left: 1187px; top: 484px; width: 195px; font-size: 16px; line-height: 17px; letter-spacing: 3px">BOSQUES DE MONTEMAR</div>
+        <div style="position: absolute; left: 1180px; top: 638px; width: 201px; height: 48px; background: #ffc000"></div>
+        <div class="lbl" style="left: 1183px; top: 646px; width: 195px; font-size: 16px; line-height: 17px; letter-spacing: 3px">PINARES DE MONTEMAR</div>
+      </div>
+      <div id="s13-site" class="a lbl" style="left: 1028px; top: 646px; width: 195px">AIRES<br />CONCÓN</div>
+      <div id="s13-pc" class="a ov" style="left: 682px; top: 944px; width: 1109px; font-size: 16px; letter-spacing: 8px; text-align: right">Plano de contexto&nbsp;&nbsp;·&nbsp;&nbsp;Concón</div>
+    </section>
+
+    <!-- 14 · Principales características -->
+    <section id="s14" class="sl" data-layout-ignore>
+      <div id="s14-ov" class="a ov" style="left: 130px; top: 96px">Integración barrial</div>
+      <div id="s14-tt" class="a h1" style="left: 130px; top: 120px; font-size: 64px">Principales características</div>
+      <div id="s14-in" class="a ix" style="left: 133px; top: 209px; width: 1654px; line-height: 1.3">Aires de Concón proyecta una inversión en torno a <b class="k">USD 200 millones</b>.<br />En su etapa de construcción generará un peak cercano a <b class="k">1.000 empleos</b>, y durante la operación llegarán aproximadamente a <b class="k">500 empleos</b>.</div>
+      <div id="s14-l1" class="ln dk" style="left: 130px; top: 305px; width: 510px"></div>
+      <div id="s14-l2" class="ln dk" style="left: 705px; top: 305px; width: 510px"></div>
+      <div id="s14-l3" class="ln dk" style="left: 1280px; top: 305px; width: 510px"></div>
+      <div id="s14-p1" class="a" style="left: 130px; top: 317px"><div class="num">01</div><div class="it" style="position: absolute; left: 0; top: 54px; font-size: 40px; white-space: nowrap">Superficie</div><div class="ix" style="position: absolute; left: 0; top: 117px; width: 496px; line-height: 1.25">Aires de Concón contempla un GLA de <b class="k">70 mil m²</b> para uso comercial con <b class="k">~200 tiendas</b>.<br />En su etapa residencial, incluye <b class="k">412 departamentos</b>.</div></div>
+      <div id="s14-p2" class="a" style="left: 705px; top: 317px"><div class="num">02</div><div class="it" style="position: absolute; left: 0; top: 54px; font-size: 40px; white-space: nowrap">Estacionamientos</div><div class="ix" style="position: absolute; left: 0; top: 117px; width: 533px; line-height: 1.25">El centro urbano incluye <b class="k">1.945</b> calzos para autos y <b class="k">1.229</b> bicicleteros.<br />El desarrollo residencial estipula <b class="k">605</b> calzos para autos y <b class="k">642</b> bicicleteros.</div></div>
+      <div id="s14-p3" class="a" style="left: 1280px; top: 317px"><div class="num">03</div><div class="it" style="position: absolute; left: 0; top: 54px; font-size: 40px; white-space: nowrap">Altura</div><div class="ix" style="position: absolute; left: 0; top: 117px; width: 496px; line-height: 1.25">Aires de Concón tiene un diseño escalonado, cuya altura máxima sobre la superficie es de <b class="k">21 m</b>.</div></div>
+      <div id="s14-img" class="ph" style="left: 130px; top: 663px; width: 1662px; height: 314px"><img id="s14-im" src="assets/img/panorama.jpg" alt="" /></div>
+    </section>
+
+    <!-- 15 · Solución vial integral -->
+    <section id="s15" class="sl" data-layout-ignore>
+      <div id="s15-ov" class="a ov" style="left: 130px; top: 96px">Conectividad y entorno</div>
+      <div id="s15-tt" class="a h1" style="left: 134px; top: 120px; font-size: 64px">Solución vial integral</div>
+      <img id="s15-on" class="a" src="assets/img/ondas.png" alt="" style="left: 794px; top: 158px; width: 65px; height: 32px" />
+      <div id="s15-sb" class="a ix" style="left: 134px; top: 222px; width: 1658px">Para compatibilizar el desarrollo del proyecto con la conectividad, seguridad y movilidad del entorno.</div>
+      <div id="s15-pn" class="a" style="left: 130px; top: 295px; width: 827px; height: 662px; background: #eef0f0; border: 1.5px solid #cdd3d6; box-sizing: border-box"></div>
+      <div id="s15-img" class="ph" style="left: 994px; top: 295px; width: 797px; height: 662px"><img id="s15-im" src="assets/img/maqueta.jpg" alt="" /></div>
+      <div id="s15-l1" class="ln" style="left: 137px; top: 418px; width: 816px"></div>
+      <div id="s15-l2" class="ln" style="left: 130px; top: 533px; width: 827px"></div>
+      <div id="s15-l3" class="ln" style="left: 130px; top: 632px; width: 827px"></div>
+      <div id="s15-l4" class="ln" style="left: 130px; top: 737px; width: 827px"></div>
+      <div id="s15-l5" class="ln" style="left: 137px; top: 842px; width: 820px"></div>
+      <div id="s15-i1" class="a" style="left: 139px; top: 303px"><div class="num" style="position: absolute; left: 0; top: 12px">01</div><div class="it" style="position: absolute; left: 84px; top: 4px; font-size: 32px; white-space: nowrap">Infraestructura vial</div><div class="ix" style="position: absolute; left: 84px; top: 54px; width: 720px; font-size: 21px; line-height: 1.25">Apertura de nuevas conexiones y ampliación de pistas en Concón-Reñaca y Los Ginkos.</div></div>
+      <div id="s15-i2" class="a" style="left: 139px; top: 419px"><div class="num" style="position: absolute; left: 0; top: 12px">02</div><div class="it" style="position: absolute; left: 91px; top: 4px; font-size: 32px; white-space: nowrap">Accesibilidad</div><div class="ix" style="position: absolute; left: 91px; top: 54px; width: 720px; font-size: 21px; line-height: 1.25">Nuevos retornos hacia Concón y Viña del Mar, facilitando ingresos y salidas.</div></div>
+      <div id="s15-i3" class="a" style="left: 139px; top: 537px"><div class="num" style="position: absolute; left: 0; top: 12px">03</div><div class="it" style="position: absolute; left: 91px; top: 4px; font-size: 32px; white-space: nowrap">Gestión del tránsito</div><div class="ix" style="position: absolute; left: 91px; top: 50px; width: 720px; font-size: 21px; line-height: 1.25">Nuevos semáforos, modernización y optimización de los existentes.</div></div>
+      <div id="s15-i4" class="a" style="left: 139px; top: 634px"><div class="num" style="position: absolute; left: 0; top: 12px">04</div><div class="it" style="position: absolute; left: 91px; top: 4px; font-size: 32px; white-space: nowrap">Transporte público</div><div class="ix" style="position: absolute; left: 91px; top: 54px; width: 720px; font-size: 21px; line-height: 1.25">Ampliación y mejoramiento de paraderos y bahías de detención.</div></div>
+      <div id="s15-i5" class="a" style="left: 139px; top: 738px"><div class="num" style="position: absolute; left: 0; top: 12px">05</div><div class="it" style="position: absolute; left: 91px; top: 4px; font-size: 32px; white-space: nowrap">Seguridad peatonal</div><div class="ix" style="position: absolute; left: 91px; top: 54px; width: 720px; font-size: 21px; line-height: 1.25">Nuevos cruces, vallas de protección e islas peatonales.</div></div>
+      <div id="s15-i6" class="a" style="left: 139px; top: 845px"><div class="num" style="position: absolute; left: 0; top: 12px">06</div><div class="it" style="position: absolute; left: 91px; top: 4px; font-size: 32px; white-space: nowrap">Movilidad sostenible</div><div class="ix" style="position: absolute; left: 91px; top: 54px; width: 720px; font-size: 21px; line-height: 1.25">Ingeniería de ciclovía y mejoramiento de señalización vial.</div></div>
+    </section>
+
+    <!-- 16 · Seguridad -->
+    <section id="s16" class="sl" data-layout-ignore>
+      <div id="s16-img" class="ph" style="left: 1008px; top: 0; width: 912px; height: 1080px"><img id="s16-im" src="assets/img/cine.jpg" alt="" /></div>
+      <div id="s16-ov" class="a ov" style="left: 130px; top: 132px">Tranquilidad para todos</div>
+      <div id="s16-tt" class="a" style="left: 130px; top: 173px; width: 806px; font-family: 'PF', serif; font-size: 68px; line-height: 0.98; color: #1f2427">Nuestro estándar de seguridad</div>
+      <div id="s16-l0" class="ln" style="left: 130px; top: 372px; width: 806px"></div>
+      <div id="s16-l1" class="ln" style="left: 130px; top: 523px; width: 806px"></div>
+      <div id="s16-l2" class="ln" style="left: 130px; top: 675px; width: 806px"></div>
+      <div id="s16-l3" class="ln" style="left: 130px; top: 826px; width: 806px"></div>
+      <div id="s16-i1" class="a" style="left: 130px; top: 387px"><div class="num" style="position: absolute; left: 0; top: 14px">01</div><div class="it" style="position: absolute; left: 93px; top: 6px; white-space: nowrap">Monitoreo constante</div><div class="ix" style="position: absolute; left: 93px; top: 62px; width: 706px">Vigilancia preventiva 24/7 en todos los espacios.</div></div>
+      <div id="s16-i2" class="a" style="left: 130px; top: 538px"><div class="num" style="position: absolute; left: 0; top: 14px">02</div><div class="it" style="position: absolute; left: 93px; top: 6px; white-space: nowrap">Central de Operaciones</div><div class="ix" style="position: absolute; left: 93px; top: 62px; width: 706px">Centro COP coordinado para respuesta inmediata.</div></div>
+      <div id="s16-i3" class="a" style="left: 130px; top: 689px"><div class="num" style="position: absolute; left: 0; top: 14px">03</div><div class="it" style="position: absolute; left: 93px; top: 6px; white-space: nowrap">Diseño estratégico</div><div class="ix" style="position: absolute; left: 93px; top: 62px; width: 706px">Espacios abiertos sin rincones ciegos para mayor visibilidad.</div></div>
+      <div id="s16-i4" class="a" style="left: 130px; top: 843px"><div class="num" style="position: absolute; left: 0; top: 14px">04</div><div class="it" style="position: absolute; left: 93px; top: 6px; white-space: nowrap">Entorno seguro</div><div class="ix" style="position: absolute; left: 93px; top: 62px; width: 706px">Áreas verdes, iluminación, monitoreo y vigilancia.</div></div>
+      <div id="s16-ft" class="a ov" style="left: 130px; top: 1001px; font-size: 16px">Concón&nbsp;&nbsp;·&nbsp;&nbsp;Chile</div>
+    </section>
+
+    <!-- 17 · Hoja de ruta -->
+    <section id="s17" class="sl" data-layout-ignore>
+      <div id="s17-ov" class="a ov" style="left: 130px; top: 96px">Hoja de ruta</div>
+      <div id="s17-tt" class="a h1" style="left: 130px; top: 132px">¿En qué estamos?</div>
+      <div id="s17-ln" class="ln" style="left: 130px; top: 525px; width: 1661px; background: #5c676b"></div>
+      <div id="s17-rg" class="ring" style="left: 130px; top: 511px; opacity: 0"></div>
+      <div id="s17-d1" class="a dot" style="left: 130px; top: 511px; background: #1f2427; border: 2px solid #1f2427"></div>
+      <div id="s17-d2" class="a dot" style="left: 683px; top: 511px; background: #eef0f0; border: 2px solid #1f2427"></div>
+      <div id="s17-d3" class="a dot" style="left: 1237px; top: 511px; background: #eef0f0; border: 2px solid #1f2427"></div>
+      <div id="s17-h1" class="a" style="left: 130px; top: 410px"><div class="ov">01</div><div class="it" style="position: absolute; left: 0; top: 173px; width: 496px; font-size: 44px; line-height: 1.1">Tramitación de permisos</div><div class="ix" style="position: absolute; left: 0; top: 260px; width: 467px; line-height: 1.25">Anteproyecto, IMIV y Estudio de Impacto Ambiental.</div></div>
+      <div id="s17-h2" class="a" style="left: 683px; top: 410px"><div class="ov">02</div><div class="it" style="position: absolute; left: 0; top: 173px; width: 496px; font-size: 44px; line-height: 1.1">Participación ciudadana temprana</div><div class="ix" style="position: absolute; left: 0; top: 289px; width: 467px; line-height: 1.25">Comenzaremos proceso voluntario de participación ciudadana temprana.</div></div>
+      <div id="s17-h3" class="a" style="left: 1237px; top: 410px"><div class="ov">03</div><div class="it" style="position: absolute; left: 0; top: 173px; width: 496px; font-size: 44px; line-height: 1.1">Diálogo</div><div class="ix" style="position: absolute; left: 0; top: 260px; width: 467px; line-height: 1.25">Instalación y apertura a la comunidad de espacio para informar y recibir consultas y sugerencias.</div></div>
+      <img id="s17-on" class="a" src="assets/img/ondas.png" alt="" style="left: 1726px; top: 871px; width: 65px; height: 32px" />
+    </section>
+
+    <!-- 18 · Compromisos -->
+    <section id="s18" class="sl" data-layout-ignore>
+      <div id="s18-ov" class="a ov" style="left: 130px; top: 96px">Visión a futuro</div>
+      <div id="s18-tt" class="a h1" style="left: 130px; top: 132px">Nuestros compromisos</div>
+      <div id="s18-img" class="ph" style="left: 130px; top: 295px; width: 504px; height: 662px"><img id="s18-im" src="assets/img/dunas.jpg" alt="" /></div>
+      <div id="s18-l0" class="ln" style="left: 706px; top: 295px; width: 1084px"></div>
+      <div id="s18-l1" class="ln" style="left: 706px; top: 511px; width: 1084px"></div>
+      <div id="s18-l2" class="ln" style="left: 706px; top: 727px; width: 1084px"></div>
+      <div id="s18-l3" class="ln" style="left: 706px; top: 943px; width: 1084px"></div>
+      <div id="s18-i1" class="a" style="left: 706px; top: 324px"><div style="position: absolute; left: 0; top: 0; font-family: 'PF', serif; font-size: 60px; line-height: 1; color: #cdd3d6">01</div><div class="it" style="position: absolute; left: 129px; top: 7px; width: 403px; font-size: 40px; line-height: 1.12">Impecabilidad y excelencia</div><div class="ix" style="position: absolute; left: 561px; top: 12px; width: 523px; font-size: 26px; line-height: 1.25">El más alto estándar corporativo en el desarrollo y operación del proyecto.</div></div>
+      <div id="s18-i2" class="a" style="left: 706px; top: 540px"><div style="position: absolute; left: 0; top: 0; font-family: 'PF', serif; font-size: 60px; line-height: 1; color: #cdd3d6">02</div><div class="it" style="position: absolute; left: 129px; top: 7px; width: 403px; font-size: 40px; line-height: 1.12">Aporte a la comuna</div><div class="ix" style="position: absolute; left: 561px; top: 12px; width: 523px; font-size: 26px; line-height: 1.25">Contribuir activamente a la reconocida calidad de vida de Concón.</div></div>
+      <div id="s18-i3" class="a" style="left: 706px; top: 756px"><div style="position: absolute; left: 0; top: 0; font-family: 'PF', serif; font-size: 60px; line-height: 1; color: #cdd3d6">03</div><div class="it" style="position: absolute; left: 129px; top: 7px; width: 403px; font-size: 40px; line-height: 1.12">Diálogo permanente</div><div class="ix" style="position: absolute; left: 561px; top: 12px; width: 523px; font-size: 26px; line-height: 1.25">Comunicación transparente y continua. A partir de hoy, web informativa del proyecto.</div></div>
+    </section>
+
+    <!-- 19 · Acuerdos 2016 -->
+    <section id="s19" class="sl" data-layout-ignore>
+      <div id="s19-tt" class="a" style="left: 98px; top: 69px; width: 1555px; font-family: 'PF', serif; font-size: 64px; line-height: 1.05; color: #1f2427">Desarrollamos un proyecto que privilegia los acuerdos del año 2016</div>
+      <img id="s19-logo" class="a" src="assets/img/mallplaza-beige.png" alt="Mallplaza" style="left: 1727px; top: 48px; width: 124px; height: 93px" />
+      <table class="tb">
+        <tr id="tr0" class="hd"><td>Acuerdos JJVV Bosques de Montemar 2016</td><td>Compromisos Mallplaza</td></tr>
+        <tr id="tr1" class="rw"><td class="k">1. Vialidad</td><td><ul><li>Accesos al centro comercial por Av. Concón Reñaca (norte) y Av. Edmundo Eluchans (sur).</li></ul></td></tr>
+        <tr id="tr2" class="rw"><td class="k">2. Seguridad y mantención del sector</td><td><ul><li>Instalación de cámaras de seguridad por todo el perímetro.</li><li>Coordinación constante con seguridad ciudadana y carabineros para proteger el sector.</li></ul></td></tr>
+        <tr id="tr3" class="rw"><td class="k">3. Zona habitacional de baja altura</td><td><ul><li>Desarrollo de una zona con destino habitacional de baja altura en la franja posterior del terreno que enfrenta a la Avenida Bosques de Montemar.</li></ul></td></tr>
+        <tr id="tr4" class="rw"><td class="k">4. Empleo local</td><td><ul><li>Preferencia en la contratación de personas de Concón para las etapas de construcción y operación del Centro Comercial.</li></ul></td></tr>
+        <tr id="tr5" class="rw"><td class="k">5. Comercio ambulante</td><td><ul><li>Medidas de prevención y coordinación comunal para evitar la instalación de comercio ambulante.</li></ul></td></tr>
+        <tr id="tr6" class="rw"><td class="k">6. Actividades sociales</td><td><ul><li>Disposición de espacios para el desarrollo de actividades sociales, culturales e informativas de la Junta de Vecinos Bosques de Montemar.</li></ul></td></tr>
+      </table>
+    </section>
+
+    <!-- 20 · Cierre -->
+    <section id="s20" class="sl" data-layout-ignore>
+      <div class="fog" style="left: 0; width: 230px"></div>
+      <div id="s20-vl" class="a" style="left: 0; top: 288px; width: 230px; height: 504px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'DG', sans-serif; font-size: 22px; line-height: 1.9; color: #ffffff">C<br />O<br />N<br />C<br />Ó<br />N</div>
+      <div id="s20-img" class="ph" style="left: 230px; top: 0; width: 778px; height: 1080px"><img id="s20-im" src="assets/img/mar-cierre.jpg" alt="" /></div>
+      <img id="s20-mk" class="a" src="assets/img/marca.png" alt="" style="left: 1130px; top: 108px; width: 26px; height: 26px" />
+      <div id="s20-tt" class="a cv" style="left: 1123px; top: 288px; width: 760px; height: 252px; font-family: 'PF', serif; font-size: 92px; line-height: 0.95; letter-spacing: 20px; color: #1f2427; white-space: nowrap">AIRES DE<br />CONCÓN</div>
+      <div id="s20-tg" class="a itl" style="left: 1130px; top: 569px; width: 720px; font-size: 34px; line-height: 1.3">Un lugar de encuentro que nace del barrio.</div>
+      <div id="s20-ln" class="ln" style="left: 1130px; top: 670px; width: 662px"></div>
+      <div id="s20-ft" class="a ov" style="left: 1130px; top: 708px; font-size: 16px">Proyecto en desarrollo&nbsp;&nbsp;·&nbsp;&nbsp;2026</div>
+      <img id="s20-logo" class="a" src="assets/img/mallplaza-gris.png" alt="Mallplaza" style="left: 1130px; top: 860px; width: 124px; height: 93px" />
+    </section>
+
+    <div id="fog-w" data-layout-ignore></div>
+    <div id="white" data-layout-ignore></div>
+  </div>
+  <style>
+    .cifra { width: 372px; height: 260px; }
+    .cn { position: absolute; left: 0; top: 0; height: 144px; display: flex; align-items: center; font-family: "PF", serif; font-size: 108px; line-height: 1; color: #1f2427; }
+    .ce { position: absolute; left: 0; top: 163px; font-family: "DG", sans-serif; font-size: 18px; letter-spacing: 6px; text-transform: uppercase; color: #1f2427; white-space: nowrap; }
+    .cd { position: absolute; left: 0; top: 205px; font-family: "DG", sans-serif; font-size: 22px; color: #5c676b; white-space: nowrap; }
+    b.k { font-weight: 400; color: #1f2427; }
+  </style>
+  <script>
+    (function () {
+      const TOTAL = 250.5;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+
+      // ---------- ayudas ----------
+      // texto: solo opacidad, sobrio
+      const on = (sel, at, d = 0.7) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, ease: "sine.out" }, at);
+      // línea fina que se dibuja de izquierda a derecha
+      const line = (sel, at, d = 1.0) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power2.inOut" }, at);
+      // foto que se revela con una cortina
+      const INS = { r: "inset(0% 100% 0% 0%)", l: "inset(0% 0% 0% 100%)", d: "inset(0% 0% 100% 0%)", u: "inset(100% 0% 0% 0%)" };
+      const reveal = (sel, at, from = "r", d = 1.3) => tl.fromTo(sel, { clipPath: INS[from] }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, at);
+      // acercamiento lento de la foto durante toda la lámina
+      const drift = (sel, a, b, s0, s1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) => tl.fromTo(sel, { scale: s0, xPercent: x0, yPercent: y0 }, { scale: s1, xPercent: x1, yPercent: y1, duration: b - a, ease: "none" }, a);
+      // lámina: aparece en [a, a+fin] y se va en [b-fout, b] (fout 0: corte seco en b)
+      const slide = (id, a, b, fin = 0.35, fout = 0.5) => {
+        tl.fromTo("#" + id, { opacity: 0 }, { opacity: 1, duration: fin, ease: "sine.inOut" }, a);
+        if (fout > 0) tl.to("#" + id, { opacity: 0, duration: fout, ease: "sine.inOut" }, b - fout);
+        else tl.set("#" + id, { opacity: 0 }, b);
+      };
+      // barrido de niebla (color del panel del PPT) que cubre el cambio en `at`
+      tl.set("#fog-w", { xPercent: -110 }, 0);
+      const wipe = (at) => {
+        tl.fromTo("#fog-w", { xPercent: -110 }, { xPercent: 0, duration: 0.6, ease: "power2.in" }, at - 0.6);
+        tl.to("#fog-w", { xPercent: 110, duration: 0.75, ease: "power2.out" }, at);
+      };
+
+      // ---------- 1 · Portada (0–8) ----------
+      tl.fromTo("#white", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "sine.inOut" }, 0);
+      slide("s1", 0, 8, 0.01, 0.5);
+      drift("#s1-im", 0, 8, 1.12, 1.02, 0, 0, -2, 0);
+      tl.set(["#s1-tt", "#s1-ov", "#s1-mk", "#s1-vt", "#s1-logo"], { opacity: 1 }, 0);
+      line("#s1-ln", 0.6, 1.2);
+      on("#s1-tg", 1.4, 0.9);
+
+      // ---------- 2 · Quiénes somos (8–17.5) ----------
+      slide("s2", 8, 17.5);
+      on("#s2-logo", 8.2); on("#s2-ov", 8.25); on("#s2-tt", 8.45, 0.8); on("#s2-sb", 9.0, 0.8);
+      ["#s2-l1", "#s2-l2", "#s2-l3", "#s2-l4"].forEach((s, i) => { line(s, 9.4 + i * 0.22, 0.9); on("#s2-c" + (i + 1), 9.7 + i * 0.22, 0.6); });
+      reveal("#s2-img", 10.6, "r", 1.5);
+      drift("#s2-im", 10.6, 17.5, 1.12, 1.02, -2, 2);
+
+      // ---------- 3 · Compromiso comunitario (17.5–27.5) ----------
+      slide("s3", 17.5, 27.5, 0.35, 0);
+      reveal("#s3-img", 17.6, "u", 1.4);
+      drift("#s3-im", 17.6, 27.5, 1.14, 1.02);
+      on("#s3-logo", 17.8); on("#s3-ov", 17.9); on("#s3-tt", 18.1, 0.8); on("#s3-sb", 18.7, 0.8);
+      ["#s3-l0", "#s3-l1", "#s3-l2", "#s3-l3"].forEach((s, i) => line(s, 19.0 + i * 0.25, 1.0));
+      [1, 2, 3, 4].forEach((n, i) => on("#s3-i" + n, 19.5 + i * 0.55, 0.7));
+      wipe(27.5);
+
+      // ---------- 4 · Aires de Concón (27.5–34.5) ----------
+      slide("s4", 27.5, 34.5, 0.01, 0);
+      drift("#s4-im", 27.5, 34.5, 1.1, 1.0, 0, 0, 2, 0);
+      on("#s4-on", 28.1); on("#s4-tt", 28.3, 1.0); on("#s4-sb", 29.0, 0.9); on("#s4-vt", 29.3, 0.9);
+
+      // ---------- 5 a 8 · Renders (fundido cruzado de 1 s) ----------
+      slide("r1", 33.5, 40, 1.0, 0); drift("#r1-im", 33.5, 40, 1.02, 1.1, -1.5, 1.5);
+      slide("r2", 39, 45.5, 1.0, 0); drift("#r2-im", 39, 45.5, 1.1, 1.02, 1.5, -1.5);
+      slide("r3", 44.5, 51, 1.0, 0); drift("#r3-im", 44.5, 51, 1.02, 1.1, 0, 0, 1.5, -1.5);
+      slide("r4", 50, 56.5, 1.0, 0); drift("#r4-im", 50, 56.5, 1.1, 1.02, -1.2, 1.2);
+
+      // ---------- 9 · Díptico (55.5–61.5) ----------
+      slide("s9", 55.5, 61.5, 1.0, 0);
+      drift("#s9-a", 55.5, 61.5, 1.08, 1.0);
+      reveal("#s9-img", 56.0, "l", 1.3);
+      tl.fromTo("#s9-b", { yPercent: 0 }, { yPercent: -14, duration: 5.5, ease: "sine.inOut" }, 56.0);
+      wipe(61.5);
+
+      // ---------- 10 · Manifiesto (61.5–140.5) ----------
+      slide("s10", 61.5, 140.5, 0.01, 0.5);
+      on("#s10-ov", 61.8); on("#s10-tt", 62.0, 0.8);
+      reveal("#mvw", 61.7, "d", 1.0);
+      // el recuadro del PPT crece a pantalla completa mientras corre el video, y vuelve al final
+      const FULL = { x: 960 - (278 + 657), y: 540 - (198 + 369.5), scale: 1920 / 1314 };
+      tl.fromTo("#mvw", { x: 0, y: 0, scale: 1 }, { ...FULL, duration: 1.6, ease: "power2.inOut" }, 65.2);
+      tl.to(["#s10-ov", "#s10-tt"], { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 65.0);
+      // el manifiesto termina con 1,3 s en negro: se corta en 136,15 s (73,55 s del clip) y queda su último cuadro con imagen
+      tl.to("#mvw", { x: 0, y: 0, scale: 1, duration: 1.6, ease: "power2.inOut" }, 134.6);
+      tl.to(["#s10-ov", "#s10-tt"], { opacity: 1, duration: 0.7, ease: "sine.out" }, 135.7);
+      tl.set("#mv-ini", { opacity: 0 }, 62.65);
+      tl.set("#mv-fin", { opacity: 1 }, 136.1);
+
+      // ---------- 11 · ¿Qué buscamos? (140.5–151.5) ----------
+      slide("s11", 140.5, 151.5);
+      on("#s11-ov", 140.6); on("#s11-tt", 140.8, 0.8);
+      reveal("#s11-img", 141.0, "u", 1.4);
+      drift("#s11-im", 141.0, 151.5, 1.12, 1.0);
+      ["#s11-l0", "#s11-l1", "#s11-l2", "#s11-l3", "#s11-l4", "#s11-l5"].forEach((s, i) => line(s, 141.3 + i * 0.18, 1.0));
+      [1, 2, 3, 4, 5].forEach((n, i) => on("#s11-i" + n, 142.0 + i * 0.6, 0.7));
+
+      // ---------- 12 · Imagen objetivo (151.5–160.5) ----------
+      slide("s12", 151.5, 160.5, 0.35, 0);
+      reveal("#s12-img", 151.6, "r", 1.4);
+      drift("#s12-im", 151.6, 160.5, 1.12, 1.0, 1, -1);
+      on("#s12-mk", 152.0); on("#s12-on", 152.0); on("#s12-ov", 152.2); on("#s12-tt", 152.4, 0.8);
+      ["#s12-l0", "#s12-l1", "#s12-l2", "#s12-l3"].forEach((s, i) => line(s, 152.9 + i * 0.22, 1.0));
+      [1, 2, 3].forEach((n, i) => on("#s12-i" + n, 153.4 + i * 0.7, 0.8));
+      wipe(160.5);
+
+      // ---------- 13 · Ubicación (160.5–171.5) ----------
+      slide("s13", 160.5, 171.5, 0.01, 0.5);
+      on("#s13-ov", 160.8); on("#s13-tt", 161.0, 0.8);
+      reveal("#s13-map", 161.2, "r", 1.5);
+      drift("#s13-im", 161.2, 171.5, 1.0, 1.0);
+      on("#s13-sq", 162.3, 0.4);
+      tl.fromTo("#zg-mar", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 162.4);
+      on("#s13-lb", 162.6, 0.8);
+      ["#s13-l0", "#s13-l1", "#s13-l2", "#s13-l3"].forEach((s, i) => line(s, 161.6 + i * 0.2, 1.0));
+      on("#s13-g1", 163.4); tl.fromTo("#zg-sit", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 163.4); on("#s13-site", 163.6);
+      on("#s13-g2", 164.6); tl.fromTo("#zg-res", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 164.6);
+      on("#s13-g3", 165.8); tl.fromTo("#zg-dun", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 165.8);
+      on("#s13-pc", 166.4);
+      // el sitio del proyecto late suave tres veces
+      tl.fromTo("#zg-sit", { opacity: 1 }, { opacity: 0.35, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 5 }, 167.0);
+
+      // ---------- 14 · Principales características (171.5–183.5) ----------
+      slide("s14", 171.5, 183.5);
+      on("#s14-ov", 171.6); on("#s14-tt", 171.8, 0.8); on("#s14-in", 172.5, 0.9);
+      ["#s14-l1", "#s14-l2", "#s14-l3"].forEach((s, i) => { line(s, 173.0 + i * 0.3, 1.0); on("#s14-p" + (i + 1), 173.4 + i * 0.7, 0.8); });
+      reveal("#s14-img", 174.0, "r", 1.6);
+      drift("#s14-im", 174.0, 183.5, 1.1, 1.0, -2, 2);
+
+      // ---------- 15 · Solución vial (183.5–196.5) ----------
+      slide("s15", 183.5, 196.5);
+      on("#s15-ov", 183.6); on("#s15-tt", 183.8, 0.8); on("#s15-on", 184.2); on("#s15-sb", 184.4, 0.8);
+      on("#s15-pn", 184.6, 0.6);
+      reveal("#s15-img", 184.8, "l", 1.4);
+      drift("#s15-im", 184.8, 196.5, 1.12, 1.0);
+      ["#s15-l1", "#s15-l2", "#s15-l3", "#s15-l4", "#s15-l5"].forEach((s, i) => line(s, 185.2 + i * 0.18, 0.9));
+      [1, 2, 3, 4, 5, 6].forEach((n, i) => on("#s15-i" + n, 185.6 + i * 0.6, 0.7));
+
+      // ---------- 16 · Seguridad (196.5–206.5) ----------
+      slide("s16", 196.5, 206.5);
+      reveal("#s16-img", 196.6, "l", 1.4);
+      drift("#s16-im", 196.6, 206.5, 1.12, 1.0, 0, 0, -1.5, 1.5);
+      on("#s16-ov", 196.8); on("#s16-tt", 197.0, 0.8);
+      ["#s16-l0", "#s16-l1", "#s16-l2", "#s16-l3"].forEach((s, i) => line(s, 197.5 + i * 0.22, 1.0));
+      [1, 2, 3, 4].forEach((n, i) => on("#s16-i" + n, 198.0 + i * 0.6, 0.7));
+      on("#s16-ft", 200.6);
+
+      // ---------- 17 · Hoja de ruta (206.5–215.5) ----------
+      slide("s17", 206.5, 215.5);
+      on("#s17-ov", 206.6); on("#s17-tt", 206.8, 0.8);
+      line("#s17-ln", 207.4, 2.2);
+      [1, 2, 3].forEach((n, i) => {
+        const at = 207.6 + i * 0.75;
+        tl.fromTo("#s17-d" + n, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2)" }, at);
+        on("#s17-h" + n, at + 0.2, 0.8);
+      });
+      on("#s17-on", 210.0);
+      // pulso en la etapa actual (01)
+      tl.fromTo("#s17-rg", { scale: 1, opacity: 0.55 }, { scale: 2.6, opacity: 0, duration: 1.4, ease: "sine.out", repeat: 3, repeatDelay: 0.35 }, 210.2);
+
+      // ---------- 18 · Compromisos (215.5–225.5) ----------
+      slide("s18", 215.5, 225.5);
+      on("#s18-ov", 215.6); on("#s18-tt", 215.8, 0.8);
+      reveal("#s18-img", 216.0, "u", 1.4);
+      drift("#s18-im", 216.0, 225.5, 1.12, 1.0);
+      ["#s18-l0", "#s18-l1", "#s18-l2", "#s18-l3"].forEach((s, i) => line(s, 216.4 + i * 0.22, 1.0));
+      [1, 2, 3].forEach((n, i) => on("#s18-i" + n, 217.0 + i * 0.8, 0.8));
+
+      // ---------- 19 · Acuerdos 2016 (225.5–240.5) ----------
+      slide("s19", 225.5, 240.5, 0.35, 0);
+      on("#s19-tt", 225.7, 0.9); on("#s19-logo", 226.0);
+      on("#tr0", 226.6, 0.7);
+      [1, 2, 3, 4, 5, 6].forEach((n, i) => on("#tr" + n, 227.4 + i * 1.1, 0.8));
+      wipe(240.5);
+
+      // ---------- 20 · Cierre (240.5–250.5) ----------
+      slide("s20", 240.5, 250.5, 0.01, 0);
+      drift("#s20-im", 240.5, 250.5, 1.12, 1.02, 0, 0, 2, 0);
+      on("#s20-vl", 241.0, 0.9); on("#s20-mk", 241.2); on("#s20-tt", 241.4, 1.0); on("#s20-tg", 242.2, 0.9);
+      line("#s20-ln", 242.6, 1.2); on("#s20-ft", 243.2); on("#s20-logo", 243.6);
+      // fundido final a blanco: el video empieza desde blanco y puede repetirse en bucle
+      tl.to("#white", { opacity: 1, duration: 1.0, ease: "sine.inOut" }, TOTAL - 1.0);
+
+      tl.set({}, {}, TOTAL);
+      window.__timelines["world"] = tl;
+
+      // ---------- contadores (dependen solo del tiempo) ----------
+      const CNT = [["n1", 35, ""], ["n2", 45, ""], ["n3", 29, ""], ["n4", 385, "M"]];
+      const ease = (k) => 1 - Math.pow(1 - k, 3);
+      function renderAt(t) {
+        CNT.forEach(([id, v, suf], i) => {
+          const a = 9.7 + i * 0.22, k = Math.min(1, Math.max(0, (t - a) / 1.6));
+          $(id).textContent = Math.round(v * ease(k)) + suf;
+        });
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      tl.eventCallback("onUpdate", () => renderAt(tl.time()));
+      document.fonts.ready.then(() => renderAt(tl.time()));
+      renderAt(0);
+    })();
+  </script>
+</template>

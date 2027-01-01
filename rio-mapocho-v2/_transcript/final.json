@@ -1,0 +1,762 @@
+[
+ {
+  "text": "Una",
+  "start": 0.4,
+  "end": 0.66
+ },
+ {
+  "text": "minera",
+  "start": 0.66,
+  "end": 0.96
+ },
+ {
+  "text": "contaminó",
+  "start": 0.96,
+  "end": 1.46
+ },
+ {
+  "text": "el",
+  "start": 1.46,
+  "end": 1.62
+ },
+ {
+  "text": "río",
+  "start": 1.62,
+  "end": 1.86
+ },
+ {
+  "text": "que",
+  "start": 1.86,
+  "end": 2.02
+ },
+ {
+  "text": "da",
+  "start": 2.02,
+  "end": 2.26
+ },
+ {
+  "text": "agua",
+  "start": 2.26,
+  "end": 2.6
+ },
+ {
+  "text": "a",
+  "start": 2.6,
+  "end": 2.8
+ },
+ {
+  "text": "parte",
+  "start": 2.8,
+  "end": 3
+ },
+ {
+  "text": "de",
+  "start": 3,
+  "end": 3.22
+ },
+ {
+  "text": "Santiago.",
+  "start": 3.22,
+  "end": 3.64
+ },
+ {
+  "text": "¿Te",
+  "start": 4.06,
+  "end": 4.28
+ },
+ {
+  "text": "enteraste?",
+  "start": 4.28,
+  "end": 4.72
+ },
+ {
+  "text": "Porque",
+  "start": 5.26,
+  "end": 5.58
+ },
+ {
+  "text": "el",
+  "start": 5.58,
+  "end": 5.8
+ },
+ {
+  "text": "25",
+  "start": 5.8,
+  "end": 6.34
+ },
+ {
+  "text": "de",
+  "start": 6.34,
+  "end": 6.56
+ },
+ {
+  "text": "noviembre,",
+  "start": 6.56,
+  "end": 6.9
+ },
+ {
+  "text": "una",
+  "start": 7.1,
+  "end": 7.2
+ },
+ {
+  "text": "falla",
+  "start": 7.2,
+  "end": 7.52
+ },
+ {
+  "text": "eléctrica",
+  "start": 7.52,
+  "end": 8
+ },
+ {
+  "text": "en",
+  "start": 8,
+  "end": 8.28
+ },
+ {
+  "text": "la",
+  "start": 8.28,
+  "end": 8.44
+ },
+ {
+  "text": "minera",
+  "start": 8.44,
+  "end": 8.58
+ },
+ {
+  "text": "Los",
+  "start": 8.58,
+  "end": 8.76
+ },
+ {
+  "text": "Bronces,",
+  "start": 8.76,
+  "end": 9.2
+ },
+ {
+  "text": "mina",
+  "start": 9.54,
+  "end": 9.76
+ },
+ {
+  "text": "de",
+  "start": 9.76,
+  "end": 10.02
+ },
+ {
+  "text": "Anglo",
+  "start": 10.02,
+  "end": 10.26
+ },
+ {
+  "text": "American,",
+  "start": 10.26,
+  "end": 10.72
+ },
+ {
+  "text": "hizo",
+  "start": 11.16,
+  "end": 11.34
+ },
+ {
+  "text": "rebalsar",
+  "start": 11.34,
+  "end": 11.88
+ },
+ {
+  "text": "piscinas",
+  "start": 11.88,
+  "end": 12.4
+ },
+ {
+  "text": "con",
+  "start": 12.4,
+  "end": 12.68
+ },
+ {
+  "text": "solución",
+  "start": 12.68,
+  "end": 13.28
+ },
+ {
+  "text": "ácida",
+  "start": 13.28,
+  "end": 13.74
+ },
+ {
+  "text": "para",
+  "start": 13.74,
+  "end": 14.08
+ },
+ {
+  "text": "extraer",
+  "start": 14.08,
+  "end": 14.48
+ },
+ {
+  "text": "cobre.",
+  "start": 14.48,
+  "end": 15.2
+ },
+ {
+  "text": "Parte",
+  "start": 15.54,
+  "end": 15.9
+ },
+ {
+  "text": "llegó",
+  "start": 15.9,
+  "end": 16.36
+ },
+ {
+  "text": "al",
+  "start": 16.36,
+  "end": 16.56
+ },
+ {
+  "text": "río",
+  "start": 16.56,
+  "end": 16.8
+ },
+ {
+  "text": "San",
+  "start": 16.8,
+  "end": 17.04
+ },
+ {
+  "text": "Francisco,",
+  "start": 17.04,
+  "end": 17.56
+ },
+ {
+  "text": "que",
+  "start": 17.72,
+  "end": 17.98
+ },
+ {
+  "text": "alimenta",
+  "start": 17.98,
+  "end": 18.56
+ },
+ {
+  "text": "al",
+  "start": 18.56,
+  "end": 18.72
+ },
+ {
+  "text": "río",
+  "start": 18.72,
+  "end": 18.88
+ },
+ {
+  "text": "Mapocho.",
+  "start": 18.88,
+  "end": 19.58
+ },
+ {
+  "text": "Resultado,",
+  "start": 20.32,
+  "end": 20.88
+ },
+ {
+  "text": "Aguas",
+  "start": 21.12,
+  "end": 21.34
+ },
+ {
+  "text": "Andinas",
+  "start": 21.34,
+  "end": 21.72
+ },
+ {
+  "text": "detuvo",
+  "start": 21.72,
+  "end": 22.12
+ },
+ {
+  "text": "seis",
+  "start": 22.12,
+  "end": 22.44
+ },
+ {
+  "text": "de",
+  "start": 22.44,
+  "end": 22.58
+ },
+ {
+  "text": "sus",
+  "start": 22.58,
+  "end": 22.76
+ },
+ {
+  "text": "ocho",
+  "start": 22.76,
+  "end": 23.04
+ },
+ {
+  "text": "plantas",
+  "start": 23.04,
+  "end": 23.48
+ },
+ {
+  "text": "que",
+  "start": 23.48,
+  "end": 23.7
+ },
+ {
+  "text": "abastecen",
+  "start": 23.7,
+  "end": 24.2
+ },
+ {
+  "text": "a",
+  "start": 24.2,
+  "end": 24.32
+ },
+ {
+  "text": "Lo",
+  "start": 24.32,
+  "end": 24.42
+ },
+ {
+  "text": "Barnechea,",
+  "start": 24.42,
+  "end": 25.02
+ },
+ {
+  "text": "Vitacura",
+  "start": 25.08,
+  "end": 25.6
+ },
+ {
+  "text": "y",
+  "start": 25.6,
+  "end": 25.88
+ },
+ {
+  "text": "Las",
+  "start": 25.88,
+  "end": 26.14
+ },
+ {
+  "text": "Condes.",
+  "start": 26.14,
+  "end": 26.8
+ },
+ {
+  "text": "El",
+  "start": 26.96,
+  "end": 27.2
+ },
+ {
+  "text": "agua",
+  "start": 27.2,
+  "end": 27.34
+ },
+ {
+  "text": "sigue",
+  "start": 27.34,
+  "end": 27.66
+ },
+ {
+  "text": "llegando",
+  "start": 27.66,
+  "end": 28.02
+ },
+ {
+  "text": "desde",
+  "start": 28.02,
+  "end": 28.22
+ },
+ {
+  "text": "el",
+  "start": 28.22,
+  "end": 28.38
+ },
+ {
+  "text": "río",
+  "start": 28.38,
+  "end": 28.52
+ },
+ {
+  "text": "Maipo,",
+  "start": 28.52,
+  "end": 28.92
+ },
+ {
+  "text": "y",
+  "start": 29.04,
+  "end": 29.14
+ },
+ {
+  "text": "la",
+  "start": 29.14,
+  "end": 29.38
+ },
+ {
+  "text": "sanitaria",
+  "start": 29.38,
+  "end": 29.82
+ },
+ {
+  "text": "asegura",
+  "start": 29.82,
+  "end": 30.26
+ },
+ {
+  "text": "que",
+  "start": 30.26,
+  "end": 30.56
+ },
+ {
+  "text": "cumple",
+  "start": 30.56,
+  "end": 30.82
+ },
+ {
+  "text": "la",
+  "start": 30.82,
+  "end": 31
+ },
+ {
+  "text": "norma.",
+  "start": 31,
+  "end": 31.66
+ },
+ {
+  "text": "La",
+  "start": 31.84,
+  "end": 32.02
+ },
+ {
+  "text": "Superintendencia",
+  "start": 32.02,
+  "end": 32.76
+ },
+ {
+  "text": "ya",
+  "start": 32.76,
+  "end": 33.02
+ },
+ {
+  "text": "fiscalizó",
+  "start": 33.02,
+  "end": 33.56
+ },
+ {
+  "text": "la",
+  "start": 33.56,
+  "end": 33.74
+ },
+ {
+  "text": "mina",
+  "start": 33.74,
+  "end": 33.9
+ },
+ {
+  "text": "siete",
+  "start": 33.9,
+  "end": 34.4
+ },
+ {
+  "text": "veces,",
+  "start": 34.4,
+  "end": 34.84
+ },
+ {
+  "text": "y",
+  "start": 35.2,
+  "end": 35.32
+ },
+ {
+  "text": "vecinos",
+  "start": 35.32,
+  "end": 35.74
+ },
+ {
+  "text": "la",
+  "start": 35.74,
+  "end": 36.18
+ },
+ {
+  "text": "denunciaron.",
+  "start": 36.18,
+  "end": 36.74
+ },
+ {
+  "text": "Si",
+  "start": 37.1,
+  "end": 37.28
+ },
+ {
+  "text": "hay",
+  "start": 37.28,
+  "end": 37.42
+ },
+ {
+  "text": "responsables",
+  "start": 37.42,
+  "end": 37.98
+ },
+ {
+  "text": "penales,",
+  "start": 37.98,
+  "end": 38.42
+ },
+ {
+  "text": "podrían",
+  "start": 38.46,
+  "end": 38.84
+ },
+ {
+  "text": "enfrentar",
+  "start": 38.84,
+  "end": 39.42
+ },
+ {
+  "text": "hasta",
+  "start": 39.42,
+  "end": 39.68
+ },
+ {
+  "text": "cinco",
+  "start": 39.68,
+  "end": 40.02
+ },
+ {
+  "text": "años",
+  "start": 40.02,
+  "end": 40.22
+ },
+ {
+  "text": "de",
+  "start": 40.22,
+  "end": 40.42
+ },
+ {
+  "text": "cárcel.",
+  "start": 40.42,
+  "end": 40.8
+ },
+ {
+  "text": "El",
+  "start": 41.32,
+  "end": 41.5
+ },
+ {
+  "text": "gobernador",
+  "start": 41.5,
+  "end": 41.98
+ },
+ {
+  "text": "Claudio",
+  "start": 41.98,
+  "end": 42.32
+ },
+ {
+  "text": "Orrego",
+  "start": 42.32,
+  "end": 42.62
+ },
+ {
+  "text": "advirtió",
+  "start": 42.62,
+  "end": 43.3
+ },
+ {
+  "text": "que",
+  "start": 43.3,
+  "end": 43.66
+ },
+ {
+  "text": "Santiago",
+  "start": 43.66,
+  "end": 44.16
+ },
+ {
+  "text": "podría",
+  "start": 44.16,
+  "end": 44.6
+ },
+ {
+  "text": "racionar",
+  "start": 44.6,
+  "end": 45.04
+ },
+ {
+  "text": "el",
+  "start": 45.04,
+  "end": 45.22
+ },
+ {
+  "text": "agua",
+  "start": 45.22,
+  "end": 45.36
+ },
+ {
+  "text": "por",
+  "start": 45.36,
+  "end": 45.68
+ },
+ {
+  "text": "primera",
+  "start": 45.68,
+  "end": 46
+ },
+ {
+  "text": "vez",
+  "start": 46,
+  "end": 46.28
+ },
+ {
+  "text": "en",
+  "start": 46.28,
+  "end": 46.48
+ },
+ {
+  "text": "su",
+  "start": 46.48,
+  "end": 46.64
+ },
+ {
+  "text": "historia.",
+  "start": 46.64,
+  "end": 47.04
+ },
+ {
+  "text": "Racionar",
+  "start": 47.56,
+  "end": 48.08
+ },
+ {
+  "text": "es",
+  "start": 48.08,
+  "end": 48.28
+ },
+ {
+  "text": "repartirla",
+  "start": 48.28,
+  "end": 48.9
+ },
+ {
+  "text": "por",
+  "start": 48.9,
+  "end": 49.12
+ },
+ {
+  "text": "turnos.",
+  "start": 49.12,
+  "end": 49.78
+ },
+ {
+  "text": "Cortes",
+  "start": 49.94,
+  "end": 50.28
+ },
+ {
+  "text": "programados",
+  "start": 50.28,
+  "end": 50.8
+ },
+ {
+  "text": "por",
+  "start": 50.8,
+  "end": 50.98
+ },
+ {
+  "text": "sector.",
+  "start": 50.98,
+  "end": 51.32
+ },
+ {
+  "text": "El",
+  "start": 52.02,
+  "end": 52.16
+ },
+ {
+  "text": "Gobierno",
+  "start": 52.16,
+  "end": 52.48
+ },
+ {
+  "text": "lo",
+  "start": 52.48,
+  "end": 52.74
+ },
+ {
+  "text": "descarta.",
+  "start": 52.74,
+  "end": 53.14
+ },
+ {
+  "text": "Pero,",
+  "start": 53.4,
+  "end": 54
+ },
+ {
+  "text": "¿tú",
+  "start": 54.2,
+  "end": 54.68
+ },
+ {
+  "text": "estarías",
+  "start": 54.68,
+  "end": 55.1
+ },
+ {
+  "text": "dispuesto",
+  "start": 55.1,
+  "end": 55.58
+ },
+ {
+  "text": "a",
+  "start": 55.58,
+  "end": 55.72
+ },
+ {
+  "text": "quedarte",
+  "start": 55.72,
+  "end": 56.1
+ },
+ {
+  "text": "sin",
+  "start": 56.1,
+  "end": 56.48
+ },
+ {
+  "text": "agua",
+  "start": 56.48,
+  "end": 56.82
+ },
+ {
+  "text": "por",
+  "start": 56.82,
+  "end": 57.08
+ },
+ {
+  "text": "una",
+  "start": 57.08,
+  "end": 57.4
+ },
+ {
+  "text": "contaminación",
+  "start": 57.4,
+  "end": 58.1
+ },
+ {
+  "text": "que",
+  "start": 58.1,
+  "end": 58.32
+ },
+ {
+  "text": "no",
+  "start": 58.32,
+  "end": 58.54
+ },
+ {
+  "text": "provocaste?",
+  "start": 58.54,
+  "end": 59
+ }
+]

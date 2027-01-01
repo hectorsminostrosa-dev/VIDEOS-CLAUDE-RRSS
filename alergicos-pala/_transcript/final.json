@@ -1,0 +1,777 @@
+[
+ {
+  "text": "Atención,",
+  "start": 2.65,
+  "end": 3.18
+ },
+ {
+  "text": "Chile:",
+  "start": 3.36,
+  "end": 3.56
+ },
+ {
+  "text": "Denuncian",
+  "start": 3.84,
+  "end": 4.32
+ },
+ {
+  "text": "que",
+  "start": 4.32,
+  "end": 4.48
+ },
+ {
+  "text": "quieren",
+  "start": 4.48,
+  "end": 4.68
+ },
+ {
+  "text": "hacer",
+  "start": 4.68,
+  "end": 5.12
+ },
+ {
+  "text": "trabajar",
+  "start": 5.12,
+  "end": 5.44
+ },
+ {
+  "text": "al",
+  "start": 5.44,
+  "end": 5.62
+ },
+ {
+  "text": "Congreso…",
+  "start": 5.62,
+  "end": 6.22
+ },
+ {
+  "text": "un",
+  "start": 6.22,
+  "end": 6.92
+ },
+ {
+  "text": "día",
+  "start": 6.92,
+  "end": 7.22
+ },
+ {
+  "text": "jueves.",
+  "start": 7.22,
+  "end": 7.8
+ },
+ {
+  "text": "El",
+  "start": 8.24,
+  "end": 8.4
+ },
+ {
+  "text": "senador",
+  "start": 8.4,
+  "end": 8.78
+ },
+ {
+  "text": "Vlado",
+  "start": 8.78,
+  "end": 9.2
+ },
+ {
+  "text": "Mirosevic",
+  "start": 9.2,
+  "end": 9.76
+ },
+ {
+  "text": "citó",
+  "start": 9.76,
+  "end": 10.2
+ },
+ {
+  "text": "a",
+  "start": 10.2,
+  "end": 10.36
+ },
+ {
+  "text": "sesión",
+  "start": 10.36,
+  "end": 10.96
+ },
+ {
+  "text": "el",
+  "start": 10.96,
+  "end": 11.22
+ },
+ {
+  "text": "24",
+  "start": 11.22,
+  "end": 11.68
+ },
+ {
+  "text": "de",
+  "start": 11.68,
+  "end": 11.9
+ },
+ {
+  "text": "diciembre",
+  "start": 11.9,
+  "end": 12.3
+ },
+ {
+  "text": "por",
+  "start": 12.3,
+  "end": 12.62
+ },
+ {
+  "text": "la",
+  "start": 12.62,
+  "end": 12.86
+ },
+ {
+  "text": "reforma",
+  "start": 12.86,
+  "end": 13.36
+ },
+ {
+  "text": "migratoria.",
+  "start": 13.36,
+  "end": 14.32
+ },
+ {
+  "text": "Instantáneamente",
+  "start": 14.78,
+  "end": 15.56
+ },
+ {
+  "text": "reaccionaron",
+  "start": 15.56,
+  "end": 16.34
+ },
+ {
+  "text": "todo",
+  "start": 16.34,
+  "end": 16.56
+ },
+ {
+  "text": "el",
+  "start": 16.56,
+  "end": 16.68
+ },
+ {
+  "text": "mundo,",
+  "start": 16.68,
+  "end": 16.96
+ },
+ {
+  "text": "catalogándolo",
+  "start": 17.1,
+  "end": 17.68
+ },
+ {
+  "text": "como",
+  "start": 17.68,
+  "end": 18.04
+ },
+ {
+  "text": "«El",
+  "start": 18.04,
+  "end": 18.36
+ },
+ {
+  "text": "Grinch",
+  "start": 18.36,
+  "end": 18.76
+ },
+ {
+  "text": "llegó",
+  "start": 18.76,
+  "end": 19.24
+ },
+ {
+  "text": "al",
+  "start": 19.24,
+  "end": 19.56
+ },
+ {
+  "text": "Senado».",
+  "start": 19.56,
+  "end": 20.68
+ },
+ {
+  "text": "Especialmente",
+  "start": 20.68,
+  "end": 21.32
+ },
+ {
+  "text": "el",
+  "start": 21.32,
+  "end": 21.44
+ },
+ {
+  "text": "diputado",
+  "start": 21.44,
+  "end": 21.82
+ },
+ {
+  "text": "Agustín",
+  "start": 21.82,
+  "end": 22.22
+ },
+ {
+  "text": "Romero",
+  "start": 22.22,
+  "end": 22.48
+ },
+ {
+  "text": "del",
+  "start": 22.48,
+  "end": 22.64
+ },
+ {
+  "text": "Partido",
+  "start": 22.64,
+  "end": 23.08
+ },
+ {
+  "text": "Republicano",
+  "start": 23.08,
+  "end": 23.7
+ },
+ {
+  "text": "dice",
+  "start": 23.7,
+  "end": 24.2
+ },
+ {
+  "text": "que",
+  "start": 24.2,
+  "end": 24.6
+ },
+ {
+  "text": "los",
+  "start": 24.6,
+  "end": 24.78
+ },
+ {
+  "text": "funcionarios",
+  "start": 24.78,
+  "end": 25.24
+ },
+ {
+  "text": "también",
+  "start": 25.24,
+  "end": 25.82
+ },
+ {
+  "text": "tienen",
+  "start": 25.82,
+  "end": 26.24
+ },
+ {
+  "text": "familia.",
+  "start": 26.24,
+  "end": 26.7
+ },
+ {
+  "text": "Y",
+  "start": 26.7,
+  "end": 27
+ },
+ {
+  "text": "es",
+  "start": 27,
+  "end": 27.16
+ },
+ {
+  "text": "verdad,",
+  "start": 27.16,
+  "end": 27.58
+ },
+ {
+  "text": "también",
+  "start": 28.02,
+  "end": 28.3
+ },
+ {
+  "text": "tienen",
+  "start": 28.3,
+  "end": 28.52
+ },
+ {
+  "text": "familia",
+  "start": 28.52,
+  "end": 28.9
+ },
+ {
+  "text": "la",
+  "start": 28.9,
+  "end": 29.14
+ },
+ {
+  "text": "cajera,",
+  "start": 29.14,
+  "end": 29.62
+ },
+ {
+  "text": "el",
+  "start": 29.86,
+  "end": 29.96
+ },
+ {
+  "text": "chofer",
+  "start": 29.96,
+  "end": 30.24
+ },
+ {
+  "text": "de",
+  "start": 30.24,
+  "end": 30.36
+ },
+ {
+  "text": "la",
+  "start": 30.36,
+  "end": 30.52
+ },
+ {
+  "text": "micro,",
+  "start": 30.52,
+  "end": 30.8
+ },
+ {
+  "text": "la",
+  "start": 31,
+  "end": 31.22
+ },
+ {
+  "text": "enfermera",
+  "start": 31.22,
+  "end": 31.62
+ },
+ {
+  "text": "y",
+  "start": 31.62,
+  "end": 31.8
+ },
+ {
+  "text": "el",
+  "start": 31.8,
+  "end": 31.96
+ },
+ {
+  "text": "guardia",
+  "start": 31.96,
+  "end": 32.2
+ },
+ {
+  "text": "del",
+  "start": 32.2,
+  "end": 32.34
+ },
+ {
+  "text": "mall.",
+  "start": 32.34,
+  "end": 32.52
+ },
+ {
+  "text": "¿Pero",
+  "start": 33.12,
+  "end": 33.58
+ },
+ {
+  "text": "dónde",
+  "start": 33.58,
+  "end": 34
+ },
+ {
+  "text": "va",
+  "start": 34,
+  "end": 34.24
+ },
+ {
+  "text": "a",
+  "start": 34.24,
+  "end": 34.38
+ },
+ {
+  "text": "estar",
+  "start": 34.38,
+  "end": 34.42
+ },
+ {
+  "text": "mucha",
+  "start": 34.42,
+  "end": 34.82
+ },
+ {
+  "text": "de",
+  "start": 34.82,
+  "end": 35
+ },
+ {
+  "text": "esa",
+  "start": 35,
+  "end": 35.14
+ },
+ {
+  "text": "gente",
+  "start": 35.14,
+  "end": 35.38
+ },
+ {
+  "text": "el",
+  "start": 35.38,
+  "end": 35.58
+ },
+ {
+  "text": "día",
+  "start": 35.58,
+  "end": 35.76
+ },
+ {
+  "text": "24?",
+  "start": 35.76,
+  "end": 36.36
+ },
+ {
+  "text": "Sí,",
+  "start": 37.02,
+  "end": 37.4
+ },
+ {
+  "text": "en",
+  "start": 37.74,
+  "end": 37.88
+ },
+ {
+  "text": "la",
+  "start": 37.88,
+  "end": 38.02
+ },
+ {
+  "text": "pega,",
+  "start": 38.02,
+  "end": 38.24
+ },
+ {
+  "text": "porque",
+  "start": 38.8,
+  "end": 39.24
+ },
+ {
+  "text": "el",
+  "start": 39.24,
+  "end": 39.44
+ },
+ {
+  "text": "24",
+  "start": 39.44,
+  "end": 39.9
+ },
+ {
+  "text": "sigue",
+  "start": 39.9,
+  "end": 40.2
+ },
+ {
+  "text": "siendo",
+  "start": 40.2,
+  "end": 40.56
+ },
+ {
+  "text": "día",
+  "start": 40.56,
+  "end": 40.84
+ },
+ {
+  "text": "hábil,",
+  "start": 40.84,
+  "end": 41.22
+ },
+ {
+  "text": "la",
+  "start": 41.5,
+  "end": 41.62
+ },
+ {
+  "text": "Navidad",
+  "start": 41.62,
+  "end": 42
+ },
+ {
+  "text": "en",
+  "start": 42,
+  "end": 42.24
+ },
+ {
+  "text": "estricto",
+  "start": 42.24,
+  "end": 42.52
+ },
+ {
+  "text": "rigor",
+  "start": 42.52,
+  "end": 42.78
+ },
+ {
+  "text": "es",
+  "start": 42.78,
+  "end": 43.1
+ },
+ {
+  "text": "el",
+  "start": 43.1,
+  "end": 43.22
+ },
+ {
+  "text": "25,",
+  "start": 43.22,
+  "end": 43.8
+ },
+ {
+  "text": "sale",
+  "start": 44,
+  "end": 44.32
+ },
+ {
+  "text": "en",
+  "start": 44.32,
+  "end": 44.62
+ },
+ {
+  "text": "rojo",
+  "start": 44.62,
+  "end": 44.76
+ },
+ {
+  "text": "en",
+  "start": 44.76,
+  "end": 44.88
+ },
+ {
+  "text": "el",
+  "start": 44.88,
+  "end": 45.02
+ },
+ {
+  "text": "calendario",
+  "start": 45.02,
+  "end": 45.32
+ },
+ {
+  "text": "por",
+  "start": 45.32,
+  "end": 45.5
+ },
+ {
+  "text": "si",
+  "start": 45.5,
+  "end": 45.62
+ },
+ {
+  "text": "quieren",
+  "start": 45.62,
+  "end": 45.76
+ },
+ {
+  "text": "revisar.",
+  "start": 45.76,
+  "end": 46.54
+ },
+ {
+  "text": "Así",
+  "start": 46.8,
+  "end": 46.96
+ },
+ {
+  "text": "que",
+  "start": 46.96,
+  "end": 47.22
+ },
+ {
+  "text": "si",
+  "start": 47.22,
+  "end": 47.4
+ },
+ {
+  "text": "a",
+  "start": 47.4,
+  "end": 47.44
+ },
+ {
+  "text": "alguien",
+  "start": 47.44,
+  "end": 47.68
+ },
+ {
+  "text": "le",
+  "start": 47.68,
+  "end": 47.9
+ },
+ {
+  "text": "salen",
+  "start": 47.9,
+  "end": 48.14
+ },
+ {
+  "text": "ronchas",
+  "start": 48.14,
+  "end": 48.56
+ },
+ {
+  "text": "por",
+  "start": 48.56,
+  "end": 48.82
+ },
+ {
+  "text": "sesionar",
+  "start": 48.82,
+  "end": 49.26
+ },
+ {
+  "text": "un",
+  "start": 49.26,
+  "end": 49.46
+ },
+ {
+  "text": "día",
+  "start": 49.46,
+  "end": 49.62
+ },
+ {
+  "text": "24,",
+  "start": 49.62,
+  "end": 50.24
+ },
+ {
+  "text": "no",
+  "start": 50.86,
+  "end": 50.92
+ },
+ {
+  "text": "le",
+  "start": 50.94,
+  "end": 51.12
+ },
+ {
+  "text": "eches",
+  "start": 51.12,
+  "end": 51.28
+ },
+ {
+  "text": "la",
+  "start": 51.28,
+  "end": 51.46
+ },
+ {
+  "text": "culpa",
+  "start": 51.46,
+  "end": 51.64
+ },
+ {
+  "text": "al",
+  "start": 51.64,
+  "end": 51.8
+ },
+ {
+  "text": "Grinch.",
+  "start": 51.8,
+  "end": 51.98
+ },
+ {
+  "text": "Eso",
+  "start": 52.45,
+  "end": 52.72
+ },
+ {
+  "text": "es",
+  "start": 52.72,
+  "end": 52.98
+ },
+ {
+  "text": "básicamente",
+  "start": 52.98,
+  "end": 53.82
+ },
+ {
+  "text": "alergia",
+  "start": 53.82,
+  "end": 54.36
+ },
+ {
+  "text": "a",
+  "start": 54.36,
+  "end": 54.46
+ },
+ {
+  "text": "la",
+  "start": 54.46,
+  "end": 54.54
+ },
+ {
+  "text": "pala.",
+  "start": 54.54,
+  "end": 54.65
+ },
+ {
+  "text": "¿Y",
+  "start": 55.27,
+  "end": 55.48
+ },
+ {
+  "text": "cuál",
+  "start": 55.48,
+  "end": 55.56
+ },
+ {
+  "text": "sería",
+  "start": 55.56,
+  "end": 55.8
+ },
+ {
+  "text": "el",
+  "start": 55.8,
+  "end": 55.96
+ },
+ {
+  "text": "tratamiento?",
+  "start": 55.96,
+  "end": 56.52
+ },
+ {
+  "text": "Marcar",
+  "start": 56.88,
+  "end": 57.2
+ },
+ {
+  "text": "tarjeta",
+  "start": 57.2,
+  "end": 57.74
+ },
+ {
+  "text": "y",
+  "start": 57.74,
+  "end": 58.04
+ },
+ {
+  "text": "feliz",
+  "start": 58.04,
+  "end": 58.28
+ },
+ {
+  "text": "Navidad,",
+  "start": 58.28,
+  "end": 58.59
+ },
+ {
+  "text": "pero",
+  "start": 59.38,
+  "end": 59.44
+ },
+ {
+  "text": "el",
+  "start": 59.44,
+  "end": 59.58
+ },
+ {
+  "text": "25.",
+  "start": 59.58,
+  "end": 59.98
+ }
+]

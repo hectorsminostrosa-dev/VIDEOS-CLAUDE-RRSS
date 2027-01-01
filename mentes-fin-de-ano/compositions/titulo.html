@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "Titulo"; src: local("Times New Roman Bold Italic"), local("TimesNewRomanPS-BoldItalicMT"); }
+    @font-face { font-family: "Subs"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; }
+    @font-face { font-family: "Baloo"; src: url("assets/fonts/Baloo2-800.woff2") format("woff2"); font-weight: 400 800; }
+    @font-face { font-family: "Mano"; src: url("assets/fonts/PatrickHand-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #tit { position: absolute; left: 0; right: 0; top: 780px; text-align: center; font-family: "Titulo", serif; font-size: 92px; line-height: 84px; letter-spacing: -0.05em; color: #fbf3a6; text-shadow: 0 3px 24px rgba(0, 0, 0, 0.7), 0 1px 5px rgba(0, 0, 0, 0.55); white-space: nowrap; }
+    #som { position: absolute; left: 0; top: 520px; width: 1080px; height: 700px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0)); }
+    #bri { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)); }
+  </style>
+  <div id="root" data-composition-id="titulo" data-start="0" data-duration="3.950" data-width="1080" data-height="1920">
+    <div id="caja"><div id="som" data-layout-ignore></div><div id="tit">Todo proceso<br />comienza con un saludo</div>
+    <svg id="bri" viewBox="0 0 1080 1920" data-layout-ignore><path class="est" d="M300 754Q304.32 773.68 324 778Q304.32 782.32 300 802Q295.68 782.32 276 778Q295.68 773.68 300 754Z" fill="#fbf3a6" /><path class="est" d="M264 811Q265.98 820.02 275 822Q265.98 823.98 264 833Q262.02 823.98 253 822Q262.02 820.02 264 811Z" fill="#fbf3a6" /><path class="est" d="M850 955Q853.06 968.94 867 972Q853.06 975.06 850 989Q846.94 975.06 833 972Q846.94 968.94 850 955Z" fill="#fbf3a6" /></svg></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#caja", { scale: 1, transformOrigin: "50% 48%" }, { scale: 1.04, duration: 3.95, ease: "none" }, 0);
+      tl.fromTo("#bri .est", { scale: 0.55, opacity: 0.5, transformOrigin: "50% 50%" }, { scale: 1.1, opacity: 1, duration: 0.6, stagger: { each: 0.22, repeat: 5, yoyo: true }, ease: "sine.inOut" }, 0);
+      tl.to("#caja", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 3.480);
+      tl.set({}, {}, 3.950);
+      window.__timelines["titulo"] = tl;
+    })();
+  </script>
+</template>

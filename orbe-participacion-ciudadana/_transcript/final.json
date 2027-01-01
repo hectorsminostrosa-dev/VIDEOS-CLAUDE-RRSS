@@ -1,0 +1,502 @@
+[
+ {
+  "text": "Un",
+  "start": 0,
+  "end": 0.7
+ },
+ {
+  "text": "vecino",
+  "start": 0.7,
+  "end": 1.1
+ },
+ {
+  "text": "puede",
+  "start": 1.1,
+  "end": 1.36
+ },
+ {
+  "text": "hacerle",
+  "start": 1.36,
+  "end": 1.96
+ },
+ {
+  "text": "observaciones",
+  "start": 1.96,
+  "end": 2.4
+ },
+ {
+  "text": "a",
+  "start": 2.4,
+  "end": 2.7
+ },
+ {
+  "text": "un",
+  "start": 2.7,
+  "end": 2.88
+ },
+ {
+  "text": "megaproyecto",
+  "start": 2.88,
+  "end": 3.76
+ },
+ {
+  "text": "y",
+  "start": 3.76,
+  "end": 3.98
+ },
+ {
+  "text": "el",
+  "start": 3.98,
+  "end": 4.24
+ },
+ {
+  "text": "Estado",
+  "start": 4.24,
+  "end": 4.56
+ },
+ {
+  "text": "tiene",
+  "start": 4.56,
+  "end": 4.96
+ },
+ {
+  "text": "que",
+  "start": 4.96,
+  "end": 5.24
+ },
+ {
+  "text": "responderle.",
+  "start": 5.24,
+  "end": 6.04
+ },
+ {
+  "text": "Se",
+  "start": 6.22,
+  "end": 6.38
+ },
+ {
+  "text": "llama",
+  "start": 6.38,
+  "end": 6.64
+ },
+ {
+  "text": "participación",
+  "start": 6.64,
+  "end": 7.6
+ },
+ {
+  "text": "ciudadana",
+  "start": 7.6,
+  "end": 8.24
+ },
+ {
+  "text": "y",
+  "start": 8.24,
+  "end": 8.5
+ },
+ {
+  "text": "es",
+  "start": 8.5,
+  "end": 8.7
+ },
+ {
+  "text": "parte",
+  "start": 8.7,
+  "end": 8.94
+ },
+ {
+  "text": "de",
+  "start": 8.94,
+  "end": 9.12
+ },
+ {
+  "text": "la",
+  "start": 9.12,
+  "end": 9.22
+ },
+ {
+  "text": "evaluación",
+  "start": 9.22,
+  "end": 9.58
+ },
+ {
+  "text": "ambiental",
+  "start": 9.58,
+  "end": 10.06
+ },
+ {
+  "text": "de",
+  "start": 10.06,
+  "end": 10.28
+ },
+ {
+  "text": "proyectos",
+  "start": 10.28,
+  "end": 10.66
+ },
+ {
+  "text": "en",
+  "start": 10.66,
+  "end": 10.84
+ },
+ {
+  "text": "Chile.",
+  "start": 10.84,
+  "end": 11.06
+ },
+ {
+  "text": "En",
+  "start": 12.04,
+  "end": 12.04
+ },
+ {
+  "text": "un",
+  "start": 12.04,
+  "end": 12.22
+ },
+ {
+  "text": "Estudio",
+  "start": 12.22,
+  "end": 12.48
+ },
+ {
+  "text": "de",
+  "start": 12.48,
+  "end": 12.64
+ },
+ {
+  "text": "impacto",
+  "start": 12.64,
+  "end": 12.92
+ },
+ {
+  "text": "ambiental,",
+  "start": 12.92,
+  "end": 13.66
+ },
+ {
+  "text": "cualquier",
+  "start": 13.98,
+  "end": 14.16
+ },
+ {
+  "text": "persona",
+  "start": 14.16,
+  "end": 14.62
+ },
+ {
+  "text": "u",
+  "start": 14.62,
+  "end": 14.9
+ },
+ {
+  "text": "organización",
+  "start": 14.9,
+  "end": 15.54
+ },
+ {
+  "text": "tiene",
+  "start": 15.54,
+  "end": 15.88
+ },
+ {
+  "text": "60",
+  "start": 15.88,
+  "end": 16.4
+ },
+ {
+  "text": "días",
+  "start": 16.4,
+  "end": 16.72
+ },
+ {
+  "text": "hábiles",
+  "start": 16.72,
+  "end": 17.14
+ },
+ {
+  "text": "para",
+  "start": 17.14,
+  "end": 17.44
+ },
+ {
+  "text": "revisarlo",
+  "start": 17.44,
+  "end": 17.98
+ },
+ {
+  "text": "y",
+  "start": 17.98,
+  "end": 18.22
+ },
+ {
+  "text": "enviar",
+  "start": 18.22,
+  "end": 18.56
+ },
+ {
+  "text": "sus",
+  "start": 18.56,
+  "end": 18.9
+ },
+ {
+  "text": "observaciones.",
+  "start": 18.9,
+  "end": 19.48
+ },
+ {
+  "text": "En",
+  "start": 20.04,
+  "end": 20.18
+ },
+ {
+  "text": "una",
+  "start": 20.18,
+  "end": 20.36
+ },
+ {
+  "text": "Declaración",
+  "start": 20.36,
+  "end": 20.92
+ },
+ {
+  "text": "no",
+  "start": 20.92,
+  "end": 21.32
+ },
+ {
+  "text": "es",
+  "start": 21.32,
+  "end": 21.62
+ },
+ {
+  "text": "automático,",
+  "start": 21.62,
+  "end": 22.14
+ },
+ {
+  "text": "hay",
+  "start": 22.46,
+  "end": 22.64
+ },
+ {
+  "text": "que",
+  "start": 22.64,
+  "end": 22.84
+ },
+ {
+  "text": "solicitarlo",
+  "start": 22.84,
+  "end": 23.46
+ },
+ {
+  "text": "y",
+  "start": 23.46,
+  "end": 23.66
+ },
+ {
+  "text": "se",
+  "start": 23.66,
+  "end": 23.92
+ },
+ {
+  "text": "abre",
+  "start": 23.92,
+  "end": 24.06
+ },
+ {
+  "text": "solo",
+  "start": 24.06,
+  "end": 24.44
+ },
+ {
+  "text": "en",
+  "start": 24.44,
+  "end": 24.74
+ },
+ {
+  "text": "ciertos",
+  "start": 24.74,
+  "end": 25.18
+ },
+ {
+  "text": "casos.",
+  "start": 25.18,
+  "end": 25.46
+ },
+ {
+  "text": "No",
+  "start": 25.92,
+  "end": 26.1
+ },
+ {
+  "text": "es",
+  "start": 26.1,
+  "end": 26.26
+ },
+ {
+  "text": "una",
+  "start": 26.26,
+  "end": 26.42
+ },
+ {
+  "text": "votación,",
+  "start": 26.42,
+  "end": 26.92
+ },
+ {
+  "text": "las",
+  "start": 27.26,
+  "end": 27.54
+ },
+ {
+  "text": "observaciones",
+  "start": 27.54,
+  "end": 28.06
+ },
+ {
+  "text": "no",
+  "start": 28.06,
+  "end": 28.4
+ },
+ {
+  "text": "aprueban",
+  "start": 28.4,
+  "end": 28.7
+ },
+ {
+  "text": "ni",
+  "start": 28.7,
+  "end": 28.9
+ },
+ {
+  "text": "rechazan",
+  "start": 28.9,
+  "end": 29.32
+ },
+ {
+  "text": "un",
+  "start": 29.32,
+  "end": 29.5
+ },
+ {
+  "text": "proyecto,",
+  "start": 29.5,
+  "end": 29.8
+ },
+ {
+  "text": "pero",
+  "start": 30.18,
+  "end": 30.52
+ },
+ {
+  "text": "se",
+  "start": 30.52,
+  "end": 30.88
+ },
+ {
+  "text": "deben",
+  "start": 30.88,
+  "end": 31.06
+ },
+ {
+  "text": "considerar",
+  "start": 31.06,
+  "end": 31.76
+ },
+ {
+  "text": "y",
+  "start": 31.76,
+  "end": 31.92
+ },
+ {
+  "text": "responder",
+  "start": 31.92,
+  "end": 32.26
+ },
+ {
+  "text": "con",
+  "start": 32.26,
+  "end": 32.5
+ },
+ {
+  "text": "fundamentos.",
+  "start": 32.5,
+  "end": 33.34
+ },
+ {
+  "text": "En",
+  "start": 33.6,
+  "end": 33.7
+ },
+ {
+  "text": "ORBE",
+  "start": 33.7,
+  "end": 33.96
+ },
+ {
+  "text": "te",
+  "start": 33.96,
+  "end": 34.22
+ },
+ {
+  "text": "ayudamos",
+  "start": 34.22,
+  "end": 34.58
+ },
+ {
+  "text": "a",
+  "start": 34.58,
+  "end": 34.84
+ },
+ {
+  "text": "conversar",
+  "start": 34.84,
+  "end": 35.3
+ },
+ {
+  "text": "con",
+  "start": 35.3,
+  "end": 35.44
+ },
+ {
+  "text": "la",
+  "start": 35.44,
+  "end": 35.62
+ },
+ {
+  "text": "comunidad",
+  "start": 35.62,
+  "end": 36.16
+ },
+ {
+  "text": "desde",
+  "start": 36.16,
+  "end": 36.68
+ },
+ {
+  "text": "el",
+  "start": 36.68,
+  "end": 36.88
+ },
+ {
+  "text": "inicio",
+  "start": 36.88,
+  "end": 37.46
+ },
+ {
+  "text": "de",
+  "start": 37.46,
+  "end": 37.82
+ },
+ {
+  "text": "tu",
+  "start": 37.82,
+  "end": 37.96
+ },
+ {
+  "text": "proyecto.",
+  "start": 37.96,
+  "end": 38.3
+ }
+]

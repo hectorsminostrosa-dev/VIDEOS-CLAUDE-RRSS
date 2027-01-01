@@ -1,0 +1,452 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 47 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Videos PROYECTO CLAUDE\\alergicos-pala\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 678 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Videos PROYECTO CLAUDE\\alergicos-pala\\compositions\\world.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Videos PROYECTO CLAUDE\\alergicos-pala\\compositions\\world.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-shutter-0\" is 0.63s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.63s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "60.85",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-shutter-1\" is 0.63s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.63s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "60.85",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-shutter-2\" is 0.63s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.63s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "60.85",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#w-stamp",
+        "dataAttributes": {
+          "data-start": "0.2",
+          "data-duration": "5.4",
+          "data-track-index": "1"
+        },
+        "sourceFile": "compositions/world.html",
+        "bbox": {
+          "x": 196.46,
+          "y": 215.68,
+          "width": 687.07,
+          "height": 166.64
+        },
+        "time": 3.381,
+        "rect": {
+          "left": 196.46,
+          "top": 215.68,
+          "right": 883.53,
+          "bottom": 382.32,
+          "width": 687.07,
+          "height": 166.64
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ÚLTIMO MINUTO",
+        "message": "<div> \"ÚLTIMO MINUTO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.381,
+        "lastSeen": 3.381,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.381
+        ]
+      },
+      {
+        "selector": "#w-src",
+        "dataAttributes": {
+          "data-start": "5.8",
+          "data-duration": "18.3",
+          "data-track-index": "2"
+        },
+        "sourceFile": "compositions/world.html",
+        "bbox": {
+          "x": 179.91,
+          "y": 1816,
+          "width": 720.18,
+          "height": 74
+        },
+        "time": 10.142,
+        "rect": {
+          "left": 179.91,
+          "top": 1816,
+          "right": 900.09,
+          "bottom": 1890,
+          "width": 720.18,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fuentes: BioBioChile, La Tercera, The Clinic · X",
+        "message": "<div> \"Fuentes: BioBioChile, La Tercera, The Clinic · X\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.142,
+        "lastSeen": 23.664,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          10.142,
+          16.903,
+          23.664
+        ]
+      },
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "2",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "60.85"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 64.13,
+          "y": 1079,
+          "width": 861.73,
+          "height": 78
+        },
+        "time": 10.142,
+        "rect": {
+          "left": 64.13,
+          "top": 1079,
+          "right": 925.86,
+          "bottom": 1157,
+          "width": 861.73,
+          "height": 78
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "por la reforma migratoria.",
+        "message": "<div> \"por la reforma migratoria.\" is outside the safe area: TikTok (left and right edges), Instagram Reels (left edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.142,
+        "lastSeen": 50.708,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          10.142,
+          16.903,
+          23.664,
+          43.947,
+          50.708
+        ]
+      },
+      {
+        "selector": "#w-cal",
+        "dataAttributes": {
+          "data-start": "30.7",
+          "data-duration": "13.5",
+          "data-track-index": "3"
+        },
+        "sourceFile": "compositions/world.html",
+        "bbox": {
+          "x": 206.19,
+          "y": 1816,
+          "width": 667.62,
+          "height": 37
+        },
+        "time": 37.186,
+        "rect": {
+          "left": 206.19,
+          "top": 1816,
+          "right": 873.81,
+          "bottom": 1853,
+          "width": 667.62,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Calendario oficial de Chile, diciembre 2026",
+        "message": "<div> \"Calendario oficial de Chile, diciembre 2026\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.186,
+        "lastSeen": 43.947,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          37.186,
+          43.947
+        ]
+      },
+      {
+        "selector": "#e-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/world.html",
+        "bbox": {
+          "x": 181.07,
+          "y": 841.46,
+          "width": 717.86,
+          "height": 132.08
+        },
+        "time": 60.817,
+        "rect": {
+          "left": 181.07,
+          "top": 841.46,
+          "right": 898.93,
+          "bottom": 973.54,
+          "width": 717.86,
+          "height": 132.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SUSCRÍBETE",
+        "message": "<div> \"SUSCRÍBETE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 60.817,
+        "lastSeen": 60.817,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.817
+        ]
+      },
+      {
+        "selector": "#e-name",
+        "dataAttributes": {},
+        "sourceFile": "compositions/world.html",
+        "bbox": {
+          "x": 278.66,
+          "y": 1010,
+          "width": 522.68,
+          "height": 73
+        },
+        "time": 60.817,
+        "rect": {
+          "left": 278.66,
+          "top": 1010,
+          "right": 801.34,
+          "bottom": 1083,
+          "width": 522.68,
+          "height": 73
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Héctor Ignorado",
+        "message": "<div> \"Héctor Ignorado\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 60.817,
+        "lastSeen": 60.817,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.817
+        ]
+      }
+    ],
+    "duration": 60.85,
+    "samples": [
+      3.381,
+      10.142,
+      16.903,
+      23.664,
+      30.425,
+      37.186,
+      43.947,
+      50.708,
+      57.469,
+      60.817
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.381,
+      16.903,
+      30.425,
+      43.947,
+      57.469
+    ],
+    "checked": 9,
+    "passed": 9
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 487
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "824fc4e0-2320-4376-aa48-45305789a64e",
+    "revision": null,
+    "report": "D:\\Videos PROYECTO CLAUDE\\alergicos-pala\\.hyperframes\\artifacts\\checks\\824fc4e0-2320-4376-aa48-45305789a64e.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.46",
+    "latestVersion": "0.10.46",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-15T17:47:32.361Z",
+    "skillsOutdated": 9,
+    "skillsMissing": 0,
+    "updateNotice": "For the user: 9 installed HyperFrames skills are out of date (this run is HyperFrames CLI 0.10.46). To update them, run: npx hyperframes update"
+  }
+}

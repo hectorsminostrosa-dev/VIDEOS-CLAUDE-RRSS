@@ -1,3 +1,6 @@
 - [Responder siempre en español](responder-siempre-en-espanol.md) — avisos, resúmenes y entregas; nunca en inglés
 - [Mejoras de fluidez (60 fps y otras)](mejoras-fluidez-video-nuevo.md) — se aplicaron en malls-chinos; falta que el usuario las apruebe como estándar
 - [Música sintetizada: nunca](musica-sintetizada-no-gusta.md) — rechazada dos veces; solo su pista (~18 dB bajo la voz) o sin música
+- [3D con contorno: feo, preferir 2D](3d-con-contorno-feo-preferir-2d.md) — robo de pelo rehecho en Pop Art 2D tras "feo las terminaciones del 3d"
+- [Juego de Roblox RAYUELA CHILENA](juego-roblox-rayuela.md) — proyecto aparte en D:\Roblox Juego; público desde 2026-11-22; reglas, tienda y cómo publicar
+- [Estilo Afiche Rojo](estilo-afiche-rojo.md) — collage crema/rojo/negro aprobado para su canal; plantilla prueba-collage

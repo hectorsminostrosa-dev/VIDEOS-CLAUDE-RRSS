@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #fff9f1; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff9f1; }
+      #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; z-index: 1; }
+      #natalia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #textos { z-index: 3; } #captions { z-index: 4; } #cierre { z-index: 6; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64.9" data-width="1080" data-height="1920">
+      <div id="cam"><video id="natalia" class="clip" src="assets/video/natalia.mp4" data-start="0" data-duration="60" data-track-index="0" muted playsinline></video></div>
+      <div id="textos" data-composition-id="textos" data-composition-src="compositions/textos.html" data-start="0" data-duration="64.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="64.9" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="58.9" data-duration="6" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="59.2" data-track-index="4" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/musica.wav" data-start="0" data-duration="64.9" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx-0" class="clip" src="assets/sfx/pop.wav" data-start="6.767" data-duration="0.55" data-track-index="10" data-volume="0.34" data-fade-out="0.15"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/click.wav" data-start="13.307" data-duration="0.5" data-track-index="11" data-volume="0.34" data-fade-out="0.1"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/pop.wav" data-start="20.417" data-duration="0.55" data-track-index="10" data-volume="0.34" data-fade-out="0.15"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/pop.wav" data-start="28.917" data-duration="0.55" data-track-index="10" data-volume="0.34" data-fade-out="0.15"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/click.wav" data-start="36.007" data-duration="0.5" data-track-index="11" data-volume="0.34" data-fade-out="0.1"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/click.wav" data-start="41.607" data-duration="0.5" data-track-index="11" data-volume="0.34" data-fade-out="0.1"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/pop.wav" data-start="46.967" data-duration="0.55" data-track-index="10" data-volume="0.34" data-fade-out="0.15"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/pop.wav" data-start="53.267" data-duration="0.55" data-track-index="10" data-volume="0.34" data-fade-out="0.15"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/click.wav" data-start="57.507" data-duration="0.5" data-track-index="11" data-volume="0.34" data-fade-out="0.1"></audio>
+      <audio id="sfx-9" class="clip" src="assets/sfx/zoom-in.wav" data-start="17.237" data-duration="0.8" data-track-index="12" data-volume="0.42" data-fade-out="0.15"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/alejar.wav" data-start="20.147" data-duration="0.9" data-track-index="13" data-volume="0.6" data-fade-out="0.2"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx/zoom-in.wav" data-start="23.387" data-duration="0.8" data-track-index="12" data-volume="0.42" data-fade-out="0.15"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx/alejar.wav" data-start="26.347" data-duration="0.9" data-track-index="13" data-volume="0.6" data-fade-out="0.2"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx/zoom-in.wav" data-start="33.337" data-duration="0.8" data-track-index="12" data-volume="0.42" data-fade-out="0.15"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx/alejar.wav" data-start="35.797" data-duration="0.9" data-track-index="13" data-volume="0.6" data-fade-out="0.2"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx/whoosh.mp3" data-start="58.937" data-duration="1.15" data-track-index="14" data-volume="0.4" data-media-start="1.25" data-fade-out="0.2"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx/campana.mp3" data-start="59.717" data-duration="1.6" data-track-index="15" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx/pop.wav" data-start="60.417" data-duration="0.55" data-track-index="10" data-volume="0.3" data-fade-out="0.15"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#cam", { scale: 1.750, x: -413.8, y: -900.0, duration: 0.28, ease: "power3.inOut" }, 17.3);
+      tl.to("#cam", { scale: 1.811, x: -447.1, y: -961.2, duration: 2.57, ease: "none" }, 17.58);
+      tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 0.34, ease: "power3.inOut" }, 20.15);
+      tl.to("#cam", { scale: 1.750, x: -510.0, y: -900.0, duration: 0.28, ease: "power3.inOut" }, 23.45);
+      tl.to("#cam", { scale: 1.811, x: -546.7, y: -961.2, duration: 2.62, ease: "none" }, 23.73);
+      tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 0.34, ease: "power3.inOut" }, 26.35);
+      tl.to("#cam", { scale: 1.800, x: -468.0, y: -950.0, duration: 0.28, ease: "power3.inOut" }, 33.4);
+      tl.to("#cam", { scale: 1.863, x: -503.3, y: -1013.0, duration: 2.12, ease: "none" }, 33.68);
+      tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 0.34, ease: "power3.inOut" }, 35.8);
+      tl.set({}, {}, 64.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,682 @@
+[
+ {
+  "text": "Santiago",
+  "start": 0.75,
+  "end": 1.26
+ },
+ {
+  "text": "tiene",
+  "start": 1.26,
+  "end": 1.7
+ },
+ {
+  "text": "una",
+  "start": 1.7,
+  "end": 2.1
+ },
+ {
+  "text": "nueva",
+  "start": 2.1,
+  "end": 2.36
+ },
+ {
+  "text": "banda.",
+  "start": 2.36,
+  "end": 2.72
+ },
+ {
+  "text": "No",
+  "start": 3.16,
+  "end": 3.22
+ },
+ {
+  "text": "roba",
+  "start": 3.22,
+  "end": 3.6
+ },
+ {
+  "text": "celulares,",
+  "start": 3.6,
+  "end": 4.02
+ },
+ {
+  "text": "roba",
+  "start": 4.58,
+  "end": 4.9
+ },
+ {
+  "text": "pelo.",
+  "start": 4.9,
+  "end": 5.14
+ },
+ {
+  "text": "Parece",
+  "start": 5.88,
+  "end": 6.06
+ },
+ {
+  "text": "una",
+  "start": 6.06,
+  "end": 6.26
+ },
+ {
+  "text": "noticia",
+  "start": 6.26,
+  "end": 6.58
+ },
+ {
+  "text": "de",
+  "start": 6.58,
+  "end": 6.76
+ },
+ {
+  "text": "31",
+  "start": 6.76,
+  "end": 7.04
+ },
+ {
+  "text": "minutos,",
+  "start": 7.04,
+  "end": 7.48
+ },
+ {
+  "text": "pero",
+  "start": 7.52,
+  "end": 7.84
+ },
+ {
+  "text": "es",
+  "start": 7.84,
+  "end": 8.16
+ },
+ {
+  "text": "real.",
+  "start": 8.16,
+  "end": 8.4
+ },
+ {
+  "text": "Varias",
+  "start": 8.74,
+  "end": 8.94
+ },
+ {
+  "text": "mujeres",
+  "start": 8.94,
+  "end": 9.3
+ },
+ {
+  "text": "denuncian",
+  "start": 9.3,
+  "end": 9.92
+ },
+ {
+  "text": "que",
+  "start": 9.92,
+  "end": 10.02
+ },
+ {
+  "text": "les",
+  "start": 10.02,
+  "end": 10.18
+ },
+ {
+  "text": "cortaron",
+  "start": 10.18,
+  "end": 10.52
+ },
+ {
+  "text": "el",
+  "start": 10.52,
+  "end": 10.78
+ },
+ {
+  "text": "pelo",
+  "start": 10.78,
+  "end": 10.98
+ },
+ {
+  "text": "sin",
+  "start": 10.98,
+  "end": 11.54
+ },
+ {
+  "text": "darse",
+  "start": 11.54,
+  "end": 12.14
+ },
+ {
+  "text": "cuenta.",
+  "start": 12.14,
+  "end": 12.47
+ },
+ {
+  "text": "En",
+  "start": 13.06,
+  "end": 13.18
+ },
+ {
+  "text": "el",
+  "start": 13.18,
+  "end": 13.3
+ },
+ {
+  "text": "barrio",
+  "start": 13.3,
+  "end": 13.52
+ },
+ {
+  "text": "Meiggs,",
+  "start": 13.52,
+  "end": 13.88
+ },
+ {
+  "text": "a",
+  "start": 14.08,
+  "end": 14.18
+ },
+ {
+  "text": "una",
+  "start": 14.18,
+  "end": 14.32
+ },
+ {
+  "text": "clienta",
+  "start": 14.32,
+  "end": 14.62
+ },
+ {
+  "text": "le",
+  "start": 14.62,
+  "end": 14.78
+ },
+ {
+  "text": "cortaron",
+  "start": 14.78,
+  "end": 15.1
+ },
+ {
+  "text": "la",
+  "start": 15.1,
+  "end": 15.32
+ },
+ {
+  "text": "coleta",
+  "start": 15.32,
+  "end": 15.62
+ },
+ {
+  "text": "mientras",
+  "start": 15.62,
+  "end": 15.96
+ },
+ {
+  "text": "esperaba",
+  "start": 15.96,
+  "end": 16.48
+ },
+ {
+  "text": "para",
+  "start": 16.48,
+  "end": 16.74
+ },
+ {
+  "text": "pagar.",
+  "start": 16.74,
+  "end": 17.02
+ },
+ {
+  "text": "Otra",
+  "start": 17.48,
+  "end": 17.76
+ },
+ {
+  "text": "sintió",
+  "start": 17.76,
+  "end": 18.18
+ },
+ {
+  "text": "un",
+  "start": 18.18,
+  "end": 18.42
+ },
+ {
+  "text": "tirón",
+  "start": 18.42,
+  "end": 18.7
+ },
+ {
+  "text": "llegando",
+  "start": 18.7,
+  "end": 19.1
+ },
+ {
+  "text": "a",
+  "start": 19.1,
+  "end": 19.26
+ },
+ {
+  "text": "Baquedano.",
+  "start": 19.26,
+  "end": 19.86
+ },
+ {
+  "text": "Pensó",
+  "start": 20.14,
+  "end": 20.34
+ },
+ {
+  "text": "que",
+  "start": 20.34,
+  "end": 20.5
+ },
+ {
+  "text": "era",
+  "start": 20.5,
+  "end": 20.66
+ },
+ {
+  "text": "el",
+  "start": 20.66,
+  "end": 20.76
+ },
+ {
+  "text": "típico",
+  "start": 20.76,
+  "end": 21.08
+ },
+ {
+  "text": "apretón",
+  "start": 21.08,
+  "end": 21.42
+ },
+ {
+  "text": "del",
+  "start": 21.42,
+  "end": 21.62
+ },
+ {
+  "text": "Metro,",
+  "start": 21.62,
+  "end": 21.9
+ },
+ {
+  "text": "pero",
+  "start": 22.84,
+  "end": 23.02
+ },
+ {
+  "text": "notó",
+  "start": 23.02,
+  "end": 23.3
+ },
+ {
+  "text": "que",
+  "start": 23.3,
+  "end": 23.42
+ },
+ {
+  "text": "le",
+  "start": 23.42,
+  "end": 23.6
+ },
+ {
+  "text": "faltaban",
+  "start": 23.6,
+  "end": 24
+ },
+ {
+  "text": "entre",
+  "start": 24,
+  "end": 24.28
+ },
+ {
+  "text": "20",
+  "start": 24.28,
+  "end": 24.6
+ },
+ {
+  "text": "y",
+  "start": 24.6,
+  "end": 24.64
+ },
+ {
+  "text": "25",
+  "start": 24.64,
+  "end": 25.3
+ },
+ {
+  "text": "centímetros",
+  "start": 25.3,
+  "end": 25.82
+ },
+ {
+  "text": "de",
+  "start": 25.82,
+  "end": 26.06
+ },
+ {
+  "text": "pelo.",
+  "start": 26.06,
+  "end": 26.22
+ },
+ {
+  "text": "¿El",
+  "start": 26.64,
+  "end": 26.82
+ },
+ {
+  "text": "arma?",
+  "start": 26.82,
+  "end": 27.12
+ },
+ {
+  "text": "Una",
+  "start": 27.44,
+  "end": 27.72
+ },
+ {
+  "text": "peluquera",
+  "start": 27.72,
+  "end": 28.18
+ },
+ {
+  "text": "cree",
+  "start": 28.18,
+  "end": 28.4
+ },
+ {
+  "text": "que",
+  "start": 28.4,
+  "end": 28.6
+ },
+ {
+  "text": "eran",
+  "start": 28.6,
+  "end": 28.78
+ },
+ {
+  "text": "tijeras",
+  "start": 28.78,
+  "end": 29.14
+ },
+ {
+  "text": "escolares.",
+  "start": 29.14,
+  "end": 29.66
+ },
+ {
+  "text": "Sí,",
+  "start": 29.98,
+  "end": 30.22
+ },
+ {
+  "text": "la",
+  "start": 30.38,
+  "end": 30.58
+ },
+ {
+  "text": "de",
+  "start": 30.58,
+  "end": 30.68
+ },
+ {
+  "text": "la",
+  "start": 30.68,
+  "end": 30.8
+ },
+ {
+  "text": "lista",
+  "start": 30.8,
+  "end": 30.96
+ },
+ {
+  "text": "de",
+  "start": 30.96,
+  "end": 31.1
+ },
+ {
+  "text": "útiles.",
+  "start": 31.1,
+  "end": 31.74
+ },
+ {
+  "text": "¿El",
+  "start": 32,
+  "end": 32.32
+ },
+ {
+  "text": "motivo?",
+  "start": 32.32,
+  "end": 32.6
+ },
+ {
+  "text": "Existe",
+  "start": 33.3,
+  "end": 33.54
+ },
+ {
+  "text": "una",
+  "start": 33.54,
+  "end": 33.72
+ },
+ {
+  "text": "hipótesis.",
+  "start": 33.72,
+  "end": 34.34
+ },
+ {
+  "text": "Extensiones",
+  "start": 34.7,
+  "end": 35.18
+ },
+ {
+  "text": "de",
+  "start": 35.18,
+  "end": 35.32
+ },
+ {
+  "text": "pelo",
+  "start": 35.32,
+  "end": 35.5
+ },
+ {
+  "text": "natural,",
+  "start": 35.5,
+  "end": 35.98
+ },
+ {
+  "text": "que",
+  "start": 36.14,
+  "end": 36.34
+ },
+ {
+  "text": "pueden",
+  "start": 36.34,
+  "end": 36.58
+ },
+ {
+  "text": "superar",
+  "start": 36.58,
+  "end": 37.26
+ },
+ {
+  "text": "los",
+  "start": 37.26,
+  "end": 37.56
+ },
+ {
+  "text": "500",
+  "start": 37.56,
+  "end": 38.04
+ },
+ {
+  "text": "mil",
+  "start": 38.04,
+  "end": 38.36
+ },
+ {
+  "text": "pesos.",
+  "start": 38.36,
+  "end": 38.74
+ },
+ {
+  "text": "Hubo",
+  "start": 39.24,
+  "end": 39.48
+ },
+ {
+  "text": "casos",
+  "start": 39.48,
+  "end": 39.72
+ },
+ {
+  "text": "parecidos",
+  "start": 39.72,
+  "end": 40.22
+ },
+ {
+  "text": "en",
+  "start": 40.22,
+  "end": 40.42
+ },
+ {
+  "text": "Argentina",
+  "start": 40.42,
+  "end": 40.82
+ },
+ {
+  "text": "y",
+  "start": 40.82,
+  "end": 40.98
+ },
+ {
+  "text": "Colombia,",
+  "start": 40.98,
+  "end": 41.32
+ },
+ {
+  "text": "pero",
+  "start": 41.72,
+  "end": 41.8
+ },
+ {
+  "text": "nadie",
+  "start": 41.8,
+  "end": 42
+ },
+ {
+  "text": "ha",
+  "start": 42,
+  "end": 42.22
+ },
+ {
+  "text": "confirmado",
+  "start": 42.22,
+  "end": 42.74
+ },
+ {
+  "text": "que",
+  "start": 42.74,
+  "end": 42.86
+ },
+ {
+  "text": "estén",
+  "start": 42.86,
+  "end": 43.06
+ },
+ {
+  "text": "conectados.",
+  "start": 43.06,
+  "end": 43.82
+ },
+ {
+  "text": "Así",
+  "start": 44.08,
+  "end": 44.24
+ },
+ {
+  "text": "que",
+  "start": 44.24,
+  "end": 44.56
+ },
+ {
+  "text": "ya",
+  "start": 44.56,
+  "end": 44.76
+ },
+ {
+  "text": "sabes,",
+  "start": 44.76,
+  "end": 45
+ },
+ {
+  "text": "en",
+  "start": 45.7,
+  "end": 45.78
+ },
+ {
+  "text": "el",
+  "start": 45.78,
+  "end": 45.96
+ },
+ {
+  "text": "Metro,",
+  "start": 45.96,
+  "end": 46.24
+ },
+ {
+  "text": "cuida",
+  "start": 46.56,
+  "end": 46.64
+ },
+ {
+  "text": "la",
+  "start": 46.64,
+  "end": 46.8
+ },
+ {
+  "text": "billetera",
+  "start": 46.8,
+  "end": 47.16
+ },
+ {
+  "text": "y",
+  "start": 47.16,
+  "end": 47.8
+ },
+ {
+  "text": "desde",
+  "start": 47.8,
+  "end": 48.04
+ },
+ {
+  "text": "ahora",
+  "start": 48.04,
+  "end": 48.26
+ },
+ {
+  "text": "en",
+  "start": 48.26,
+  "end": 48.42
+ },
+ {
+  "text": "adelante",
+  "start": 48.42,
+  "end": 48.64
+ },
+ {
+  "text": "también",
+  "start": 48.64,
+  "end": 48.92
+ },
+ {
+  "text": "el",
+  "start": 48.92,
+  "end": 49.12
+ },
+ {
+  "text": "pelo.",
+  "start": 49.12,
+  "end": 49.22
+ }
+]

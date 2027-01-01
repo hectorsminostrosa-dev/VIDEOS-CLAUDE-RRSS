@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: "Baloo"; src: url("assets/fonts/Baloo2-800.woff2") format("woff2"); font-weight: 400 800; }
+    @font-face { font-family: "Atkinson"; src: url("assets/fonts/AtkinsonHyperlegible-700.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Mano"; src: url("assets/fonts/PatrickHand-400.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .tr { stroke: #2a2a29; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .disco { position: absolute; left: -660px; top: -240px; width: 2400px; height: 2400px; border-radius: 50%; }
+    #d3 { overflow: hidden; }
+    #lamina { position: absolute; inset: 0; }
+    .man { position: absolute; border-radius: 50%; }
+    #deco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #logo { position: absolute; left: 290px; top: 260px; width: 500px; height: 500px; border-radius: 50%; background: #ffffff; overflow: hidden; }
+    #logo img { position: absolute; left: 20px; top: 20px; width: 460px; height: 460px; border-radius: 50%; display: block; }
+    #lema { position: absolute; left: 0; right: 0; top: 806px; text-align: center; font-family: "Baloo", sans-serif; font-weight: 800; font-size: 74px; line-height: 80px; color: #2a2a29; }
+    #lema b { color: #c2156f; }
+    .dato { position: absolute; left: 110px; width: 860px; height: 122px; display: flex; align-items: center; gap: 30px; background: #ffffff; border: 4px solid #2a2a29; border-radius: 999px; padding: 0 40px 0 14px; font-family: "Atkinson", sans-serif; font-weight: 700; font-size: 48px; color: #2a2a29; white-space: nowrap; }
+    .dato span { width: 90px; height: 90px; border-radius: 50%; flex: none; }
+    .dato svg { width: 90px; height: 90px; display: block; }
+    .dato .tr { stroke-width: 6; }
+    #nota { position: absolute; left: 0; right: 0; top: 1462px; text-align: center; font-family: "Mano", cursive; font-size: 66px; line-height: 70px; color: #2f6e62; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+    <div id="d1" class="disco" style="background:#ea278d" data-layout-ignore></div>
+    <div id="d2" class="disco" style="background:#fff114" data-layout-ignore></div>
+    <div id="d3" class="disco" style="background:#fff9f1" data-layout-ignore></div>
+    <div id="lamina">
+      <div id="m1" class="man" style="left:-90px;top:110px;width:400px;height:400px;background:#fce4f0" data-layout-ignore></div>
+      <div id="m2" class="man" style="left:810px;top:560px;width:340px;height:340px;background:#fdebdd" data-layout-ignore></div>
+      <div id="m3" class="man" style="left:-120px;top:1430px;width:420px;height:420px;background:#e3f1ee" data-layout-ignore></div>
+      <div id="m4" class="man" style="left:850px;top:1500px;width:300px;height:300px;background:#fffbc2" data-layout-ignore></div>
+      <svg id="deco" viewBox="0 0 1080 1920" data-layout-ignore><path class="tr est" d="M170 606Q176.12 633.88 204 640Q176.12 646.12 170 674Q163.88 646.12 136 640Q163.88 633.88 170 606Z" fill="#FFF114" style="stroke-width:4"/><path class="tr est" d="M900 292Q906.84 323.16 938 330Q906.84 336.84 900 368Q893.16 336.84 862 330Q893.16 323.16 900 292Z" fill="#FFF114" style="stroke-width:4"/><path class="tr est" d="M215 278Q218.96 296.04 237 300Q218.96 303.96 215 322Q211.04 303.96 193 300Q211.04 296.04 215 278Z" fill="#FFF114" style="stroke-width:4"/><path class="tr est" d="M890 1610Q895.4 1634.6 920 1640Q895.4 1645.4 890 1670Q884.6 1645.4 860 1640Q884.6 1634.6 890 1610Z" fill="#FFF114" style="stroke-width:4"/><path class="tr est" d="M180 1664Q184.68 1685.32 206 1690Q184.68 1694.68 180 1716Q175.32 1694.68 154 1690Q175.32 1685.32 180 1664Z" fill="#FFF114" style="stroke-width:4"/></svg>
+      <div id="logo" data-layout-ignore><img src="assets/img/logo.jpg" alt="Mentes en Movimiento" /></div>
+      <div id="lema">Cada mente se mueve<br /><b>a su propio ritmo</b></div>
+      <div id="p1" class="dato" style="top:1008px"><span style="background:#fce4f0"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" class="tr"/><ellipse cx="50" cy="50" rx="14" ry="34" fill="none" class="tr"/><path d="M17 50H83" class="tr"/></svg></span>mentesenmovimiento.cl</div>
+      <div id="p2" class="dato" style="top:1152px"><span style="background:#fdebdd"><svg viewBox="0 0 100 100"><rect x="17" y="17" width="66" height="66" rx="20" fill="none" class="tr"/><circle cx="50" cy="50" r="15" fill="none" class="tr"/><circle cx="68" cy="32" r="4.5" fill="#2A2A29"/></svg></span>@centromentesenmovimiento</div>
+      <div id="p3" class="dato" style="top:1296px"><span style="background:#e3f1ee"><svg viewBox="0 0 100 100"><path d="M18 83L24 63A34 34 0 1 1 37 76Z" fill="none" class="tr"/><path d="M39 35C35 38 35 45 42 54C50 63 59 67 64 62L66 57L56 52L52 56Q46 53 44 47L48 43L44 34Z" fill="#2A2A29"/></svg></span>+56 9 4888 9680</div>
+      <div id="nota">te acompañamos en el camino</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      ["#d1", "#d2", "#d3"].forEach((d, i) => tl.fromTo(d, { scale: 0 }, { scale: 1, duration: 0.6, ease: "power2.inOut" }, i * 0.16));
+      tl.fromTo(".man", { scale: 0 }, { scale: 1, duration: 0.6, stagger: 0.08, ease: "power2.out" }, 0.7);
+      tl.fromTo("#logo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 0.72);
+      tl.fromTo("#lema", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 1.1);
+      ["#p1", "#p2", "#p3"].forEach((p, i) => tl.fromTo(p, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.45 + i * 0.2));
+      tl.fromTo("#nota", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 2.25);
+      tl.fromTo("#deco .est", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.08, ease: "back.out(2)" }, 1.0);
+      tl.to("#deco .est", { rotation: 12, scale: 1.12, duration: 0.9, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.9);
+      tl.set({}, {}, 6);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

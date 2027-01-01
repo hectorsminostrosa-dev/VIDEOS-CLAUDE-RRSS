@@ -1,0 +1,35 @@
+﻿PING SUR
+
+Acorta el camino hacia los servidores de CS2 usando Cloudflare WARP (gratis),
+muestra tu ping en vivo y te deja elegir en qué país jugar.
+
+PARA BAJAR EL PING
+1. Extrae el .zip y abre PingSur.exe. No se instala.
+2. Si Windows dice "editor desconocido", es porque el programa no está firmado:
+   "Más información" > "Ejecutar de todas formas", solo si confías en quien te lo envió.
+3. Si dice "Falta Cloudflare WARP", pulsa "Instalar Cloudflare WARP" y sigue los
+   pasos. Luego abre WARP, acepta sus términos y
+   deja el Modo en "Tráfico y DNS (UDP)".
+4. Con CS2 y FACEIT cerrados, pulsa "Activar ruta rápida". Mide tu ping con y sin
+   WARP, y lo deja encendido solo si mejora.
+5. Abre CS2 y revisa el ping en una partida: ese es el número que vale.
+
+Si quieres, marca "Encender WARP al abrir CS2 y apagarlo al cerrarlo". Ping Sur
+tiene que estar abierto.
+
+PARA ELEGIR PAÍS
+En "Servidores CS2", marca los países y pulsa "Jugar solo en los marcados".
+Windows pedirá permiso de administrador. Reinicia CS2 después.
+
+IMPORTANTE
+- FACEIT: no encontramos una regla oficial que permita ni que prohíba usar esto.
+  WARP desvía tu tráfico, como una VPN. Apágalo y quita el bloqueo antes de jugar
+  ahí, o pregunta primero a su soporte.
+- WARP sigue encendido aunque cierres Ping Sur. Se apaga con "Apagar WARP".
+- El bloqueo de países también sigue activo aunque cierres o borres la app.
+  Pulsa "Quitar bloqueo" antes de borrarla.
+- WARP se desinstala desde Windows, como cualquier programa.
+- Si cambias el DNS, "Volver a mi DNS anterior" lo deja como estaba.
+- El "mínimo físico" está calculado desde Santiago de Chile.
+
+Necesita Windows 10 u 11.

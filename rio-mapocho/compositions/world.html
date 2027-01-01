@@ -1,0 +1,909 @@
+<template>
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat.ttf") format("truetype"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0047FF; }
+    #w-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; transform-origin: 50% 40%; }
+    #w-bloom { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; mix-blend-mode: screen; opacity: 0.24; pointer-events: none; }
+    #w-flash { position: absolute; inset: 0; z-index: 9; background: #ffffff; opacity: 0; pointer-events: none; }
+    .fixed { position: absolute; left: 60px; right: 150px; text-align: center; z-index: 10; }
+    .pill { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; color: #0B1D4D; border-radius: 28px; padding: 16px 38px; white-space: nowrap; box-shadow: 0 8px 0 rgba(11, 29, 77, 0.28), 0 10px 30px rgba(11, 29, 77, 0.25); }
+    .pill.big { font-size: 92px; line-height: 1; padding: 20px 44px; letter-spacing: -0.02em; }
+    .pill.mid { font-size: 56px; line-height: 1.05; }
+    .pill.sm { font-size: 40px; line-height: 1.1; padding: 12px 30px; font-weight: 700; }
+    .pill .u { font-size: 0.5em; margin-left: 12px; font-weight: 700; }
+    .y { background: #FFD400; } .c { background: #19E3FF; } .o { background: #FF7A00; color: #ffffff; } .w { background: #ffffff; } .r { background: #FF2D55; color: #ffffff; } .a { background: #B6FF00; }
+    .stamp { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 96px; line-height: 1; color: #0B1D4D; background: #19E3FF; border: 8px solid #ffffff; border-radius: 22px; padding: 18px 40px; white-space: nowrap; box-shadow: 0 10px 0 rgba(11, 29, 77, 0.35); }
+    .src { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.3; color: #ffffff; }
+    .src > span { display: inline-block; background: rgba(11, 29, 77, 0.6); border-radius: 18px; padding: 6px 20px; }
+    #w-q { position: absolute; left: 60px; right: 150px; top: 230px; z-index: 12; }
+    #q-card { background: #ffffff; border-radius: 28px; padding: 34px 36px; box-shadow: 0 10px 0 rgba(11, 29, 77, 0.3), 0 20px 50px rgba(11, 29, 77, 0.3); text-align: center; }
+    .ql { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.18; color: #0B1D4D; }
+    .ql b { background: #FFD400; border-radius: 12px; padding: 0 12px; }
+    #w-end { position: absolute; inset: 0; z-index: 40; }
+    #e-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #0047FF 0%, #00C2FF 100%); }
+    #e-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.14) 3px, transparent 4px); background-size: 46px 46px; }
+    #e-sub { position: absolute; left: 60px; right: 150px; top: 820px; text-align: center; }
+    #e-sub span { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 104px; color: #0B1D4D; background: #FFD400; border-radius: 28px; padding: 18px 40px; box-shadow: 0 12px 0 rgba(11, 29, 77, 0.35); }
+    #e-name { position: absolute; left: 60px; right: 150px; top: 1010px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 60px; color: #ffffff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); }
+  </style>
+  <div id="root" data-composition-id="world" data-start="0" data-duration="62" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <canvas id="w-bloom" width="270" height="480" data-layout-ignore></canvas>
+    <div id="w-flash" data-layout-ignore></div>
+
+    <div id="w-nov" class="fixed clip" style="top: 300px" data-start="5.5" data-duration="1.75" data-track-index="1"><span id="p-nov" class="pill mid y">25 de noviembre</span></div>
+    <div id="w-lb" class="fixed clip" style="top: 300px" data-start="8.2" data-duration="2.8" data-track-index="2"><span id="p-lb" class="pill sm w">Los Bronces · Anglo American</span></div>
+    <div id="w-man" class="fixed clip" style="top: 300px" data-start="20.1" data-duration="2.25" data-track-index="3"><span id="p-man" class="pill sm w">Bajo análisis: acidez y manganeso</span></div>
+    <div id="w-68" class="fixed clip" style="top: 290px" data-start="22.45" data-duration="1.45" data-track-index="4"><span id="p-68" class="pill big r">6 de 8<span class="u">plantas detenidas</span></span></div>
+    <div id="w-nor" class="fixed clip" style="top: 300px" data-start="30.25" data-duration="1.15" data-track-index="5"><span id="p-nor" class="pill sm w">Cumple la norma, según la sanitaria</span></div>
+    <div id="w-fis" class="fixed clip" style="top: 290px" data-start="33.35" data-duration="3.3" data-track-index="6"><span id="p-fis" class="pill big y"><span id="n-fis">0</span><span class="u">fiscalizaciones</span></span></div>
+    <div id="w-den" class="fixed clip" style="top: 450px" data-start="35.05" data-duration="1.6" data-track-index="7"><span id="p-den" class="pill sm w">Denuncia de vecinos</span></div>
+    <div id="w-5" class="fixed clip" style="top: 290px" data-start="39.1" data-duration="1.8" data-track-index="8"><span id="p-5" class="pill big r">Hasta <span id="n-5">0</span><span class="u">años*</span></span></div>
+    <div id="w-ast" class="fixed src clip" style="top: 450px" data-start="36.8" data-duration="4.1" data-track-index="9"><span id="t-ast" style="font-size: 34px">*si se determina responsabilidad penal</span></div>
+    <div id="w-org" class="fixed clip" style="top: 300px" data-start="41.2" data-duration="2.0" data-track-index="10"><span id="p-org" class="pill sm w">Gobernador Claudio Orrego</span></div>
+    <div id="w-rac" class="fixed clip" style="top: 300px" data-start="44.3" data-duration="2.75" data-track-index="11"><span id="p-rac" class="pill sm y" style="font-size: 44px; font-weight: 800">Racionamiento: ¿por primera vez?</span></div>
+    <div id="w-des" class="fixed clip" style="top: 330px" data-start="51.8" data-duration="1.2" data-track-index="12"><span id="s-des" class="stamp" style="transform: rotate(-6deg)">DESCARTADO</span></div>
+    <div id="w-desn" class="fixed src clip" style="top: 500px" data-start="52.1" data-duration="0.9" data-track-index="13"><span id="t-desn">Delegación Presidencial RM</span></div>
+    <div id="w-q" class="clip" data-start="53.85" data-duration="5.15" data-track-index="14"><div id="q-card"><div id="q1" class="ql">¿Tú estarías dispuesto</div><div id="q2" class="ql">a quedarte <b>sin agua</b></div><div id="q3" class="ql">por una contaminación</div><div id="q4" class="ql">que no provocaste?</div></div></div>
+    <div id="w-src" class="fixed src clip" style="top: 1400px" data-start="5.0" data-duration="48.0" data-track-index="15"><span id="t-src">Fuentes: BioBioChile, Emol, Meganoticias,<br />SMA, Delegación Presidencial RM</span></div>
+    <div id="w-n1" class="fixed src clip" style="top: 1310px" data-start="4.9" data-duration="10.2" data-track-index="16"><span id="t-n1">Maqueta ilustrativa</span></div>
+    <div id="w-n2" class="fixed src clip" style="top: 1310px" data-start="15.1" data-duration="4.8" data-track-index="17"><span id="t-n2">Relieve real, exagerado ×2</span></div>
+    <div id="w-n3" class="fixed src clip" style="top: 1310px" data-start="19.9" data-duration="4.0" data-track-index="18"><span id="t-n3">1 tanque = 1 planta (ubicación ilustrativa)</span></div>
+    <div id="w-n4" class="fixed src clip" style="top: 1310px" data-start="31.4" data-duration="5.3" data-track-index="19"><span id="t-n4">1 bloque = 1 visita de la SMA</span></div>
+    <div id="w-n5" class="fixed src clip" style="top: 1310px" data-start="38.8" data-duration="2.1" data-track-index="20"><span id="t-n5">1 bloque = 1 año</span></div>
+    <div id="w-n6" class="fixed src clip" style="top: 1310px" data-start="47.2" data-duration="4.5" data-track-index="21"><span id="t-n6">Turnos ilustrativos</span></div>
+
+    <div id="w-end" class="clip" data-start="59.0" data-duration="3.0" data-track-index="22"><div id="e-bg"><div id="e-dots"></div></div><div id="e-sub"><span id="e-s">SUSCRÍBETE</span></div><div id="e-name">Héctor Ignorado</div></div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 59.0;
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const io = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+      const eOut = (x) => 1 - Math.pow(1 - x, 3);
+      const eIn = (x) => x * x * x;
+      const settle = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(6.5 * x));
+      const popK = (x) => (x <= 0 ? 0.0001 : x >= 1 ? 1 : 1 + Math.exp(-6 * x) * Math.sin(x * 9.5) * 0.5 - Math.exp(-6 * x) * 0.4 * (1 - x));
+      const mix = (a, b, x) => a + (b - a) * x;
+      const step8 = (t) => Math.floor(t * 8) / 8; // time-lapse a saltos (Tilt-Shift)
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+          return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      const INK = "#0B1D4D", CLEAN = "#19E3FF", DIRTY = "#FF7A00", ALERT = "#FF2D55", YEL = "#FFD400", SNOW = "#F2F6FF", ACID = "#B6FF00";
+
+      /* ---------- Render ---------- */
+      const canvas = document.getElementById("w-canvas");
+      const outCtx = canvas.getContext("2d");
+      const glCanvas = document.createElement("canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1.5);
+      renderer.setSize(1080, 1920, false);
+      renderer.autoClear = false;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      // Fondo azul -> cian, con luz suave arriba y una grilla de puntos muy tenue.
+      const bgC = document.createElement("canvas");
+      bgC.width = 540; bgC.height = 960;
+      {
+        const c = bgC.getContext("2d");
+        const g = c.createLinearGradient(0, 0, 220, 960);
+        g.addColorStop(0, "#0047FF"); g.addColorStop(1, "#00C2FF");
+        c.fillStyle = g; c.fillRect(0, 0, 540, 960);
+        const h = c.createRadialGradient(270, 260, 10, 270, 260, 560);
+        h.addColorStop(0, "rgba(255,255,255,0.18)"); h.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = h; c.fillRect(0, 0, 540, 960);
+        c.fillStyle = "rgba(255,255,255,0.07)";
+        for (let y = 12; y < 960; y += 30) for (let x = (y / 30) % 2 ? 12 : 27; x < 540; x += 30) { c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.fill(); }
+      }
+      const bgTex = new THREE.CanvasTexture(bgC);
+      bgTex.colorSpace = THREE.SRGBColorSpace;
+      const bgScene = new THREE.Scene();
+      const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: bgTex, toneMapped: false, depthWrite: false })));
+
+      const scene = new THREE.Scene();
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color("#a9c8ff");
+      const envPanel = (w, h, hex, k, x, y, z) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), side: THREE.DoubleSide }));
+        m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+      };
+      envPanel(10, 10, "#ffffff", 2.2, 0, 10, 2);
+      envPanel(6, 5, "#ffffff", 1.6, 8, 3, 6);
+      envPanel(6, 8, "#00C2FF", 1.6, -8, 2, -2);
+      envPanel(10, 3, "#0047FF", 1.4, 0, 1, -9);
+      envPanel(5, 4, "#FFD400", 1.0, 6, -1, -6);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+      const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.1, 600);
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x3a5fc0, 1.2);
+      scene.add(hemi);
+      const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.6);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.bias = -0.0004;
+      sunLight.shadow.normalBias = 0.03;
+      sunLight.shadow.radius = 4;
+      scene.add(sunLight, sunLight.target);
+      const fillLight = new THREE.DirectionalLight(0x9fe9ff, 0.6);
+      fillLight.position.set(-12, 6, 8);
+      scene.add(fillLight);
+
+      /* ---------- Piezas lisas: plástico satinado ---------- */
+      const matCache = {};
+      const P = (color, o = {}) => { const k = color + JSON.stringify(o); return matCache[k] || (matCache[k] = new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.38, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3, flatShading: false }, o))); };
+      const CHROME = new THREE.MeshPhysicalMaterial({ color: "#f2f6ff", metalness: 0.9, roughness: 0.16, clearcoat: 0.4 });
+      const basic = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color, toneMapped: false }, o));
+      function add(geo, m, x, y, z, parent, o = {}) {
+        const mesh = new THREE.Mesh(geo, typeof m === "string" ? P(m) : m);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = o.cast !== false;
+        mesh.receiveShadow = o.recv !== false;
+        parent.add(mesh);
+        return mesh;
+      }
+      const geoCache = {};
+      const GK = (k, f) => geoCache[k] || (geoCache[k] = f());
+      const cyl = (r1, r2, h, m, x, y, z, parent, o) => add(GK("c" + [r1, r2, h], () => new THREE.CylinderGeometry(r1, r2, h, 56)), m, x, y, z, parent, o);
+      const ball = (r, m, x, y, z, parent, o) => add(GK("s" + r, () => new THREE.SphereGeometry(r, 40, 28)), m, x, y, z, parent, o);
+      const torus = (R, r, m, x, y, z, parent, o, arc = Math.PI * 2) => add(GK("t" + [R, r, arc], () => new THREE.TorusGeometry(R, r, 24, 64, arc)), m, x, y, z, parent, o);
+      const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+      function rrShape(w, h, r, s = new THREE.Shape()) {
+        const x = -w / 2 + r, y = -h / 2 + r, iw = w - 2 * r, ih = h - 2 * r;
+        s.absarc(x + iw, y, r, -Math.PI / 2, 0, false);
+        s.absarc(x + iw, y + ih, r, 0, Math.PI / 2, false);
+        s.absarc(x, y + ih, r, Math.PI / 2, Math.PI, false);
+        s.absarc(x, y, r, Math.PI, Math.PI * 1.5, false);
+        return s;
+      }
+      function roundedGeo(w, h, d, r) {
+        r = Math.min(r, Math.min(w, h, d) / 2 - 0.001);
+        const g = new THREE.ExtrudeGeometry(rrShape(w, h, r), { depth: Math.max(0.001, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelOffset: -r, bevelSegments: 6, curveSegments: 10 });
+        g.translate(0, 0, -(d - 2 * r) / 2);
+        return g;
+      }
+      const rgeo = (w, h, d, r) => GK("r" + [w, h, d, r], () => roundedGeo(w, h, d, r));
+      const rb = (w, h, d, r, m, x, y, z, parent, o) => add(rgeo(w, h, d, r), m, x, y, z, parent, o);
+      const lathe = (pts, m, x, y, z, parent, o) => add(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p[0], p[1])), 64), m, x, y, z, parent, o);
+      const painters = [];
+      function paintTex(w, h, draw) {
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const tx = new THREE.CanvasTexture(c);
+        tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+        const run = () => { const x = c.getContext("2d"); x.clearRect(0, 0, w, h); draw(x, w, h); tx.needsUpdate = true; };
+        run(); painters.push(run);
+        return tx;
+      }
+      function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+      function txt(c, s, x, y, px, color, align = "center", wt = 800) { c.font = wt + " " + px + "px Montserrat, sans-serif"; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle"; c.fillText(s, x, y); }
+      const puffC = document.createElement("canvas");
+      puffC.width = puffC.height = 128;
+      { const c = puffC.getContext("2d"); const g = c.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.5, "rgba(255,255,255,0.4)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
+      const puffTex = new THREE.CanvasTexture(puffC);
+      const glowSprite = (parent, color, op, s, x, y, z) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); m.scale.set(s, s, 1); m.position.set(x, y, z); parent.add(m); return m; };
+      // Rótulo 3D en píldora (mira a la cámara), con un puntito que marca el lugar.
+      function labelSprite(parent, text, x, y, z, w, bg = "#ffffff", fg = INK) {
+        const tex = paintTex(1024, 220, (c, W, H) => {
+          c.fillStyle = "rgba(11,29,77,0.3)"; rr(c, 14, 26, W - 28, H - 34, 90); c.fill();
+          c.fillStyle = bg; rr(c, 14, 10, W - 28, H - 34, 90); c.fill();
+          txt(c, text, W / 2, H / 2 - 8, 104, fg);
+        });
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 1, depthTest: false, depthWrite: false, toneMapped: false }));
+        s.scale.set(w, w * 220 / 1024, 1);
+        s.position.set(x, y, z);
+        s.renderOrder = 20;
+        s.userData.frac = w; // fracción del ancho de pantalla
+        parent.add(s);
+        return s;
+      }
+      const tmpV = new THREE.Vector3();
+      const showLabel = (s, k) => {
+        s.getWorldPosition(tmpV);
+        const w = s.userData.frac * camera.position.distanceTo(tmpV) * 0.354 * Math.max(0.001, k);
+        s.scale.set(w, w * 220 / 1024, 1); s.visible = k > 0.002;
+      };
+      // Maqueta: losa redondeada con la cara superior en y = 0.
+      function slab(parent, w, d, h, col, top) {
+        rb(w, h, d, Math.min(0.35, h * 0.45), col, 0, -h / 2, 0, parent, { cast: false });
+        if (top) { const m = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(w - 0.2, d - 0.2, 0.3), 12), P(top, { roughness: 0.7, clearcoat: 0 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.002; m.receiveShadow = true; parent.add(m); }
+      }
+      // Cinta de agua que sigue una curva: atributo "u" (km recorridos) para pintar el frente de agua turbia y la corriente.
+      // El shader escribe el color tal cual: se le pasa ya en sRGB para que el naranjo no salga rojo.
+      const SRGB = (hex) => new THREE.Color(hex).convertLinearToSRGB();
+      function waterMat(width) {
+        return new THREE.ShaderMaterial({
+          uniforms: { front: { value: -1 }, reveal: { value: 1e9 }, time: { value: 0 }, cA: { value: SRGB(CLEAN) }, cB: { value: SRGB(DIRTY) }, glow: { value: 0 } },
+          vertexShader: "attribute float u; attribute float s; varying float vU; varying float vS; void main(){ vU=u; vS=s; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+          fragmentShader: "uniform float front; uniform float reveal; uniform float time; uniform vec3 cA; uniform vec3 cB; uniform float glow; varying float vU; varying float vS;" +
+            "void main(){ if(vU>reveal) discard; float k=smoothstep(front+0.25,front-0.25,vU); vec3 c=mix(cA,cB,k);" +
+            "float w=0.5+0.5*sin((vU*3.2-time*2.6)+vS*1.5); c+=vec3(0.10)*w*(1.0-abs(vS)); float edge=1.0-smoothstep(0.55,1.0,abs(vS)); c=mix(c*0.82,c,edge);" +
+            "c+=glow*vec3(1.0)*0.25*(1.0-abs(vS)); gl_FragColor=vec4(c,1.0); }",
+          side: THREE.DoubleSide,
+          polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+        });
+      }
+      function ribbon(pts3, width, mat) {
+        const n = pts3.length, pos = [], uu = [], ss = [], idx = [];
+        let acc = 0;
+        for (let i = 0; i < n; i++) {
+          if (i > 0) acc += pts3[i].distanceTo(pts3[i - 1]);
+          const a = pts3[Math.max(0, i - 1)], b = pts3[Math.min(n - 1, i + 1)];
+          const dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1;
+          const nx = -dz / L, nz = dx / L;
+          const w = typeof width === "function" ? width(i / (n - 1)) : width;
+          pos.push(pts3[i].x + nx * w / 2, pts3[i].y, pts3[i].z + nz * w / 2, pts3[i].x - nx * w / 2, pts3[i].y, pts3[i].z - nz * w / 2);
+          uu.push(acc, acc); ss.push(-1, 1);
+          if (i < n - 1) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("u", new THREE.Float32BufferAttribute(uu, 1));
+        g.setAttribute("s", new THREE.Float32BufferAttribute(ss, 1));
+        g.setIndex(idx);
+        const m = new THREE.Mesh(g, mat);
+        m.userData.len = acc;
+        m.renderOrder = 2;
+        return m;
+      }
+      // Persona redondeada sin rasgos.
+      function person(parent, x, z, col, s = 1) {
+        const g = group(parent, x, 0, z); g.scale.setScalar(s);
+        lathe([[0, 0], [0.42, 0], [0.5, 0.12], [0.46, 0.9], [0.36, 1.25], [0.18, 1.36], [0, 1.38]], col, 0, 0, 0, g);
+        ball(0.32, "#f1c7a4", 0, 1.68, 0, g);
+        return g;
+      }
+
+      /* ============ MAPA 3D CON RELIEVE REAL (Santiago oriente y Los Bronces) ============ */
+      const G = STGO.grid, EX = 2.0; // exageración vertical
+      const NX = G.nx, NZ = G.nz, GW = G.x[1] - G.x[0], GD = G.z[1] - G.z[0];
+      const hKm = (x, z) => {
+        const fi = clamp((x - G.x[0]) / GW, 0, 1) * (NX - 1), fj = clamp((z - G.z[0]) / GD, 0, 1) * (NZ - 1);
+        const i0 = Math.min(NX - 2, Math.floor(fi)), j0 = Math.min(NZ - 2, Math.floor(fj)), fx = fi - i0, fz = fj - j0;
+        const H = (i, j) => G.h[j * NX + i];
+        return ((H(i0, j0) * (1 - fx) + H(i0 + 1, j0) * fx) * (1 - fz) + (H(i0, j0 + 1) * (1 - fx) + H(i0 + 1, j0 + 1) * fx) * fz) / 1000;
+      };
+      const BASE = 0.45;
+      const hY = (x, z) => (hKm(x, z) - BASE) * EX;
+      const sMap = group(scene);
+      // Textura de comunas (se repinta cuando cambia el resaltado).
+      const ovC = document.createElement("canvas");
+      ovC.width = 2048; ovC.height = Math.round(2048 * GD / GW);
+      const ovTex = new THREE.CanvasTexture(ovC);
+      ovTex.colorSpace = THREE.SRGBColorSpace; ovTex.anisotropy = 8;
+      const HL = { "Lo Barnechea": 0, "Vitacura": 0, "Las Condes": 0 };
+      let ovKey = null;
+      function drawOverlay() {
+        const key = Object.values(HL).map((v) => v.toFixed(2)).join(",");
+        if (key === ovKey) return;
+        ovKey = key;
+        const c = ovC.getContext("2d"), W = ovC.width, H = ovC.height;
+        const px = (p) => [((p[0] - G.x[0]) / GW) * W, ((p[1] - G.z[0]) / GD) * H];
+        c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+        for (const [name, rs] of Object.entries(STGO.comunas)) {
+          rs.forEach((ring) => {
+            c.beginPath(); ring.forEach((p, i) => { const [a, b] = px(p); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.closePath();
+            const k = HL[name] || 0;
+            if (k > 0) { c.fillStyle = "rgba(255,212,0," + (0.85 * k).toFixed(3) + ")"; c.fill(); }
+            c.strokeStyle = k > 0 ? "rgba(11,29,77," + (0.35 + 0.4 * k).toFixed(3) + ")" : "rgba(0,71,255,0.28)";
+            c.lineWidth = k > 0 ? 5 : 3; c.stroke();
+          });
+        }
+        ovTex.needsUpdate = true;
+      }
+      drawOverlay();
+      {
+        const geo = new THREE.PlaneGeometry(GW, GD, NX - 1, NZ - 1);
+        geo.rotateX(-Math.PI / 2);
+        geo.translate((G.x[0] + G.x[1]) / 2, 0, (G.z[0] + G.z[1]) / 2);
+        const pos = geo.attributes.position, col = [];
+        const cLow = new THREE.Color("#b9cdf0"), cMid = new THREE.Color("#dfe8fa"), cHigh = new THREE.Color(SNOW), tmp = new THREE.Color();
+        for (let k = 0; k < pos.count; k++) {
+          const hk = G.h[k] / 1000;
+          pos.setY(k, (hk - BASE) * EX);
+          const a = clamp((hk - 0.5) / 1.6), b = clamp((hk - 2.1) / 1.8);
+          tmp.copy(cLow).lerp(cMid, a).lerp(cHigh, b);
+          col.push(tmp.r, tmp.g, tmp.b);
+        }
+        geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+        geo.computeVertexNormals();
+        const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: ovTex, roughness: 0.82, metalness: 0 }));
+        terrain.castShadow = true; terrain.receiveShadow = true;
+        sMap.add(terrain);
+        // Faldón: los cuatro bordes bajan hasta la base de la maqueta.
+        const skirtPos = [], skirtIdx = [];
+        const edge = [];
+        for (let i = 0; i < NX; i++) edge.push(i);
+        for (let j = 1; j < NZ; j++) edge.push(j * NX + NX - 1);
+        for (let i = NX - 2; i >= 0; i--) edge.push((NZ - 1) * NX + i);
+        for (let j = NZ - 2; j >= 0; j--) edge.push(j * NX);
+        edge.forEach((k, n) => {
+          skirtPos.push(pos.getX(k), pos.getY(k), pos.getZ(k), pos.getX(k), -1.6, pos.getZ(k));
+          if (n < edge.length - 1) { const q = n * 2; skirtIdx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
+        });
+        const sg = new THREE.BufferGeometry();
+        sg.setAttribute("position", new THREE.Float32BufferAttribute(skirtPos, 3));
+        sg.setIndex(skirtIdx); sg.computeVertexNormals();
+        const skirt = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: "#3d6fe0", roughness: 0.7, side: THREE.DoubleSide }));
+        sMap.add(skirt);
+      }
+      // Ríos: curvas reales sobre el relieve.
+      function riverOnMap(pts, width, n) {
+        const curve = new THREE.CatmullRomCurve3(pts.map((p) => V3(p[0], 0, p[1])), false, "centripetal");
+        const sp = curve.getSpacedPoints(n).map((p) => V3(p.x, hY(p.x, p.z) + 0.07, p.z));
+        const mat = waterMat(width);
+        const m = ribbon(sp, width, mat);
+        sMap.add(m);
+        return m;
+      }
+      const R = STGO.rivers;
+      const rvSF = riverOnMap(R.sanfrancisco, 0.42, 260);
+      const rvMol = riverOnMap(R.molina, 0.38, 200);
+      const rvYL = riverOnMap(R.yerbaloca, 0.3, 200);
+      const rvMap = riverOnMap(R.mapocho, 0.5, 420);
+      const rvArr = riverOnMap(R.arrayan, 0.26, 200);
+      const RIVS = [rvSF, rvMol, rvYL, rvMap, rvArr];
+      // Pin de la mina y rótulos.
+      const LB = STGO.pts.losbronces, SCL = STGO.pts.santiago, JN = STGO.pts.junta;
+      const pinMine = group(sMap, LB[0], hY(LB[0], LB[1]), LB[1]);
+      cyl(0.09, 0.09, 1.6, "#ffffff", 0, 0.8, 0, pinMine);
+      ball(0.42, ACID, 0, 1.75, 0, pinMine);
+      const pinMineGlow = glowSprite(pinMine, ACID, 0.6, 2.4, 0, 1.75, 0);
+      const pinStgo = group(sMap, SCL[0], hY(SCL[0], SCL[1]), SCL[1]);
+      cyl(0.09, 0.09, 1.2, "#ffffff", 0, 0.6, 0, pinStgo);
+      ball(0.36, YEL, 0, 1.35, 0, pinStgo);
+      const lbMine = labelSprite(sMap, "Los Bronces", LB[0], hY(LB[0], LB[1]) + 3.2, LB[1], 0.42, ACID);
+      const sfMid = R.sanfrancisco[Math.floor(R.sanfrancisco.length * 0.45)];
+      const lbSF = labelSprite(sMap, "Río San Francisco", sfMid[0] - 2.0, hY(sfMid[0], sfMid[1]) + 2.2, sfMid[1], 0.5, DIRTY, "#ffffff");
+      const mpMid = R.mapocho[Math.floor(R.mapocho.length * 0.55)];
+      const lbMap = labelSprite(sMap, "Río Mapocho", mpMid[0], hY(mpMid[0], mpMid[1]) + 2.0, mpMid[1] + 2.0, 0.42, DIRTY, "#ffffff");
+      const lbStgo = labelSprite(sMap, "Santiago", SCL[0], hY(SCL[0], SCL[1]) + 2.8, SCL[1], 0.34, YEL);
+      // Rótulos de las comunas (centro aproximado de cada polígono).
+      const centroid = (ring) => { let x = 0, z = 0; ring.forEach((p) => { x += p[0]; z += p[1]; }); return [x / ring.length, z / ring.length]; };
+      const comLabels = {};
+      [["Lo Barnechea", 6, -2], ["Vitacura", -10.5, 8.0], ["Las Condes", -2.5, 14.5]].forEach(([n, x, z]) => {
+        comLabels[n] = labelSprite(sMap, n, x, hY(x, z) + 3.5, z, n === "Lo Barnechea" ? 0.44 : 0.36, YEL);
+      });
+      const mapLabels = [lbMine, lbSF, lbMap, lbStgo, ...Object.values(comLabels)];
+
+      /* ============ MAQUETA 1: la mina (Tilt-Shift) ============ */
+      const sMine = group(scene);
+      const GROUND = "#ddd6cc", TER1 = "#cbbfb1", TER2 = "#bdb0a1";
+      {
+        // Losa con un hueco circular para el rajo.
+        const s = rrShape(11, 11, 0.5);
+        const hole = new THREE.Path(); hole.absarc(-2.0, 2.0, 2.8, 0, Math.PI * 2, true); s.holes.push(hole);
+        const g = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 4, curveSegments: 64 });
+        g.rotateX(Math.PI / 2);
+        add(g, GROUND, 0, -0.12, 0, sMine, { cast: false });
+        // Rajo en terrazas (perfil escalonado).
+        const prof = [[0.01, -1.5], [0.9, -1.5], [0.95, -1.42], [1.4, -1.42], [1.45, -1.05], [1.9, -1.05], [1.95, -0.7], [2.35, -0.7], [2.4, -0.34], [2.8, -0.34], [2.82, 0.0]];
+        const pit = lathe(prof, TER1, -2.0, 0, 2.0, sMine, { cast: false });
+        pit.material = P(TER1, { side: THREE.DoubleSide, roughness: 0.8, clearcoat: 0 });
+        add(new THREE.CircleGeometry(0.95, 48), P("#7fd9e8", { roughness: 0.15 }), -2.0, -1.48, 2.0, sMine, { cast: false }).rotation.x = -Math.PI / 2;
+      }
+      // Camiones de extracción en las terrazas.
+      function truck(parent, col = YEL) {
+        const g = group(parent);
+        rb(0.62, 0.26, 0.34, 0.08, col, 0, 0.24, 0, g);
+        rb(0.28, 0.22, 0.32, 0.07, "#ffffff", 0.34, 0.3, 0, g);
+        rb(0.52, 0.18, 0.36, 0.06, "#a58d78", -0.06, 0.42, 0, g);
+        for (const [x, z] of [[-0.2, 0.18], [0.24, 0.18], [-0.2, -0.18], [0.24, -0.18]]) cyl(0.1, 0.1, 0.08, "#2b3550", x, 0.1, z, g).rotation.x = Math.PI / 2;
+        return g;
+      }
+      const trucks = [truck(sMine), truck(sMine, "#ffffff")];
+      const TRK = [{ r: 2.15, y: -0.7, ph: 0 }, { r: 2.6, y: -0.34, ph: 2.4 }];
+      // Planta de procesos con ventanas encendidas, correa y caja eléctrica.
+      const plantG = group(sMine, 2.6, 0, -2.6);
+      rb(2.6, 1.5, 1.8, 0.25, "#eef2fb", 0, 0.75, 0, plantG);
+      rb(1.4, 1.0, 1.4, 0.25, "#dfe6f6", -0.9, 1.95, 0.1, plantG);
+      const winMat = new THREE.MeshBasicMaterial({ color: "#fff1a8", toneMapped: false });
+      for (let i = 0; i < 4; i++) rb(0.36, 0.26, 0.05, 0.05, winMat, -0.9 + i * 0.6, 0.95, 0.91, plantG, { cast: false });
+      cyl(0.18, 0.18, 1.4, "#cfd7ea", 1.0, 2.2, -0.4, plantG);
+      const elec = group(sMine, 0.9, 0, -0.9);
+      rb(0.9, 1.1, 0.6, 0.12, "#c9d2e6", 0, 0.55, 0, elec);
+      const boltTex = paintTex(256, 256, (c, w, h) => { c.fillStyle = YEL; rr(c, 10, 10, w - 20, h - 20, 40); c.fill(); c.fillStyle = INK; c.beginPath(); c.moveTo(150, 30); c.lineTo(80, 140); c.lineTo(130, 140); c.lineTo(100, 230); c.lineTo(185, 110); c.lineTo(135, 110); c.closePath(); c.fill(); });
+      const boltP = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), basic("#ffffff", { map: boltTex, transparent: true }));
+      boltP.position.set(0, 0.62, 0.31); elec.add(boltP);
+      const sparks = [0, 1, 2, 3, 4].map((i) => glowSprite(elec, i % 2 ? "#ffffff" : YEL, 0, 0.9, 0, 0.9, 0.4));
+      const lamps = [[-4.6, -4.4], [4.9, -0.9], [-0.2, -4.6]].map(([x, z]) => { const g = group(sMine, x, 0, z); cyl(0.05, 0.05, 1.6, "#ffffff", 0, 0.8, 0, g); const b = ball(0.16, winMat, 0, 1.65, 0, g, { cast: false }); const gl = glowSprite(g, "#fff1a8", 0.7, 1.4, 0, 1.65, 0); return { b, gl }; });
+      // Piscinas de solución ácida y bomba de contención.
+      function pond(parent, x, z, w, d) {
+        const g = group(parent, x, 0, z);
+        const s = rrShape(w + 0.3, d + 0.3, 0.3); s.holes.push(new THREE.Path(rrShape(w, d, 0.2).getPoints(24).reverse()));
+        const geo = new THREE.ExtrudeGeometry(s, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 16 });
+        geo.rotateX(-Math.PI / 2);
+        add(geo, "#eef2fb", 0, 0, 0, g);
+        const liq = add(new THREE.ShapeGeometry(rrShape(w, d, 0.2), 10), P(ACID, { roughness: 0.12, clearcoat: 1, emissive: new THREE.Color(ACID), emissiveIntensity: 0.25 }), 0, 0.18, 0, g, { cast: false });
+        liq.rotation.x = -Math.PI / 2;
+        g.userData.liq = liq;
+        return g;
+      }
+      const ponds = [pond(sMine, 2.6, 2.6, 2.2, 1.5), pond(sMine, 4.0, 0.5, 1.3, 1.1)];
+      const pump = group(sMine, 4.5, 0, 2.2);
+      rb(0.5, 0.5, 0.5, 0.12, "#c9d2e6", 0, 0.25, 0, pump);
+      const rotor = group(pump, 0, 0.62, 0);
+      for (let i = 0; i < 3; i++) { const b = rb(0.5, 0.06, 0.12, 0.03, "#ffffff", 0, 0, 0, rotor); b.rotation.y = (i * Math.PI) / 3; }
+      // Rebalse: cinta verde ácido que baja por la ladera hasta el estero, que se vuelve naranjo.
+      const creekPts = [V3(3.7, 0.04, 4.5), V3(2.0, 0.04, 5.0), V3(-0.5, 0.04, 5.1), V3(-3.0, 0.04, 5.1), V3(-5.3, 0.04, 4.9)];
+      const creek = ribbon(new THREE.CatmullRomCurve3(creekPts).getSpacedPoints(160), 0.45, waterMat());
+      sMine.add(creek);
+      const spillPts = new THREE.CatmullRomCurve3([V3(3.1, 0.36, 3.2), V3(3.35, 0.2, 3.6), V3(3.55, 0.08, 4.1), V3(3.7, 0.05, 4.5)]).getSpacedPoints(60);
+      const spillMat = waterMat(); spillMat.uniforms.cA.value = SRGB(ACID); spillMat.uniforms.cB.value = SRGB(ACID);
+      const spill = ribbon(spillPts, (u) => 0.32 + 0.12 * Math.sin(u * 9), spillMat);
+      sMine.add(spill);
+      // Cerros de fondo de la maqueta.
+      [[-3.6, -3.9, 1.3, 1.6], [-1.6, -4.4, 1.0, 1.2]].forEach(([x, z, r, h]) => lathe([[0, h], [r * 0.45, h * 0.86], [r * 0.85, h * 0.4], [r, 0.02], [0, 0]].reverse(), "#e9eef9", x, 0, z, sMine));
+
+      /* ============ MAQUETA 2: ocho plantas de agua potable ============ */
+      const sPlant = group(scene);
+      slab(sPlant, 10.5, 7.2, 0.5, "#e4ebfa", "#edf2fc");
+      const plants = [];
+      for (let i = 0; i < 8; i++) {
+        const x = -3.75 + (i % 4) * 2.5, z = i < 4 ? -1.6 : 1.6;
+        const g = group(sPlant, x, 0, z);
+        cyl(0.85, 0.9, 0.55, "#ffffff", 0, 0.275, 0, g);
+        const w = add(GK("pw", () => new THREE.CircleGeometry(0.74, 48)), P(CLEAN, { roughness: 0.1, clearcoat: 1, emissive: new THREE.Color(CLEAN), emissiveIntensity: 0.3 }).clone(), 0, 0.56, 0, g, { cast: false });
+        w.rotation.x = -Math.PI / 2;
+        rb(0.6, 0.55, 0.5, 0.1, "#dfe6f6", 0.75, 0.275, -0.6, g);
+        cyl(0.03, 0.03, 0.9, "#ffffff", -0.8, 0.45, -0.6, g);
+        const lamp = ball(0.13, basic("#4cff9a").clone(), -0.8, 0.95, -0.6, g, { cast: false });
+        const gl = glowSprite(g, "#4cff9a", 0.6, 0.9, -0.8, 0.95, -0.6);
+        plants.push({ g, w, lamp, gl });
+      }
+      const PLANT_OFF = [0, 2, 3, 4, 5, 7]; // las seis que se detienen (orden ilustrativo)
+
+      /* ============ MAQUETA 3: el agua del Maipo ============ */
+      const sMaipo = group(scene);
+      slab(sMaipo, 10, 8, 0.5, "#e4ebfa", "#edf2fc");
+      const maipoPts = new THREE.CatmullRomCurve3([V3(-4.6, 0.05, -3.8), V3(-3.4, 0.05, -1.2), V3(-3.9, 0.05, 1.4), V3(-3.1, 0.05, 3.8)]).getSpacedPoints(160);
+      const maipo = ribbon(maipoPts, 1.1, waterMat());
+      sMaipo.add(maipo);
+      const lbMaipo = labelSprite(sMaipo, "Río Maipo", -3.6, 1.4, -2.6, 0.4, CLEAN);
+      // Tubería hasta la llave.
+      const pipeCurve = new THREE.CatmullRomCurve3([V3(-3.4, 0.3, 0.2), V3(-1.5, 0.35, 0.4), V3(0.6, 0.4, 0.0), V3(1.6, 0.6, -0.6), V3(1.9, 2.0, -0.9), V3(1.9, 3.1, -0.9)]);
+      add(new THREE.TubeGeometry(pipeCurve, 120, 0.16, 24), "#ffffff", 0, 0, 0, sMaipo);
+      const pipeFlow = add(new THREE.TubeGeometry(pipeCurve, 120, 0.07, 12), basic(CLEAN, { transparent: true, opacity: 0.0 }), 0, 0, 0, sMaipo, { cast: false });
+      function faucet(parent, x, y, z, s = 1) {
+        const g = group(parent, x, y, z); g.scale.setScalar(s);
+        add(GK("fb", () => new THREE.CylinderGeometry(0.22, 0.26, 0.6, 48)), CHROME, 0, 0, 0, g);
+        const arm = add(GK("fa", () => new THREE.CapsuleGeometry(0.16, 1.1, 10, 32)), CHROME, 0.6, 0.25, 0, g);
+        arm.rotation.z = Math.PI / 2;
+        add(GK("fs", () => new THREE.CylinderGeometry(0.15, 0.13, 0.45, 40)), CHROME, 1.25, 0.05, 0, g);
+        const handle = group(g, 0, 0.42, 0);
+        rb(0.9, 0.14, 0.22, 0.07, "#ffffff", 0, 0.08, 0, handle);
+        cyl(0.1, 0.1, 0.2, CHROME, 0, 0, 0, handle);
+        g.userData.handle = handle;
+        g.userData.mouth = V3(1.25, -0.2, 0);
+        return g;
+      }
+      const tapM = faucet(sMaipo, 1.9, 3.3, -0.9, 1.0);
+      const glassM = group(sMaipo, 3.15, 0, -0.9);
+      lathe([[0, 0], [0.62, 0], [0.7, 1.7], [0.66, 1.72], [0.58, 0.06], [0, 0.06]], new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.05, transparent: true, opacity: 0.35, clearcoat: 1, side: THREE.DoubleSide }), 0, 0, 0, glassM, { cast: false });
+      const glassWater = cyl(0.58, 0.6, 1, P(CLEAN, { roughness: 0.1, transmission: 0, emissive: new THREE.Color(CLEAN), emissiveIntensity: 0.3 }), 0, 0.5, 0, glassM, { cast: false });
+      const streamM = cyl(0.09, 0.09, 1, basic(CLEAN), 3.15, 1.6, -0.9, sMaipo, { cast: false });
+      const glassGlow = glowSprite(glassM, CLEAN, 0.35, 2.4, 0, 1.0, 0);
+
+      /* ============ MAQUETA 4: fiscalizaciones de la SMA y denuncia ============ */
+      const sSma = group(scene);
+      slab(sSma, 9, 7, 0.5, "#e4ebfa", "#edf2fc");
+      const checkTex = paintTex(256, 256, (c, w, h) => { c.fillStyle = "#ffffff"; rr(c, 0, 0, w, h, 48); c.fill(); c.strokeStyle = "#00a8d6"; c.lineWidth = 30; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(62, 134); c.lineTo(108, 182); c.lineTo(196, 80); c.stroke(); });
+      const visits = [];
+      for (let i = 0; i < 7; i++) {
+        const g = group(sSma, 0, 0, 0);
+        rb(1.3, 0.5, 1.3, 0.14, i % 2 ? "#ffffff" : "#dff6ff", 0, 0, 0, g);
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), basic("#ffffff", { map: checkTex, transparent: true }));
+        f.position.set(0, 0, 0.66); g.add(f);
+        visits.push(g);
+      }
+      const VIS_T = (i) => 33.45 + i * 0.13;
+      const folder = group(sSma, 2.4, 0, 0.6);
+      rb(1.8, 0.16, 1.3, 0.06, "#ffcf33", 0, 0.08, 0, folder);
+      rb(1.6, 0.04, 1.15, 0.02, "#ffffff", 0, 0.2, 0, folder);
+      const neighbors = [[-2.9, 1.2, CLEAN], [-2.1, 2.0, YEL], [-3.3, 2.4, "#ffffff"]].map(([x, z, c]) => person(sSma, x, z, c, 0.62));
+      const paper = group(sSma, -2.5, 1.5, 1.6);
+      rb(0.7, 0.9, 0.04, 0.03, "#ffffff", 0, 0, 0, paper);
+      const lbDen = labelSprite(paper, "DENUNCIA", 0, 0.75, 0, 0.28, ALERT, "#ffffff");
+
+      /* ============ MAQUETA 5: hasta cinco años (Datos) ============ */
+      const sJail = group(scene);
+      slab(sJail, 9, 7, 0.5, "#e4ebfa", "#edf2fc");
+      const yearsTex = [1, 2, 3, 4, 5].map((n) => paintTex(256, 256, (c, w, h) => { c.fillStyle = "#ffffff"; rr(c, 0, 0, w, h, 50); c.fill(); txt(c, String(n), w / 2, h / 2 + 6, 170, INK); }));
+      const years = [0, 1, 2, 3, 4].map((i) => {
+        const g = group(sJail, -2.4 + i * 1.2, 0, 0.6);
+        rb(1.0, 1.0, 1.0, 0.18, "#ffffff", 0, 0.5, 0, g);
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), basic("#ffffff", { map: yearsTex[i], transparent: true }));
+        f.position.set(0, 0.5, 0.51); g.add(f);
+        return g;
+      });
+      const YEAR_T = (i) => 39.2 + i * 0.14;
+      const helmet = group(sJail, 0, 0, -1.4);
+      cyl(0.7, 0.8, 0.8, "#dfe6f6", 0, 0.4, 0, helmet);
+      add(GK("hm", () => new THREE.SphereGeometry(0.62, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2)), YEL, 0, 0.82, 0, helmet);
+      torus(0.7, 0.07, YEL, 0, 0.84, 0, helmet).rotation.x = Math.PI / 2;
+      const cage = group(sJail, 0, 0, 0);
+      rb(7.0, 0.3, 4.4, 0.14, ALERT, 0, 3.3, -0.3, cage);
+      const bars = [];
+      for (let i = 0; i < 9; i++) bars.push(cyl(0.09, 0.09, 3.2, ALERT, -3.2 + i * 0.8, 1.6, 1.85, cage));
+      for (let i = 0; i < 5; i++) bars.push(cyl(0.09, 0.09, 3.2, ALERT, -3.2 + i * 1.6, 1.6, -2.45, cage));
+      const BARS_T = 40.17;
+
+      /* ============ MAQUETA 6: Santiago por comunas (Tilt-Shift) ============ */
+      const sCity = group(scene);
+      const CS = 0.22, CC = [SCL[0] + 3, SCL[1] + 3]; // escala y centro (km)
+      const SKIPC = new Set(["San José de Maipo", "Colina", "Lampa", "Pirque", "Calera de Tango", "Padre Hurtado", "Lo Barnechea", "San Bernardo"]);
+      const comMeshes = [];
+      {
+        const r = rng(5);
+        for (const [name, rs] of Object.entries(STGO.comunas)) {
+          if (SKIPC.has(name)) continue;
+          const ring = rs[0];
+          const shape = new THREE.Shape(ring.map((p) => new THREE.Vector2((p[0] - CC[0]) * CS, -(p[1] - CC[1]) * CS)));
+          const h = 0.3 + r() * 0.45;
+          const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3, curveSegments: 4 });
+          geo.rotateX(-Math.PI / 2);
+          geo.translate(0, 0.0, 0);
+          const base = new THREE.Color(["#ffffff", "#cfe0ff", "#a8c6ff", "#e6efff"][Math.floor(r() * 4)]);
+          const mat = new THREE.MeshPhysicalMaterial({ color: base.clone(), roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+          const m = add(geo, mat, 0, 0, 0, sCity);
+          const c = centroid(ring);
+          const ang = Math.atan2(-(c[1] - SCL[1]), c[0] - SCL[0]);
+          comMeshes.push({ m, base, h, name, sector: ((Math.floor(((ang + Math.PI) / (Math.PI * 2)) * 4) % 4) + 4) % 4, cx: (c[0] - CC[0]) * CS, cz: (c[1] - CC[1]) * CS });
+        }
+      }
+      // El Mapocho cruzando la ciudad.
+      const cityRiver = ribbon(new THREE.CatmullRomCurve3(R.mapocho.map((p) => V3((p[0] - CC[0]) * CS, 0.9, (p[1] - CC[1]) * CS)), false, "centripetal").getSpacedPoints(300), 0.16, waterMat());
+      sCity.add(cityRiver);
+      const city0 = group(sCity, 0, -0.35, 0);
+      cyl(9.5, 9.5, 0.6, "#3d6fe0", 0, 0, 0, city0, { cast: false });
+      add(new THREE.CircleGeometry(9.45, 96), P("#2f62e0", { roughness: 0.8, clearcoat: 0 }), 0, 0.302, 0, city0, { cast: false }).rotation.x = -Math.PI / 2;
+      // Megáfono con ondas.
+      const mega = group(sCity, 2.6, 2.8, -1.2);
+      const megaIn = group(mega);
+      lathe([[0.16, -0.5], [0.2, 0.0], [0.62, 0.95], [0.66, 1.0], [0.6, 1.0], [0.16, 0.06]], P("#ffffff", { side: THREE.DoubleSide }), 0, 0, 0, megaIn);
+      torus(0.64, 0.06, YEL, 0, 0.98, 0, megaIn).rotation.x = Math.PI / 2;
+      rb(0.24, 0.6, 0.24, 0.08, YEL, 0, -0.55, 0.22, megaIn).rotation.x = 0.4;
+      megaIn.rotation.set(0, 0, 0);
+      mega.rotation.set(0.5, 0.9, 1.05);
+      const waves = [0, 1, 2].map(() => { const m = torus(0.8, 0.05, basic(YEL, { transparent: true, opacity: 0 }), 0, 1.3, 0, megaIn, { cast: false }); m.rotation.x = Math.PI / 2; return m; });
+      // Reloj de turnos (ilustrativo).
+      const clock = group(sCity, -2.8, 2.6, -1.4);
+      cyl(1.05, 1.05, 0.26, "#ffffff", 0, 0, 0, clock).rotation.x = Math.PI / 2;
+      torus(1.05, 0.08, YEL, 0, 0, 0.0, clock);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; ball(0.06, INK, Math.cos(a) * 0.82, Math.sin(a) * 0.82, 0.15, clock, { cast: false }); }
+      const hand = group(clock, 0, 0, 0.18);
+      rb(0.12, 0.8, 0.06, 0.05, INK, 0, 0.32, 0, hand);
+      ball(0.1, YEL, 0, 0, 0.05, clock);
+      const SECT_T = [47.45, 48.45, 49.45, 50.45];
+
+      /* ============ MAQUETA 7: la llave que se corta ============ */
+      const sTap = group(scene);
+      slab(sTap, 8, 6, 0.5, "#e4ebfa", "#edf2fc");
+      const wall = rb(8, 5.2, 0.5, 0.25, "#dce6fb", 0, 2.6, -2.75, sTap);
+      const sink = group(sTap, -0.11, 0, -1.0); sink.scale.setScalar(0.8);
+      lathe([[0, 0.05], [1.5, 0.05], [1.75, 0.95], [1.62, 1.0], [1.38, 0.18], [0, 0.18]], "#ffffff", 0, 0, 0, sink);
+      const tapT = faucet(sTap, -1.55, 3.0, -1.2, 1.15);
+      const streamT = cyl(0.11, 0.11, 1, basic(CLEAN), 0, 0, 0, sTap, { cast: false });
+      const drop = group(sTap, 0, 0, 0);
+      add(GK("drop", () => new THREE.LatheGeometry([[0, -0.26], [0.13, -0.18], [0.17, -0.05], [0.12, 0.08], [0.05, 0.2], [0, 0.28]].map((p) => new THREE.Vector2(p[0], p[1])), 48)), P(CLEAN, { emissive: new THREE.Color(CLEAN), emissiveIntensity: 0.6, roughness: 0.05, clearcoat: 1 }), 0, 0, 0, drop, { cast: false });
+      const dropGlow = glowSprite(drop, CLEAN, 0.8, 1.4, 0, 0, 0);
+      const splash = torus(0.3, 0.03, basic(CLEAN, { transparent: true, opacity: 0 }), 0.9, 0.2, 0, sTap, { cast: false });
+      splash.rotation.x = Math.PI / 2;
+      const DROP_FALL = 56.2, DROP_HIT = 56.5;
+
+      /* ---------- TOMAS ---------- */
+      function path(keys, t) {
+        const n = keys.length;
+        if (n === 1) return keys[0];
+        const t0 = keys[0].t, t1 = keys[n - 1].t;
+        const x = prog(t, t0, t1);
+        const u = 0.35 * x + 0.65 * io(x);
+        const tau = t0 + u * (t1 - t0);
+        let i = 0;
+        while (i < n - 2 && tau > keys[i + 1].t) i++;
+        const s = clamp((tau - keys[i].t) / (keys[i + 1].t - keys[i].t));
+        const P2 = (j) => keys[Math.max(0, Math.min(n - 1, j))];
+        const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * s + (2 * a - 5 * b + 4 * c - d) * s * s + (-a + 3 * b - 3 * c + d) * s * s * s);
+        const out = { p: [0, 0, 0], g: [0, 0, 0] };
+        ["p", "g"].forEach((k) => { for (let c = 0; c < 3; c++) out[k][c] = cr(P2(i - 1)[k][c], P2(i)[k][c], P2(i + 1)[k][c], P2(i + 2)[k][c]); });
+        return out;
+      }
+      const K = (t, p, g) => ({ t, p, g });
+      const SHOTS = [
+        { id: "intro", a: 0, b: 4.87, set: sMap, light: [-6, 10, 6], tg: [-6, 0, 10], r: 26, cam: [K(0, [-31, 7, 25], [-4, 1.2, 7.5]), K(4.87, [-27, 8.5, 22], [0, 1.6, 5])] },
+        { id: "mine", a: 4.87, b: 15.1, set: sMine, tilt: [0.3, 0.7], light: [4, 9, 6], tg: [0, 0, 0], r: 8, cam: [K(4.87, [9, 18, 21], [0, -0.3, 1]), K(7.2, [6.5, 12.5, 13.5], [0.6, 0.3, -0.6]), K(10.9, [9.5, 13, 17], [2.4, 0, 2.2]), K(15.1, [6, 13.5, 20], [0.8, 0, 3.6])] },
+        { id: "path", a: 15.1, b: 19.9, set: sMap, light: [-6, 10, 4], tg: [0, 0, 0], r: 30, cam: [K(15.1, [6, 17, 4], [15, 5, -12]), K(17.3, [-6, 30, 26], [6, 2, -2]), K(19.9, [-30, 46, 58], [-8, 0, 12])] },
+        { id: "plants", a: 19.9, b: 23.9, set: sPlant, tilt: [0.3, 0.72], light: [4, 10, 6], tg: [0, 0, 0], r: 8, cam: [K(19.9, [-2, 18, 19], [0, 0, 0.3]), K(23.9, [2, 17, 18.5], [0, 0, 0.3])] },
+        { id: "comunas", a: 23.9, b: 26.6, set: sMap, light: [-6, 10, 4], tg: [-2, 0, 8], r: 30, cam: [K(23.9, [-12, 70, 68], [-2, 0, 14]), K(26.6, [-6, 64, 64], [-2, 0, 14])] },
+        { id: "maipo", a: 26.6, b: 31.4, set: sMaipo, tilt: [0.3, 0.7], light: [5, 10, 6], tg: [0, 0, 0], r: 8, cam: [K(26.6, [-5, 15, 21], [-1.2, 0.8, -0.6]), K(29.0, [-2, 14, 20.5], [0, 1.2, -0.6]), K(31.4, [2.5, 11, 17], [1.2, 1.4, -0.6])] },
+        { id: "sma", a: 31.4, b: 36.7, set: sSma, tilt: [0.3, 0.7], light: [5, 10, 6], tg: [0, 1, 0], r: 7, cam: [K(31.4, [4, 9.5, 16], [0, 1.6, 0]), K(34.6, [1.5, 9.5, 16], [0, 2.0, 0]), K(36.7, [-2.5, 9, 15.5], [-0.4, 1.6, 0.6])] },
+        { id: "jail", a: 36.7, b: 40.9, set: sJail, tilt: [0.3, 0.72], light: [5, 10, 6], tg: [0, 1, 0], r: 7, cam: [K(36.7, [3, 11, 19], [0, 1.2, 0]), K(40.9, [0.8, 10, 18.5], [0, 1.3, 0])] },
+        { id: "city", a: 40.9, b: 53.0, set: sCity, tilt: [0.3, 0.74], light: [5, 12, 6], tg: [0, 0, 0], r: 11, cam: [K(40.9, [4.5, 15, 18], [0.3, 0.5, 0.4]), K(46.9, [2, 16, 17.5], [0.0, 0.5, 0.4]), K(51.6, [-1, 17.5, 16.5], [-0.2, 0.4, 0.4]), K(53.0, [-1.4, 17.8, 16.3], [-0.2, 0.4, 0.4])] },
+        { id: "tap", a: 53.0, b: DUR + 1, set: sTap, tilt: [0.42, 0.8], light: [5, 10, 7], tg: [0, 1, 0], r: 6, cam: [K(53.0, [1.8, 4.4, 9.4], [-0.3, 2.3, -1.1]), K(DUR, [1.2, 4.0, 8.2], [-0.3, 2.2, -1.1])] },
+      ];
+      const allSets = SHOTS.map((s) => s.set).filter((s, i, a) => a.indexOf(s) === i);
+      const BLUR_CUTS = [4.87, 26.6, 53.0];
+      const WHIPS = [[19.9, 1], [23.9, -1], [31.4, 1], [36.7, -1], [40.9, 1]];
+      const PUNCHES = [11.1, 15.1, 40.17];
+
+      function setRiver(m, front, reveal, t, glow = 0) { const u = m.material.uniforms; u.front.value = front; u.reveal.value = reveal; u.time.value = t; u.glow.value = glow; }
+      function updateScene(t, shot) {
+        allSets.forEach((s) => (s.visible = s === shot.set));
+        const c = path(shot.cam, t);
+        camera.position.set(c.p[0] + Math.sin(t * 0.7) * 0.04, c.p[1] + Math.sin(t * 0.9 + 1.3) * 0.03, c.p[2]);
+        camera.lookAt(c.g[0], c.g[1], c.g[2]);
+        camera.updateMatrixWorld(true);
+        const tg = V3(...shot.tg);
+        sunLight.target.position.copy(tg);
+        sunLight.position.copy(tg).add(V3(...shot.light).multiplyScalar(shot.r > 15 ? 6 : 2));
+        const sc = sunLight.shadow.camera;
+        sc.left = -shot.r; sc.right = shot.r; sc.top = shot.r; sc.bottom = -shot.r; sc.near = 1; sc.far = shot.r > 15 ? 260 : 80;
+        sc.updateProjectionMatrix();
+
+        if (shot.set === sMap) {
+          mapLabels.forEach((l) => (l.visible = false));
+          pinStgo.visible = shot.id !== "intro";
+          Object.keys(HL).forEach((k) => (HL[k] = 0));
+          RIVS.forEach((m) => setRiver(m, -1, 1e9, t));
+          if (shot.id === "intro") {
+            // El agua turbia baja por el Mapocho mientras se dice "contaminó".
+            setRiver(rvSF, rvSF.userData.len + 1, 1e9, t);
+            setRiver(rvMap, mix(-1, 28, io(prog(t, 0.6, 3.6))), 1e9, t, 0.4);
+          } else if (shot.id === "path") {
+            const k1 = io(prog(t, 15.4, 17.5)), k2 = io(prog(t, 17.6, 19.7));
+            setRiver(rvSF, mix(-1, rvSF.userData.len + 0.5, k1), 1e9, t, 0.6);
+            setRiver(rvMap, mix(-1, 26, k2), 1e9, t, 0.6);
+            showLabel(lbMine, popK(prog(t, 15.2, 15.6)));
+            showLabel(lbSF, popK(prog(t, 16.5, 16.9)));
+            showLabel(lbMap, popK(prog(t, 18.5, 18.9)));
+            showLabel(lbStgo, popK(prog(t, 18.9, 19.3)));
+            pinMineGlow.material.opacity = 0.45 + Math.sin(t * 5) * 0.2;
+          } else if (shot.id === "comunas") {
+            setRiver(rvSF, rvSF.userData.len + 1, 1e9, t);
+            setRiver(rvMap, 26, 1e9, t);
+            HL["Lo Barnechea"] = io(prog(t, 24.0, 24.35));
+            HL["Vitacura"] = io(prog(t, 24.78, 25.1));
+            HL["Las Condes"] = io(prog(t, 25.58, 25.9));
+            showLabel(comLabels["Lo Barnechea"], popK(prog(t, 24.05, 24.45)));
+            showLabel(comLabels["Vitacura"], popK(prog(t, 24.83, 25.23)));
+            showLabel(comLabels["Las Condes"], popK(prog(t, 25.63, 26.03)));
+          }
+          drawOverlay();
+        } else if (shot.id === "mine") {
+          const off = t >= 7.3;
+          // Camiones a saltos (time-lapse) hasta la falla; luego quietos.
+          const tt = step8(Math.min(t, 7.3));
+          trucks.forEach((tr, i) => {
+            const o = TRK[i];
+            const a = o.ph + tt * (o.out ? 0.35 : 0.55);
+            tr.position.set(-2.0 + Math.cos(a) * o.r, o.y, 2.0 + Math.sin(a) * o.r);
+            tr.rotation.y = -a;
+          });
+          const flick = t > 6.95 && t < 7.4 ? (Math.floor(t * 30) % 2 ? 1 : 0.2) : 1;
+          winMat.color.set(off ? "#5a6680" : "#fff1a8").multiplyScalar(off ? 1 : flick);
+          lamps.forEach((l) => { l.gl.material.opacity = off ? 0 : 0.7 * flick; });
+          sparks.forEach((s, i) => {
+            const on = t > 6.95 && t < 7.55;
+            const r = rng(Math.floor(t * 30) * 13 + i);
+            s.material.opacity = on ? 0.4 + r() * 0.6 : 0;
+            s.position.set((r() - 0.5) * 0.8, 0.9 + r() * 0.7, 0.4 + r() * 0.3);
+            s.scale.setScalar(0.4 + r() * 0.8);
+          });
+          rotor.rotation.y = t < 7.3 ? t * 9 : 7.3 * 9 + (1 - Math.exp(-(t - 7.3) * 2)) * 4;
+          // Las piscinas suben y rebalsan.
+          ponds.forEach((p, i) => { const k = io(prog(t, 10.9 + i * 0.2, 11.6 + i * 0.2)); p.userData.liq.position.y = 0.18 + k * 0.2; });
+          const sk = prog(t, 11.2, 12.4);
+          setRiver(spill, -1, spill.userData.len * eOut(sk) + (sk > 0 ? 0.01 : -1), t);
+          // El agua turbia avanza por el estero desde el punto del rebalse.
+          setRiver(creek, t < 12.3 ? -1 : mix(-0.3, creek.userData.len + 1, io(prog(t, 12.3, 14.8))), 1e9, t);
+        } else if (shot.id === "plants") {
+          plants.forEach((p, i) => {
+            const oi = PLANT_OFF.indexOf(i);
+            const k = oi < 0 ? 0 : io(prog(t, 21.9 + oi * 0.1, 22.15 + oi * 0.1));
+            p.w.material.color.set(CLEAN).lerp(new THREE.Color("#8892a8"), k);
+            p.w.material.emissiveIntensity = 0.3 * (1 - k);
+            p.lamp.material.color.set("#4cff9a").lerp(new THREE.Color(ALERT), k);
+            p.gl.material.color.set("#4cff9a").lerp(new THREE.Color(ALERT), k);
+            p.gl.material.opacity = 0.6 + (oi >= 0 && k > 0.99 ? Math.sin(t * 9) * 0.25 : 0);
+            p.g.position.y = oi >= 0 && t > 21.9 + oi * 0.1 ? Math.exp(-(t - 21.9 - oi * 0.1) * 7) * Math.sin((t - 21.9 - oi * 0.1) * 30) * 0.06 : 0;
+          });
+        } else if (shot.id === "maipo") {
+          setRiver(maipo, -1, 1e9, t, 0.4);
+          showLabel(lbMaipo, popK(prog(t, 27.9, 28.3)));
+          pipeFlow.material.opacity = 0.0;
+          const sk = io(prog(t, 28.4, 29.4));
+          tapM.userData.handle.rotation.y = sk * 1.2;
+          const lv = 0.02 + 1.45 * io(prog(t, 29.1, 31.4));
+          const top = 3.3 - 0.2, bottom = 0.06 + lv;
+          const on = t > 28.9;
+          streamM.visible = on;
+          if (on) { const len = Math.max(0.01, (top - bottom) * Math.min(1, (t - 28.9) / 0.25)); streamM.scale.set(1 + Math.sin(t * 30) * 0.05, len, 1); streamM.position.y = top - len / 2; }
+          glassWater.scale.y = lv; glassWater.position.y = 0.06 + lv / 2;
+        } else if (shot.id === "sma") {
+          visits.forEach((v, i) => {
+            const t0 = VIS_T(i), k = prog(t, t0 - 0.3, t0);
+            v.visible = k > 0;
+            const y = 0.25 + i * 0.52;
+            v.position.set(Math.sin(i * 1.7) * 0.05, mix(y + 5, y, eIn(k)), Math.cos(i * 2.3) * 0.05);
+            const sq = t > t0 ? Math.exp(-(t - t0) * 10) * Math.sin((t - t0) * 30) * 0.12 : 0;
+            v.scale.set(1 + sq, 1 - sq, 1 + sq);
+            v.rotation.y = Math.sin(i * 2.1) * 0.12;
+          });
+          neighbors.forEach((n, i) => { const k = popK(prog(t, 35.0 + i * 0.1, 35.4 + i * 0.1)); n.scale.setScalar(0.62 * Math.max(0.001, k)); n.visible = k > 0.002; n.position.y = Math.abs(Math.sin(t * 3 + i)) * 0.05; });
+          const pk = io(prog(t, 35.5, 36.4));
+          paper.visible = t > 35.3;
+          paper.position.set(mix(-2.5, 1.9, pk), 1.4 + Math.sin(pk * Math.PI) * 1.6, mix(1.6, 0.7, pk));
+          paper.rotation.set(-Math.PI / 2 * pk, 0, Math.sin(pk * 6) * 0.2 * (1 - pk));
+          showLabel(lbDen, popK(prog(t, 35.35, 35.7)) * (1 - prog(t, 36.2, 36.4)));
+        } else if (shot.id === "jail") {
+          years.forEach((y, i) => {
+            const t0 = YEAR_T(i), k = prog(t, t0 - 0.25, t0);
+            y.visible = k > 0;
+            y.position.y = mix(4, 0, eIn(k));
+            const sq = t > t0 ? Math.exp(-(t - t0) * 10) * Math.sin((t - t0) * 30) * 0.12 : 0;
+            y.scale.set(1 + sq, 1 - sq, 1 + sq);
+          });
+          const bk = prog(t, BARS_T - 0.25, BARS_T);
+          cage.position.y = mix(4.4, 0, eIn(bk)) + (t > BARS_T ? Math.exp(-(t - BARS_T) * 9) * Math.sin((t - BARS_T) * 26) * 0.12 : 0);
+          bars.forEach((b) => (b.visible = bk > 0));
+          helmet.rotation.y = Math.sin(t * 0.8) * 0.3;
+        } else if (shot.id === "city") {
+          const mk = popK(prog(t, 41.1, 41.6)) * (1 - io(prog(t, 46.8, 47.2)));
+          mega.visible = mk > 0.002; mega.scale.setScalar(Math.max(0.001, mk));
+          waves.forEach((w, i) => { const ph = ((t * 1.1 + i / 3) % 1); w.scale.setScalar(0.6 + ph * 1.6); w.position.y = 1.2 + ph * 1.4; w.material.opacity = t > 41.4 && t < 46.9 ? (1 - ph) * 0.8 : 0; });
+          megaIn.rotation.y = Math.sin(t * 3) * 0.05;
+          const ck = popK(prog(t, 47.3, 47.7));
+          clock.visible = t > 47.25; clock.scale.setScalar(Math.max(0.001, ck));
+          hand.rotation.z = -Math.max(0, t - 47.45) * Math.PI * 0.5;
+          comMeshes.forEach((o) => {
+            let dark = 0;
+            SECT_T.forEach((s, k) => { if (o.sector === k) dark = Math.max(dark, io(prog(t, s, s + 0.25)) * (1 - io(prog(t, s + 0.95, s + 1.2)))); });
+            if (t > 51.4) dark = 0;
+            const hlR = t > 44.3 && t < 47.2 ? 0.35 * io(prog(t, 44.3, 44.7)) * (1 - prog(t, 46.9, 47.2)) : 0;
+            o.m.material.color.copy(o.base).lerp(new THREE.Color(YEL), hlR).lerp(new THREE.Color("#5f6f96"), dark * 0.85);
+            o.m.position.y = -dark * 0.1;
+          });
+          setRiver(cityRiver, -1, 1e9, t, 0.4);
+        } else if (shot.id === "tap") {
+          tapT.updateWorldMatrix(true, false);
+          const mw = tapT.localToWorld(tapT.userData.mouth.clone());
+          sTap.worldToLocal(mw);
+          const thin = 1 - io(prog(t, 54.2, 55.8));
+          streamT.visible = thin > 0.02;
+          const top = mw.y, bottom = 0.2;
+          streamT.position.set(mw.x, (top + bottom) / 2, mw.z);
+          streamT.scale.set(Math.max(0.05, thin) * (1 + Math.sin(t * 28) * 0.06), top - bottom, Math.max(0.05, thin));
+          tapT.userData.handle.rotation.y = io(prog(t, 53.6, 55.8)) * -1.3;
+          const gk = prog(t, 55.85, DROP_FALL);
+          const fk = prog(t, DROP_FALL, DROP_HIT);
+          drop.visible = t > 55.85 && t < DROP_HIT + 0.02;
+          drop.scale.setScalar(Math.max(0.001, 0.3 + 0.7 * gk) * 1.3);
+          drop.position.set(mw.x, mix(top - 0.25, bottom + 0.1, eIn(fk)), mw.z);
+          dropGlow.material.opacity = 0.8;
+          const sp = prog(t, DROP_HIT, DROP_HIT + 0.7);
+          splash.position.set(mw.x, 0.2, mw.z);
+          splash.scale.setScalar(0.4 + sp * 3);
+          splash.material.opacity = t > DROP_HIT ? (1 - sp) * 0.9 : 0;
+        }
+      }
+
+      /* ---------- Composición final por cuadro ---------- */
+      const bloomEl = document.getElementById("w-bloom");
+      const bctx = bloomEl.getContext("2d");
+      const flashEl = document.getElementById("w-flash");
+      const tsC = document.createElement("canvas");
+      tsC.width = 540; tsC.height = 960;
+      const tsCtx = tsC.getContext("2d");
+      const SUBS = 6, SHUTTER = 1 / 60;
+      const nFis = document.getElementById("n-fis"), n5 = document.getElementById("n-5");
+      let fontsOk = false;
+      function updateHtml(t) {
+        nFis.textContent = String(Math.min(7, Math.max(0, [0, 1, 2, 3, 4, 5, 6].filter((i) => t >= VIS_T(i)).length)));
+        n5.textContent = String([0, 1, 2, 3, 4].filter((i) => t >= YEAR_T(i)).length);
+      }
+      function tiltShift(band) {
+        // Tilt-Shift: banda nítida al centro y desenfoque arriba y abajo.
+        tsCtx.globalCompositeOperation = "source-over";
+        tsCtx.clearRect(0, 0, 540, 960);
+        tsCtx.filter = "blur(5px)";
+        tsCtx.drawImage(canvas, 0, 0, 540, 960);
+        tsCtx.filter = "none";
+        tsCtx.globalCompositeOperation = "destination-in";
+        const g = tsCtx.createLinearGradient(0, 0, 0, 960);
+        const a = band[0], b = band[1];
+        g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(Math.max(0.01, a - 0.16), "rgba(0,0,0,0.9)"); g.addColorStop(a, "rgba(0,0,0,0)");
+        g.addColorStop(b, "rgba(0,0,0,0)"); g.addColorStop(Math.min(0.99, b + 0.16), "rgba(0,0,0,0.9)"); g.addColorStop(1, "rgba(0,0,0,1)");
+        tsCtx.fillStyle = g; tsCtx.fillRect(0, 0, 540, 960);
+        tsCtx.globalCompositeOperation = "source-over";
+        outCtx.drawImage(tsC, 0, 0, 1080, 1920);
+      }
+      function renderAt(t) {
+        if (!fontsOk && document.fonts && document.fonts.check("800 40px Montserrat")) { fontsOk = true; painters.forEach((p) => p()); }
+        t = clamp(t, 0, DUR + 3);
+        const ts = Math.min(t, DUR + 1.2);
+        let si = SHOTS.findIndex((s) => ts >= s.a && ts < s.b);
+        if (si < 0) si = SHOTS.length - 1;
+        const shot = SHOTS[si];
+        outCtx.globalCompositeOperation = "source-over";
+        for (let k = SUBS - 1; k >= 0; k--) {
+          const tk = Math.max(shot.a, ts - (k / (SUBS - 1)) * SHUTTER);
+          updateScene(tk, shot);
+          renderer.clear();
+          renderer.render(bgScene, bgCam);
+          renderer.render(scene, camera);
+          outCtx.globalAlpha = 1 / (SUBS - k);
+          outCtx.drawImage(glCanvas, 0, 0, 1080, 1920);
+        }
+        outCtx.globalAlpha = 1;
+        if (shot.tilt) tiltShift(shot.tilt);
+        updateHtml(t);
+        let blur = 0, tx = 0, sc = 1;
+        for (const cut of BLUR_CUTS) {
+          if (t >= cut - 0.18 && t < cut) blur = Math.max(blur, 22 * eIn(prog(t, cut - 0.18, cut)));
+          if (t >= cut && t < cut + 0.22) blur = Math.max(blur, 22 * (1 - eOut(prog(t, cut, cut + 0.22))));
+        }
+        for (const [cut, dir] of WHIPS) {
+          if (t >= cut - 0.16 && t < cut) { const k = eIn(prog(t, cut - 0.16, cut)); tx = -dir * 900 * k; blur = Math.max(blur, 18 * k); }
+          if (t >= cut && t < cut + 0.2) { const k = 1 - eOut(prog(t, cut, cut + 0.2)); tx = dir * 900 * k; blur = Math.max(blur, 18 * k); }
+        }
+        for (const p of PUNCHES) if (t >= p && t < p + 0.3) { const k = 1 - eOut(prog(t, p, p + 0.3)); sc = Math.max(sc, 1 + 0.16 * k); blur = Math.max(blur, 6 * k); }
+        const fs = [];
+        if (blur > 0.05) fs.push("blur(" + blur.toFixed(2) + "px)");
+        if (shot.tilt) fs.push("saturate(1.2)");
+        canvas.style.filter = fs.length ? fs.join(" ") : "none";
+        canvas.style.transform = "translateX(" + tx.toFixed(1) + "px) scale(" + (sc * (1 + blur * 0.004)).toFixed(4) + ")";
+        bctx.globalCompositeOperation = "source-over";
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bctx.globalCompositeOperation = "multiply";
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bctx.drawImage(canvas, 0, 0, 270, 480);
+        bloomEl.style.filter = "blur(" + (14 + blur).toFixed(1) + "px)";
+        bloomEl.style.transform = canvas.style.transform;
+        let fl = 0;
+        for (const p of PUNCHES) if (t >= p && t < p + 0.25) fl = Math.max(fl, 0.3 * (1 - prog(t, p, p + 0.25)));
+        flashEl.style.opacity = fl.toFixed(3);
+      }
+
+      // Textos: entran con "pop" (escala 0,6 -> 1,08 -> 1 en 0,35 s) y salen con fundido.
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at, end) => {
+        tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.08, duration: 0.22, ease: "power2.out" }, at);
+        tl.to(sel, { scale: 1, duration: 0.13, ease: "sine.inOut" }, at + 0.22);
+        tl.to(sel, { opacity: 0, scale: 0.9, duration: 0.2, ease: "sine.in" }, end - 0.21);
+      };
+      pop("#p-nov", 5.55, 7.25); pop("#p-lb", 8.25, 11.0); pop("#p-man", 20.15, 22.35); pop("#p-68", 22.51, 23.9); pop("#p-nor", 30.31, 31.4);
+      pop("#p-fis", 33.4, 36.65); pop("#p-den", 35.1, 36.65); pop("#p-5", 39.17, 40.9); pop("#p-org", 41.25, 43.2); pop("#p-rac", 44.35, 47.05);
+      tl.fromTo("#s-des", { opacity: 0, scale: 1.8, rotation: -12 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.2, ease: "power3.in" }, 51.9);
+      tl.to("#s-des", { opacity: 0, duration: 0.15, ease: "sine.inOut" }, 52.85);
+      [["#t-src", 5.05, 53.0], ["#t-n1", 4.95, 15.1], ["#t-n2", 15.15, 19.9], ["#t-n3", 19.95, 23.9], ["#t-n4", 31.45, 36.7], ["#t-n5", 38.85, 40.9], ["#t-n6", 47.25, 51.7], ["#t-ast", 36.85, 40.9], ["#t-desn", 52.15, 53.0]].forEach(([sel, at, end]) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, at);
+        tl.to(sel, { opacity: 0, duration: 0.25, ease: "sine.inOut" }, end - 0.26);
+      });
+      tl.fromTo("#q-card", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.05, duration: 0.22, ease: "power2.out" }, 53.9);
+      tl.to("#q-card", { scale: 1, duration: 0.13, ease: "sine.inOut" }, 54.12);
+      [["#q1", 53.95], ["#q2", 55.33], ["#q3", 56.57], ["#q4", 57.85]].forEach(([sel, at]) => tl.fromTo(sel, { opacity: 0.12 }, { opacity: 1, duration: 0.2, ease: "sine.out" }, at - 0.05));
+      tl.to("#q-card", { opacity: 0, duration: 0.25, ease: "sine.inOut" }, 58.75);
+      tl.fromTo("#e-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 59.0);
+      tl.fromTo("#e-s", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.08, duration: 0.22, ease: "power2.out" }, 59.35);
+      tl.to("#e-s", { scale: 1, duration: 0.13, ease: "sine.inOut" }, 59.57);
+      tl.fromTo("#e-name", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 59.6);
+      tl.to("#e-s", { scale: 1.04, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 2 }, 60.1);
+      tl.set({}, {}, 62.0);
+      window.__timelines["world"] = tl;
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => painters.forEach((p) => p()));
+      renderAt(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,67 @@
+GUION · ORBE Ambiental & Legal · Participación ciudadana
+Duración: unos 40 s de voz más 3 s de cierre. 100 palabras.
+Estilo: VIDEOS-RRSS-orbe-estilo.md (proyecto VIDEOS RRSS)
+Gancho: afirmación de contraste, vecino y megaproyecto (sin pregunta y sin "¿Sabías que…?")
+Música: por definir
+
+----------------------------------------------------------------------
+0–4 s
+VISUAL: Una casa 3D pequeña, con la ventana iluminada, frente a la maqueta enorme de un proyecto industrial. De la casa sale una hoja de papel que vuela hasta la maqueta. Entra la franja verde "UN VECINO" (800) "FRENTE A UN MEGAPROYECTO" (300).
+LOCUCIÓN: Un vecino puede hacerle observaciones a un megaproyecto, y el Estado tiene que responderle.
+
+----------------------------------------------------------------------
+4–11 s
+VISUAL: Más casas se encienden alrededor y sus hojas llegan a una mesa común, donde hay un expediente 3D abierto. Tarjeta: "PARTICIPACIÓN CIUDADANA · SEIA".
+LOCUCIÓN: Se llama participación ciudadana, y es parte de la evaluación ambiental de proyectos en Chile.
+
+----------------------------------------------------------------------
+11–19 s
+VISUAL: El expediente se cierra y muestra su tapa: "ESTUDIO DE IMPACTO AMBIENTAL". Al lado, un calendario 3D pasa sus hojas con un contador hasta "60 DÍAS HÁBILES". Aparecen tres figuras simples, sin rostro: una persona, una junta de vecinos y una organización.
+LOCUCIÓN: En un Estudio de Impacto Ambiental, cualquier persona u organización tiene sesenta días hábiles para revisarlo y enviar sus observaciones.
+
+----------------------------------------------------------------------
+19–26 s
+VISUAL: Entra un segundo expediente, más delgado: "DECLARACIÓN DE IMPACTO AMBIENTAL". Está cerrado. Una mano 3D deja encima una solicitud y el expediente se abre. Franja grafito: "HAY QUE SOLICITARLA".
+LOCUCIÓN: En una Declaración no es automático: hay que solicitarlo, y se abre solo en ciertos casos.
+
+----------------------------------------------------------------------
+26–33 s
+VISUAL: Una urna 3D se atenúa y desaparece. En su lugar, cada hoja de los vecinos se une por una línea verde agua con una hoja de respuesta. Caja destacada: "CADA OBSERVACIÓN SE (300) RESPONDE (800)".
+LOCUCIÓN: No es una votación: las observaciones no aprueban ni rechazan un proyecto, pero se deben considerar y responder con fundamentos.
+
+----------------------------------------------------------------------
+33–40 s
+VISUAL: La casa y la maqueta, ahora a una escala parecida, quedan unidas por un camino de luz. Las líneas se curvan y forman el globo de alambre de ORBE, que se funde con el fondo verde profundo.
+LOCUCIÓN: En ORBE te ayudamos a conversar con la comunidad desde el inicio de tu proyecto.
+
+----------------------------------------------------------------------
+40–43 s · CIERRE
+VISUAL: Logo oficial al centro (logo-orbe-blanco.png) y debajo la píldora ORBECONSULTORES.COM en amarillo lima. Sin créditos.
+LOCUCIÓN: (sin locución)
+
+======================================================================
+FUENTE EN PANTALLA (30 px o más):
+"Fuente: Servicio de Evaluación Ambiental · Ley 19.300"
+
+ENLACES DE FUENTE:
+- SEA, qué es la participación ciudadana en el SEIA: https://www.sea.gob.cl/que-entendemos-por-participacion-ciudadana-en-el-sistema-de-evaluacion-de-impacto-ambiental
+- ChileAtiende, participación en un EIA: https://www.chileatiende.gob.cl/fichas/17976-participacion-ciudadana-en-la-evaluacion-de-un-estudio-de-impacto-ambiental-eia
+- Prieto, cambios ambientales de la Ley 21.850: https://www.prieto.cl/ley-n21-850-para-la-reconstruccion-nacional-y-el-desarrollo-economico-y-social-principales-modificaciones-en-materia-ambiental/
+
+DATOS VERIFICADOS:
+- Pueden participar personas naturales y jurídicas (SEA).
+- En un EIA hay 60 días hábiles para observar desde la publicación del extracto (SEA).
+- En una DIA no es automática. Se abre si el proyecto genera cargas ambientales para comunidades cercanas y si la piden al menos dos organizaciones con personalidad jurídica o diez personas directamente afectadas (SEA).
+- El SEA debe considerar las observaciones y responderlas en los fundamentos de la RCA.
+
+CUIDADOS EDITORIALES:
+- No dar en pantalla el plazo para solicitar participación en una DIA: la página general del SEA todavía dice 10 días, pero la Ley 21.449 lo subió a 30.
+- No confundir con la consulta indígena, que es otro proceso.
+- Mantener un tono neutral: el video explica un derecho y no toma partido entre comunidad y empresa.
+
+ILUSTRATIVO (avisar al entregar):
+- La casa, la maqueta industrial y las figuras son genéricas.
+
+PENDIENTE:
+- Ley 21.850 (oct. 2026): cambió las reglas para reclamar contra una RCA. El resumen legal de Prieto no menciona cambios al plazo para observar, pero no pude abrir el texto en BCN. Que lo confirme el área legal de ORBE.
+- Confirmar el dominio del cierre (.com o .cl).
