@@ -26,3 +26,7 @@ _snap*/
 
 # Videos de origen dentro de los proyectos: van a Drive, no a GitHub
 *.mp4
+
+# Carpetas temporales de un render en curso
+/*/work-*/
+/*/.*.hf-transaction-*/
